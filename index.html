@@ -1386,13 +1386,98 @@ html:lang(en) #tipbar{gap:8px;font-size:12px}
  #pop #content .backupPanel p{line-height:1.45}
  #pop.baseDialog #content p{line-height:1.45}
 }
+#lobby .homeActions{display:flex;align-items:center;gap:8px}
+#shareGame,#shareWin,#sharePanel .shareOptions button:not(.primary){background:#edf3ff;color:#184fb9;border:1px solid #c9d9f7}
+#shareGame,#shareWin{font-weight:600;font-size:14px;min-height:42px;padding-inline:12px}
+#shareGame:hover,#shareWin:hover,#sharePanel .shareOptions button:not(.primary):hover{background:#dce8ff;border-color:#a8c0fb}
+#shareWin{margin:4px auto 0;min-height:44px}
+#sharePanel{padding:21px 24px 24px;width:min(92vw,746px);max-height:calc(100dvh - 24px - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px));overscroll-behavior:contain;overflow-y:auto}
+#sharePanel .dialoghead{margin-bottom:14px;gap:10px}
+#shareClose{min-height:44px;min-width:44px;flex:none}
+.shareBody{display:grid;grid-template-columns:minmax(0,1.18fr) minmax(0,1fr);align-items:center;gap:24px}
+#progressCard{display:block;width:100%;max-width:390px;min-width:0;height:auto;aspect-ratio:4/5;border-radius:16px;border:1px solid #dbe5f1;margin-inline:auto;-webkit-touch-callout:default;-webkit-user-select:auto;user-select:auto}
+.shareOptions{min-width:0;line-height:1.52;font-size:14px;color:#455d7b}
+.shareOptions p{margin:0 0 12px;text-wrap:pretty}
+.shareOptions #shareSummary{font-size:17px;font-weight:650;color:#1d365b}
+.shareOptions button{width:100%;font-size:15px;font-weight:600;min-height:46px;padding:9px 12px;line-height:1.28;white-space:normal}
+.shareOptions h3{margin:18px 0 0;font-size:16px;color:#1d365b}
+#playLink{display:inline-block;min-height:37px;padding:6px 0 9px;line-height:1.5;color:#164cb4;font-weight:540;overflow-wrap:anywhere;text-underline-offset:3px}
+#sharePanel :is(a,input):focus-visible{outline:2px solid #356de2;outline-offset:2px}
+#shareNative,#shareMessage:not(:empty),#linkText{margin-top:8px}
+#linkText{width:100%;padding:8px;font:16px system-ui;border-radius:9px;border:1px solid #697e9d;color:#143766;user-select:text;-webkit-user-select:text}
+#shareMessage{color:#154e90;font-weight:580;font-size:14px}
+#fileTip{font-size:13px;margin:8px 0;color:#506681}
+@media(max-width:740px){
+ #shareGame{min-height:44px;font-size:13px;padding-inline:9px}
+ #lobby .homeActions{gap:6px}
+}
+@media(max-width:405px){#lobby .homeActions svg{display:none}#shareGame,#backup{padding-inline:8px}}
+@media(max-width:349px){
+ #lobby .lobbyBar{flex-wrap:wrap;gap:6px}
+ #lobby .homeActions{margin-left:auto;flex:1 0 auto;justify-content:end}
+ #lobby .homeActions button{padding-inline:6px;font-size:12px}
+ #lobby .homeActions:only-child{width:100%}
+}
+@media(max-width:529px) and (orientation:portrait),(max-width:469px){
+ #sharePanel{padding:12px 16px 18px;width:min(94vw,435px)}
+ #sharePanel .dialoghead{margin:0 0 6px}
+ #sharePanel .dialoghead h2{font-size:19px}
+ .shareBody{grid-template-columns:1fr;gap:14px}
+ #progressCard{width:min(100%,max(177px,40dvh))}
+ .shareOptions #shareSummary{font-size:15px;margin:0 0 5px}
+ .shareOptions h3{margin-top:10px}
+ .shareOptions p{margin-bottom:9px}
+}
+@media(orientation:landscape) and (max-height:515px) and (min-width:470px){
+ #sharePanel{width:min(96vw,665px);padding:8px 14px 14px}
+ #sharePanel .dialoghead{margin-bottom:6px}
+ #sharePanel .dialoghead h2{font-size:19px}
+ .shareBody{grid-template-columns:minmax(0,.96fr) minmax(0,1.1fr);gap:14px;align-items:start}
+ #progressCard{max-width:min(100%,max(164px,70dvh))}
+ .shareOptions p,.shareOptions #shareSummary{font-size:13px;margin-bottom:7px}
+ .shareOptions h3{font-size:14px;margin-top:10px}
+ .shareOptions button{min-height:42px;font-size:14px}
+ #fileTip{margin:5px 0 0}
+ #playLink{font-size:13px}
+ .pocket #shareGame{min-height:39px}
+}
+@media(max-height:440px){#pop:has(.victory){padding:10px 16px}#pop:has(.victory) .dialoghead{margin-bottom:0}#pop .victory>svg{height:38px;width:38px;padding:7px;margin-bottom:6px}#pop .victory{padding-block:3px}}
+#sharePanel[open]{display:flex;flex-direction:column;overflow:hidden}
+#sharePanel .dialoghead{flex:none}
+#sharePanel .shareBody{min-height:0;overflow-y:auto;overscroll-behavior:contain;padding:5px;margin:-5px;scroll-padding-block:6px}
+#sharePanel .shareOptions{display:flex;flex-direction:column;align-items:stretch}
+#sharePanel .shareOptions>*{flex:none}
+#sharePanel #shareMessage{order:11}
+@media (max-height:640px),(max-width:379px){
+ #sharePanel #shareSummary{text-wrap:balance}
+ #sharePanel #privacyTip{order:8;margin:12px 0 0}
+ #sharePanel #fileTip{order:9;margin-top:6px}
+ #sharePanel .shareOptions h3{margin:10px 0 0}
+ #sharePanel #playLink{padding-block:4px 6px;min-height:32px}
+}
+@media(max-width:469px) and (max-height:630px){
+ #sharePanel .shareBody{gap:10px}
+ #sharePanel .shareOptions #shareSummary{text-align:center}
+ #sharePanel #progressCard{width:min(100%,max(144px,31dvh))}
+}
+@media(max-height:455px) and (min-width:470px){
+ #sharePanel .shareOptions button{min-height:40px}
+ #sharePanel .shareOptions #shareSummary{font-size:14px}
+ #sharePanel #playLink{font-size:13px}
+ #sharePanel .shareOptions h3{margin-top:7px}
+}
+@media(max-height:355px) and (min-width:470px){
+ #sharePanel .shareOptions h3{display:none}
+ #sharePanel #playLink{margin-top:5px}
+}
+
 </style></head>
 <body class="atStart">
 <section id="lobby" aria-labelledby="gameName">
   <div class="welcome">
     <div class="lobbyBar" data-custom-copy>
       <div id="languages" role="group"><button id="langZh" lang="zh-CN"><svg viewBox="0 0 30 20" aria-hidden="true"><path fill="#de2910" d="M0 0h30v20H0z"/><g fill="#ffde00"><polygon points="5.000,2.000 6.763,7.427 2.147,4.073 7.853,4.073 3.237,7.427"/><polygon points="9.143,2.514 10.391,1.080 10.224,2.975 9.246,1.343 10.996,2.088"/><polygon points="11.010,4.141 12.718,3.304 11.829,4.985 11.560,3.102 12.884,4.467"/><polygon points="11.038,6.725 12.939,6.657 11.442,7.830 11.964,6.001 12.616,7.787"/><polygon points="9.219,8.375 10.999,9.046 9.165,9.550 10.353,8.064 10.265,9.964"/></g></svg>中文</button><button id="langEn" lang="en"><svg viewBox="0 0 60 40" aria-hidden="true"><path fill="#012169" d="M0 0h60v40H0z"/><path stroke="white" stroke-width="8" d="M0 0l60 40M0 40L60 0"/><path fill="#c8102e" d="M0 0l30 20h-5L0 3.33zM60 40L30 20h5l25 16.67zM0 40l30-20h-5L0 36.67zM60 0L30 20h5L60 3.33z"/><path d="M30 0v40M0 20h60" stroke="white" stroke-width="13"/><path d="M30 0v40M0 20h60" stroke="#c8102e" stroke-width="8"/></svg>English</button></div>
-      <button id="backup" aria-haspopup="dialog"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><rect x="3" y="4" width="18" height="5" rx="1.5"/><path d="M5 9v10a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V9M10 13h4"/></svg><span id="backupLabel"></span></button>
+      <div class="homeActions"><button id="shareGame" aria-haspopup="dialog"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.95" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V3m-5 5 5-5 5 5M5 12H3v9h18v-9h-2"/></svg><span id="shareLabel"></span></button><button id="backup" aria-haspopup="dialog"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><rect x="3" y="4" width="18" height="5" rx="1.5"/><path d="M5 9v10a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V9M10 13h4"/></svg><span id="backupLabel"></span></button></div>
     </div>
     <div role="alert" id="lobbyStorage" data-custom-copy hidden><i data-svg="warn"></i><div><strong id="saveAlert"></strong><p id="saveAdvice"></p></div><button id="openSave" aria-haspopup="dialog"></button></div>
     <div class="splash">
@@ -1536,6 +1621,7 @@ html:lang(en) #tipbar{gap:8px;font-size:12px}
  </div>
 </dialog>
 
+<dialog id="sharePanel" aria-labelledby="shareTitle" data-custom-copy></dialog>
 <script>
 'use strict';
 const data={"shapes":{"1":[0,1,2,3,10,110,210,310],"2":[0,1,2,3,11,111,211,311],"4":[0,1,2,11,21,121,131,141],"5":[0,1,2,11,111,121,131,211],"6":[0,1,2,11,111,121,131,221],"9":[0,1,2,11,111,121,221,231],"11":[0,1,2,11,111,211,221,321],"13":[0,1,2,12,13,112,212,312],"14":[0,1,2,12,13,113,114,115],"15":[0,1,2,12,112,113,114,212],"16":[0,1,2,12,112,113,114,213],"17":[0,1,2,12,112,113,114,214],"18":[0,1,2,12,112,113,212,312],"19":[0,1,2,12,112,113,213,214],"20":[0,1,2,12,112,212,213,312],"21":[0,1,2,12,112,212,213,313],"22":[0,1,2,12,112,212,312,313],"26":[0,1,11,12,21,112,113,114],"27":[0,1,11,12,21,121,131,141],"32":[0,1,11,12,111,121,131,231],"38":[0,1,11,12,112,113,114,122],"39":[0,1,11,12,112,113,114,123],"40":[0,1,11,12,112,113,114,124],"42":[0,1,11,12,112,113,123,124],"47":[0,1,11,21,22,121,131,141],"52":[0,1,11,21,111,112,113,213],"58":[0,1,11,21,121,122,123,131],"61":[0,1,11,21,121,122,131,141],"63":[0,1,11,21,121,131,141,142],"66":[0,1,11,111,112,113,121,213],"74":[0,1,11,111,112,113,123,213],"78":[0,1,11,111,112,113,213,223],"94":[0,1,11,111,112,211,221,321],"98":[0,1,11,111,112,212,222,223],"104":[0,1,11,111,121,122,132,221],"105":[0,1,11,111,121,122,132,222],"115":[0,1,11,111,121,131,231,232],"136":[1,10,11,12,21,112,113,114],"137":[1,10,11,12,22,112,113,114],"146":[1,10,11,12,112,113,114,122],"147":[1,10,11,12,112,113,114,123],"203":[1,11,110,111,112,113,121,213],"223":[1,11,110,111,112,122,123,210]},"5":[{"ids":[1,4,15,98],"total":1},{"ids":[38,40,61,137],"total":4},{"ids":[4,13,146,147],"total":1},{"ids":[17,32,61,63],"total":2}],"6":[{"ids":[1,6,14,18,19,21,94],"total":1},{"ids":[1,2,9,13,17,19,20],"total":3},{"ids":[1,14,15,17,39,78,115],"total":1},{"ids":[1,2,5,13,14,21,42],"total":2}],"7":[{"ids":[2,4,11,13,15,18,20,22,26,40,63],"total":1},{"ids":[1,13,16,20,22,38,47,74,104,105,223],"total":1},{"ids":[1,2,16,17,18,19,22,58,66,136,203],"total":1},{"ids":[1,14,15,16,17,20,21,22,27,52,63],"total":4}]};
@@ -1589,6 +1675,7 @@ function paintLanguage(){
  for(const localize of bindings)localize();
  const focus=$('focusView');
  focus.setAttribute('aria-label',focus.getAttribute('aria-pressed')==='true'?L('退出专注','Exit focus'):L('专注','Focus'));
+ $('shareLabel').textContent=L('分享','Share');
  $('backupLabel').textContent=L('存档管理','Saves');
  $('backup').setAttribute('aria-label',L('导出或导入存档','Export or import progress'));
  $('openSave').textContent=L('备份与重试','Save options');
@@ -3014,6 +3101,9 @@ function selectLevel(){showLobby()}
 function winner(hit){
  const [fresh,j]=hit,total=level().total,num=collection().length;
  modal(L('关卡 ',"Level ")+level().id,'<div class="victory">'+svg('check')+'<b>'+(fresh?L('解锁了新摆法！',"New solution!"):L('这份解法已收藏',"Solution already saved"))+L('</b><p>解法 ',"</b><p>Solution ")+(j+1)+L('　·　已解锁 '," · Found ")+num+' / '+total+'</p></div>',[[L('查看收藏',"View solutions"),openAlbum],num<total?[L('再拼一次',"Play again"),resetLevel,true]:index<levels.length-1?[L('下一关',"Next level"),()=>advanceLevel(index+1),true]:[L('选择关卡',"Levels"),selectLevel,true]])
+ const share=document.createElement('button');share.id='shareWin';share.setAttribute('aria-haspopup','dialog');
+ share.innerHTML='<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.95" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V3m-5 5 5-5 5 5M5 12H3v9h18v-9h-2"/></svg>'+L('分享进度','Share progress');share.onclick=openShare;
+ $('content').querySelector('.victory').append(share)
 }
 $('help').onclick=()=>modal(L('怎么玩','How to play'),isEn?`<h3>Fit every piece inside the box</h3><p>Pieces can touch the walls, but never each other, even along an edge or at a corner. Only cells that overlap or stick out turn fully red. Only the final arrangement matters. There is no gravity and no need to find a path into the box.</p>
 <div class="markKey"><span class="reason kind1"><i></i>Face</span><span class="reason kind2"><i></i>Edge</span><span class="reason kind3"><i></i>Corner</span><span class="reason kind0"><i></i>Overlap or outside</span></div>
@@ -3440,7 +3530,9 @@ function turnCover(){
 }
 function coverArt(){
  const c=coverCanvas,w=c.clientWidth,h=c.clientHeight;if(!w||!h||lobby.hidden)return;
- const g=prepare(c,w,h);
+ drawSampleCube(prepare(c,w,h),w,h,coverBasis)
+}
+function drawSampleCube(g,w,h,coverBasis){
  const p=point=>axes.map(i=>point[0]*coverBasis[0][i]+point[1]*coverBasis[1][i]+point[2]*coverBasis[2][i]);
  const s=(Math.min(w,h)-6)/(4*Math.sqrt(3));
  const cam={s,p,project:q=>{const [x,y,z]=p([q[0]-2,q[1]-2,q[2]-2]);return [w*.5+x*s,h*.5+y*s,z]}};
@@ -3743,6 +3835,8 @@ function hideBubble(){
 function describeButton(b){
  const id=b.id,label=b.textContent.trim(),a=b.getAttribute('aria-label'),on=b.getAttribute('aria-pressed')==='true';
  const fixed={
+   shareGame:[L('分享进度','Share progress'),L('生成进度图或复制游戏链接，不含具体摆法。','Create a spoiler-free image or copy the game link.')],
+   shareWin:[L('分享进度','Share progress'),L('生成进度图或复制游戏链接。','Save an image or copy the game link.')],
    backup:[L('存档管理','Saves'),L('导出进度或导入之前的备份。','Export progress or import a backup.')],
    openSave:[L('存档未保存','Unsaved progress'),L('备份当前进度或重试保存。','Back up progress or try saving again.')],
    focusView:[on?L('退出专注 · F',"Exit focus · F"):L('专注模式 · F',"Focus mode · F"),on?L('恢复全部工具和拼块栏。也可按 Esc。',"Restore the tray and tools. Esc works too."):L('将右侧面板和次要工具收起，点侧边按钮按需展开。',"Hide the side panel and extra tools. Open panels as needed.")],
@@ -3803,7 +3897,7 @@ function describeButton(b){
  return [label||a,captions[label]||a||'']
 }
 function queueBubble(b,immediate=false){
- if(bubbleTarget===b||b?.closest('#languages'))return;
+ if(bubbleTarget===b||b?.closest('#languages,#sharePanel'))return;
  hideBubble();if(!b||drag||pinch||panelMotion)return;
  bubbleTarget=b;b.removeAttribute('title');
  bubbleTimer=setTimeout(()=>{
@@ -4024,6 +4118,116 @@ function openBackup(){
  };
  $('backupRead').onclick=()=>preview($('backupIn').value.trim())
 }
+
+// Public game URL only. No identifiers, serialized boards or poses in the link.
+const playLink='https://liu-yi-ge.pages.dev/';
+const qrModules=["11111110000100110110101111111", "10000010110010111001101000001", "10111010011001110000101011101", "10111010111000101110001011101", "10111010100100111011001011101", "10000010010011011000101000001", "11111110101010101010101111111", "00000000101001111001100000000", "01011110100110001010111011010", "00010100110011001111010111010", "10100110011010011100011010000", "01110101001011000100100011001", "11001010111001010001111000010", "00000000010101010100001010101", "00000110110101110101011101011", "00110101111000110110010011111", "00101010100100001101110101000", "11110100011001101011100010000", "11011010011110010111100001101", "11110000010001100001011110100", "11101110110110011101111111100", "00000000111001110010100011100", "11111110001111111111101010100", "10000010110110100101100011010", "10111010110001101111111110001", "10111010110010101100000101110", "10111010010001001010110110011", "10000010101100010000010011101", "11111110000111100011111110000"];
+function shareStats(){
+ const rows=levels.map(({id,total})=>({id,total,count:db['s'+id]?.length||0}));
+ const solved=rows.filter(t=>t.count).length,found=rows.reduce((s,t)=>s+t.count,0),all=rows.reduce((s,t)=>s+t.total,0);
+ const name=L('留一格','Leave a Gap');
+ const summary=L('已通关 '+solved+' / '+rows.length+' 关，收集 '+found+' / '+all+' 种解法。',solved+' / '+rows.length+' levels cleared · '+found+' / '+all+' solutions found.');
+ return {rows,solved,found,all,name,summary}
+}
+function makeCard({rows,solved,found,all,name}){
+ const c=document.createElement('canvas');c.width=1200;c.height=1500;
+ const g=c.getContext('2d',{alpha:false}),font='system-ui, -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif';
+ const ink='#102849',blue='#2358cd',muted='#435d80',green='#026d56';
+ function box(x,y,w,h,r,color,stroke){
+  g.beginPath();g.roundRect(x,y,w,h,r);g.fillStyle=color;g.fill();
+  if(stroke){g.strokeStyle=stroke;g.lineWidth=2;g.stroke()}
+ }
+ function label(text,x,y,size,weight,color,maxWidth,align='left'){
+  g.font=weight+' '+size+'px '+font;g.fillStyle=color;g.textAlign=align;g.textBaseline='alphabetic';
+  const actual=g.measureText(text).width;
+  if(actual>maxWidth)g.font=weight+' '+Math.floor(size*maxWidth/actual)+'px '+font;
+  g.fillText(text,x,y)
+ }
+ const bg=g.createLinearGradient(0,0,440,1220);
+ bg.addColorStop(0,'#fafcff');bg.addColorStop(1,'#e5efff');
+ g.fillStyle=bg;g.fillRect(0,0,1200,1500);
+ for(let x=26;x<1200;x+=38)for(let y=22;y<1200;y+=38)dot(g,[x,y],1.7,'#c3d6f2');
+ box(76,79,59,16,8,'#2e73e6');box(142,79,23,16,8,'#fa9924');
+ label(L('立体拼图  /  我的进度','3D PUZZLE  /  MY PROGRESS'),186,99,30,700,blue,525);
+ label(name,70,248,isEn?109:135,800,ink,660);
+ label(found===all?L('全部解法，收集完成。','Every solution found.'):solved===rows.length?L('十二关，全通关！','All 12 levels cleared!'):L('装进同一个箱子，连角都不能碰。','One box. No touching, even at a corner.'),78,326,36,540,muted,650);
+ g.save();g.translate(732,6);g.scale(2.24,2.24);drawSampleCube(g,185,185,coverInitial());g.restore();
+ box(72,424,1056,232,39,'#102c57');
+ box(599,468,2,144,1,'#496084');
+ const metric=(x,a,b,title)=>{
+  label(title,x,494,34,550,'#d3e3ff',411);
+  label(String(a),x-3,608,103,750,'#fff',184);
+  const left=x+g.measureText(String(a)).width+21;
+  label('/ '+b,left,604,55,550,'#b2ccf9',185)
+ };
+ metric(128,solved,rows.length,L('已通关','Levels cleared'));
+ metric(660,found,all,L('已收集解法','Solutions found'));
+ label(L('每关找到的解法','Solutions by level'),76,746,41,700,ink,780);
+ for(const [i,row] of rows.entries()){
+  const x=72+i%4*268,y=788+Math.floor(i/4)*132,{count,total}=row;
+  const color=count===total?green:count?blue:muted;
+  box(x,y,252,115,21,count===total?'#f1fdf8':'#ffffff',count?'#a6c8f5':'#c9d9ef');
+  label(row.id,x+23,y+62,48,740,count?color:ink,98);
+  label(count+' / '+total,x+226,y+60,31,600,color,108,'right');
+  const w=(204-8*(total-1))/total;
+  for(let j=0;j<total;j++)box(x+24+j*(w+8),y+83,w,11,5,j<count?color:'#dae5f3')
+ }
+ box(72,1210,1056,235,36,'#fff','#c7d8f0');
+ label(L('轮到你了','Your turn'),121,1300,48,720,ink,700);
+ label(playLink.slice(8,-1),121,1376,47,620,blue,710);
+ const n=qrModules.length,unit=6,ox=1082-unit*n,oy=1327-Math.floor(unit*n/2);
+ g.fillStyle=ink;
+ qrModules.forEach((row,i)=>[...row].forEach((bit,j)=>{if(bit==='1')g.fillRect(ox+j*unit,oy+i*unit,unit,unit)}));
+ return c
+}
+function openShare(){
+ const stats=shareStats(),d=$('sharePanel');hideBubble();
+ const title=L('分享进度','Share progress'),desc=stats.summary;
+ const rows=stats.rows.map(q=>q.id+' '+q.count+'/'+q.total).join(', ');
+ d.innerHTML='<div class="dialoghead"><h2 id="shareTitle">'+title+'</h2><button id="shareClose" aria-label="'+L('关闭','Close')+'">'+svg('close')+'</button></div>'+
+ '<div class="shareBody"><img id="progressCard"><div class="shareOptions"><p id="shareSummary">'+desc+'</p><p id="privacyTip">' +L('图片只展示各关进度，不含解法和存档。','Only your totals and level counts are shown. No answers or save data.')+'</p>'+
+ '<button class="primary" id="saveCard">'+L('保存进度图','Save image')+'</button><button id="shareNative" hidden>'+L('系统分享','Share image')+'</button>'+
+ '<p id="fileTip">'+L('也可长按或右键保存图片。','You can also hold or right-click the image to save it.')+'</p>'+
+ '<h3>'+L('游戏链接','Game link')+'</h3><a id="playLink" href="'+playLink+'" target="_blank" rel="noopener noreferrer">'+playLink+'</a>'+
+ '<button id="copyPlay">'+L('复制游戏链接','Copy game link')+'</button><input id="linkText" readonly hidden aria-label="'+L('游戏链接','Game link')+'"><div role="status" id="shareMessage"></div></div></div>';
+ const img=$('progressCard'),share=$('shareNative'),saveImg=$('saveCard'),msg=$('shareMessage'),linkText=$('linkText');
+ const fileName='leave-a-gap-'+stats.solved+'-of-'+stats.rows.length+'-'+stats.found+'-of-'+stats.all+'.png';
+ img.alt=desc+' '+rows;
+ $('shareClose').onclick=()=>d.close();
+ d.onclick=e=>{if(e.target===d){const b=d.getBoundingClientRect();if(e.clientX<b.left||e.clientX>b.right||e.clientY<b.top||e.clientY>b.bottom)d.close()}};
+ $('copyPlay').onclick=async()=>{
+  try{await navigator.clipboard.writeText(playLink);msg.textContent=L('已复制游戏链接。','Game link copied.');linkText.hidden=true}
+  catch{linkText.hidden=false;linkText.value=playLink;linkText.focus();linkText.select();msg.textContent=L('链接已选中，请手动复制。','Select Copy to copy the highlighted link.')}
+  msg.scrollIntoView({block:'nearest'})
+ };
+ try{
+  const card=makeCard(stats);
+  img.src=card.toDataURL('image/png');
+  if(!img.src.startsWith('data:image/png;base64,'))throw Error();
+  saveImg.onclick=()=>{
+    const a=document.createElement('a');a.href=img.src;a.download=fileName;d.appendChild(a);a.click();a.remove();
+    msg.textContent=L('没有开始下载？请长按或右键保存左侧或上方的图片。','If the download did not start, hold or right-click the image to save it.')
+  };
+  // Encode once. Reuse those bytes for the preview, download and native sheet.
+  if(navigator.share&&navigator.canShare)try{
+    const raw=atob(img.src.slice(img.src.indexOf(',')+1)),bytes=new Uint8Array(raw.length);
+    for(let i=0;i<raw.length;i++)bytes[i]=raw.charCodeAt(i);
+    const file=new File([bytes],fileName,{type:'image/png'});
+    const payload={title:stats.name,text:stats.name+' · '+desc+' '+playLink,files:[file]};
+    const allowed=!document.permissionsPolicy?.allowsFeature||document.permissionsPolicy.allowsFeature('web-share');
+    share.hidden=!(allowed&&navigator.canShare(payload));
+    share.onclick=async()=>{
+     try{await navigator.share(payload)}
+     catch(e){if(e.name!=='AbortError')msg.textContent=L('系统分享不可用，请保存图片或复制链接。','Sharing is unavailable. Save the image or copy the link.')}
+    }
+  }catch{share.hidden=true}
+ }catch{
+   img.hidden=saveImg.hidden=$('fileTip').hidden=true;
+   msg.textContent=L('无法生成图片，可复制游戏链接。','Could not create the image. You can still copy the link.')
+ }
+ d.showModal();d.scrollTop=0
+}
+$('shareGame').onclick=openShare;
 
 setupCompact();
 changeLevel(Number.isInteger(db.last)&&levels[db.last]?db.last:0);
