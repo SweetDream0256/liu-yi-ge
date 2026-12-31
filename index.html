@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="zh-CN">
+<html lang="zh-CN" translate="no">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#f4f6fa"><title>留一格 · 全 261 种 · 精选十二关</title>
@@ -27,7 +27,7 @@ dialog{border:1px solid #e6ecf3;border-radius:22px;padding:24px;width:min(480px,
 @media(max-width:850px) and (orientation:portrait), (max-width:720px){
 :root{--gap:14px}.brand{font-size:17px;gap:5px}.brand svg{width:24px;height:29px}header{height:54px;padding:0 11px}.navigator{gap:2px}#choose{min-width:auto;gap:6px;font-size:14px;padding:6px 8px}#choose>svg{display:none}.headtools span{display:none}
 main{height:calc(100dvh - 54px);min-height:630px;grid-template-columns:auto;grid-template-rows:1fr auto}
-.stage{min-width:0}.goal{top:9px}.goal b{font-size:17px}.goal span{font-size:11px;padding:3px 5px}.goal p{font-size:12px;line-height:18px;margin-top:10px}.goal>div{gap:5px}.viewbar{top:5px;right:7px;padding:3px;gap:0}.viewbar button{min-height:32px;padding:5px 8px}.under{bottom:6px;left:10px;right:8px}.under .history{padding:2px}.history span{display:none}.history button{min-height:31px}#tipbar span{display:none}#tipbar:before{content:"拖拼块移动 · 拖空白旋转";font-size:11px}#arena{inset:54px 2px 40px}#toast{bottom:42px;font-size:12px}aside{border-left:none;border-top:1px solid var(--line);padding:8px 12px max(10px,env(safe-area-inset-bottom));gap:6px;overflow:hidden;min-width:0}
+.stage{min-width:0}.goal{top:9px}.goal b{font-size:17px}.goal span{font-size:11px;padding:3px 5px}.goal p{font-size:12px;line-height:18px;margin-top:10px}.goal>div{gap:5px}.viewbar{top:5px;right:7px;padding:3px;gap:0}.viewbar button{min-height:32px;padding:5px 8px}.under{bottom:6px;left:10px;right:8px}.under .history{padding:2px}.history span{display:none}.history button{min-height:31px}#tipbar span{display:none}#tipbar:before{content:var(--copy0,"拖拼块移动 · 拖空白旋转");font-size:11px}#arena{inset:54px 2px 40px}#toast{bottom:42px;font-size:12px}aside{border-left:none;border-top:1px solid var(--line);padding:8px 12px max(10px,env(safe-area-inset-bottom));gap:6px;overflow:hidden;min-width:0}
 .rackhead{position:absolute;right:15px;bottom:66px;font-size:12px}.rackhead h2{display:none}.rackhead span{font-size:12px}
 #tray{display:flex;gap:5px;overflow-x:auto;scrollbar-width:thin;scroll-snap-type:x proximity;padding-bottom:1px}.tile{flex:1 0 calc(20% - 4px);padding:0 1px 3px;font-size:10px;scroll-snap-align:start;border-radius:10px}.tile canvas{height:clamp(40px,6.6dvh,74px);width:100%}.tile>span{line-height:14px}.tile .dot{width:6px;height:6px}.nine .tile{flex-basis:18%}
 .editor{margin:0;border:0;padding:0}.editing{margin:0 0 5px;height:25px}.editing b{font-size:14px}#remove{font-size:12px;min-height:25px}.axislist{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.axis{display:grid;grid-template-columns:1fr;gap:4px}.axis>span{display:none}.axis .step{min-width:0;font-size:13px;grid-row:2}.step button{min-height:34px}.axis .step button{padding:5px 9px}.axis .turn{min-height:33px!important;font-size:13px;padding:3px;gap:5px}.turn:before{content:attr(data-axis);font-weight:700}.turn svg{display:none}
@@ -61,7 +61,7 @@ header{height:46px}main{height:calc(100dvh - 46px);min-height:384px;grid-templat
 #tipbar b{font-weight:450}#tipbar:before{content:none}
 @media(max-width:1210px){#projections:not([hidden])+#tipbar{display:none}}
 @media(max-width:960px){.goal>div{gap:7px}#goalcount{display:none}}
-@media(max-width:850px){#projections{padding:2px;gap:2px}#projections span{margin:0 5px}#projections button{padding:4px 6px;font-size:12px;min-height:31px;gap:3px}#projections svg{width:16px;height:16px}.history span{display:none}.under{gap:5px;justify-content:space-between}.history button{padding:6px 7px}#tipbar:before{content:"拖拼块移动 · 拖空白旋转";font-size:11px}}
+@media(max-width:850px){#projections{padding:2px;gap:2px}#projections span{margin:0 5px}#projections button{padding:4px 6px;font-size:12px;min-height:31px;gap:3px}#projections svg{width:16px;height:16px}.history span{display:none}.under{gap:5px;justify-content:space-between}.history button{padding:6px 7px}#tipbar:before{content:var(--copy0,"拖拼块移动 · 拖空白旋转");font-size:11px}}
 @media(max-width:540px){#base{min-height:27px;font-size:12px;gap:2px;padding:4px 6px}#projections span{font-size:12px}.goal>div{gap:5px}}
 @media(max-width:380px){#projections span{display:none}#projections button{padding:4px 5px}.viewbar button{padding:4px 5px}.goal{left:9px}.goal b{font-size:15px}#base{font-size:11px;padding:4px}}
 @media(max-width:339px){#base i{display:none}#projections svg{width:14px}.history button{padding:5px}.viewbar button{padding:4px}}
@@ -105,7 +105,7 @@ header{height:46px}main{height:calc(100dvh - 46px);min-height:384px;grid-templat
 }
 @container(max-width:495px){
  #lens{position:absolute;right:0;top:45px}#lens button{min-height:28px;padding:3px 6px}
- .goal p{font-size:0;line-height:18px;margin-top:15px}.goal p:after{content:"可贴箱壁，拼块不可接触";font-size:12px}
+ .goal p{font-size:0;line-height:18px;margin-top:15px}.goal p:after{content:var(--copy1,"可贴箱壁，拼块不可接触");font-size:12px}
  .goal{top:9px}.viewbar{top:5px}#arena{top:79px}
 }
 @container(max-width:375px){#lens button,.history button,#projections button{padding:3px 4px}.goal p:after{font-size:11px}.under{gap:3px}}
@@ -330,8 +330,8 @@ body.training #toast{display:none}body.training .editor #actions{opacity:1}
 #tools svg{width:16px;height:16px}
 #tools #base{background:#fff;border-color:#d9e1ed;color:#28436b}
 #tools #base svg{width:14px}
-#tools #hand:after{content:"平移"}
-#tools #home:after{content:"复位"}
+#tools #hand:after{content:var(--copy2,"平移")}
+#tools #home:after{content:var(--copy3,"复位")}
 #tools #hand[aria-pressed=true],#tools #projections button[aria-pressed=true]{background:#e5eeff;color:#205bce}
 #tools #options{grid-template-columns:var(--name) 1.2fr 1fr}
 #tools #options svg{display:none}
@@ -351,7 +351,7 @@ body.training #toast{display:none}body.training .editor #actions{opacity:1}
 #tools #roundTools{border-top:1px solid #e6ebf3;margin-top:5px;padding-top:4px}
 #tools #restart{font-size:var(--label);gap:6px;color:#526680;justify-self:center;padding-inline:16px;min-width:60%}
 #tools #restart span{display:none}
-#tools #restart:after{content:"重新开始本关"}
+#tools #restart:after{content:var(--copy4,"重新开始本关")}
 @media(hover:hover){
  #tools button:hover,#tools #base:hover,#tools #projections button:hover{color:#1751bf;background:#edf3ff}
  #tools #restart:hover{background:#fff1f0;color:#aa3340}
@@ -1021,17 +1021,387 @@ body.training:not(.pocket){--stripBottom:18px;--stripHeight:43px;--outlineGap:12
 @media(max-height:820px){body.training:not(.pocket){--stripBottom:10px}}
 body.training:not(.pocket) .under{bottom:var(--stripBottom)}
 body.training:not(.pocket) #arena{bottom:calc(var(--stripBottom) + var(--stripHeight) + var(--outlineGap))}
+
+html:lang(en){--copy0:"Drag to move · Drag empty space to orbit"}
+html:lang(en){--copy1:"Walls OK. Keep pieces apart."}
+html:lang(en){--copy2:"Pan"}
+html:lang(en){--copy3:"Reset"}
+html:lang(en){--copy4:"Reset level"}
+/* Single-language home, with both language names readable in any locale. */
+#lobby .welcome{padding-top:clamp(10px,2.1vh,24px)}
+.lobbyBar{display:flex;align-items:center;justify-content:space-between;gap:6px;margin:0 0 10px}
+#languages{display:flex;gap:2px;padding:3px;border-radius:13px;background:#eaf0fa;border:1px solid #dae3f2}
+#languages button,#backup{color:#4b617f;font-size:14px;letter-spacing:0;font-weight:570;gap:7px;min-height:36px;padding:6px 13px;border-radius:10px}
+#languages button[aria-pressed=true]{color:#184fbe;background:#fff;box-shadow:0 1px 4px #263b6824}
+#languages button svg{width:22px;height:auto;aspect-ratio:3/2;border-radius:2px;box-shadow:0 0 0 1px #14254612}
+#backup{padding-inline:9px;border:1px solid #d9e4f2;background:#ffffffb8}
+#backup:hover,#languages button[aria-pressed=false]:hover{background:#f8fbff}
+#lobbyStorage{display:flex;align-items:center;gap:12px;flex-wrap:wrap;border:1px solid #eda94a;background:#fff4de;color:#743600;padding:12px 16px;margin:10px 0 16px;border-radius:14px;font-size:14px;line-height:1.45}
+#lobbyStorage>div{flex:1 1 12em}
+#lobbyStorage strong{font-size:16px;display:block}
+#lobbyStorage p{margin:3px 0 0}
+#lobbyStorage>i{align-self:flex-start;margin-top:1px}
+#lobbyStorage svg{width:21px;height:21px}
+#openSave{background:#924507;color:#fff;font-weight:600;min-height:42px;padding:7px 14px}
+#openSave:hover{background:#763300}
+#toStart .brandName{font-weight:inherit}
+#toStart #storage{position:static;margin:0;line-height:1.3;font-size:12px;color:#833800;background:#ffebc4;border:1px solid #f4c36f;border-radius:7px;padding:4px 7px;letter-spacing:0;font-weight:650}
+.notSaved #toStart>span{display:none}
+:lang(en).brand,:lang(en) .wordmark h1{letter-spacing:-.032em}
+html:lang(en) .wordmark span{letter-spacing:.01em}
+html:lang(en) .wordmark h1{font-size:clamp(39px,4.75vw,59px);white-space:nowrap}
+html:lang(en) #focusView b{margin-right:.28em}
+html:lang(en) #content .buttons{flex-wrap:wrap}
+html:lang(en) #content .buttons button{min-width:fit-content;padding:7px 9px}
+html:lang(en) #lobby .levelPick small{line-height:1.2}
+html:lang(en) .axis>span{font-size:12px}
+html:lang(en) #projections span{margin-inline:4px}
+html:lang(en) #tipbar{gap:8px;font-size:12px}
+@container(max-width:1100px){html:lang(en) #tipbar{display:none}}
+@container(max-width:760px){html:lang(en) .viewbar button{padding-inline:6px}html:lang(en) #goalcount{display:none}}
+@container(max-width:560px){html:lang(en) .goal p{max-width:none}html:lang(en) .viewbar button span:not(#sliceName){display:none}}
+@container(max-width:490px){html:lang(en) #projections span{display:none}}
+@container(max-width:380px){html:lang(en) #quick #slice,html:lang(en) #quick #remove{padding-inline:6px}}
+@container(max-width:315px){html:lang(en) #quick #slice svg,html:lang(en) #quick #remove svg{display:none}}
+@container(max-width:380px){html:lang(en) #exViewer button:not(#exPause){gap:3px;padding-inline:7px}html:lang(en) #exPlay{min-width:auto;padding-inline:8px}}
+@container(max-width:330px){html:lang(en) #exViewer button:not(#exPause) span{display:none}}
+@media(max-width:1100px){
+ html:lang(en) .headtools #album span{display:none}
+ html:lang(en) .notSaved #toStart .brandName{display:none}
+}
+@media(max-width:850px){
+ #languages button,#backup{font-size:13px;min-height:38px;padding:6px 10px}
+ html:lang(en) .pocket .brand{font-size:15px}
+}
+@media(max-width:740px){
+ html:lang(en) .wordmark h1{font-size:clamp(25px,7.6vw,37px)}
+ html:lang(en) .wordmark span{display:none}
+ html:lang(en) .identity .stats{font-size:11px}
+ html:lang(en) .coverCaption{gap:3px}
+ html:lang(en) .coverCaption svg{display:none}
+ html:lang(en) .identity>p span{display:block!important}
+ #lobbyStorage{font-size:13px;padding:10px 12px;gap:7px}
+ #lobbyStorage strong{font-size:15px}
+ .lobbyBar{margin-bottom:7px}
+ .notSaved #toStart .brandName{display:none}
+}
+@media(max-width:490px){
+ html:lang(en) .pocket #toStart svg{display:none}
+ html:lang(en) .pocket #choose{padding-inline:5px;font-size:13px}
+ html:lang(en) .pocket #pockets button{font-size:12px;gap:3px}
+ html:lang(en) .pocket #pockets button i:first-child{display:none}
+ html:lang(en) .identity .stats{gap:3px;font-size:clamp(10px,2.8vw,12px)}
+ html:lang(en) .identity .stats #savedCount{padding-inline:4px}
+ html:lang(en) .coverCaption{font-size:11px}
+ #languages button,#backup{padding:6px 8px;gap:5px;min-height:40px}
+ #languages button svg{width:20px}
+ #openSave{margin-left:28px;min-height:38px}
+ .pocket #toStart #storage{padding-inline:4px;font-size:11px}
+}
+@media(max-width:389px){
+ html:lang(en) .pocket #toStart{letter-spacing:-.035em;font-size:13px}
+ html:lang(en) .pocket #choose{font-size:12px;padding-inline:3px}
+ html:lang(en) .pocket #choose i{display:none}
+ html:lang(en) .pocket .headtools #album svg{display:none}
+ html:lang(en) .pocket header{padding-inline:5px}
+ html:lang(en) .pocket .navigator>button:not(#choose){padding-inline:4px}
+ html:lang(en) .pocket .headtools button{padding-inline:4px}
+ html:lang(en) .exTabs button{font-size:12px;gap:3px}
+}
+@media(max-width:350px){
+ html:lang(en) #lobby .stats{gap:2px;font-size:10px}
+ html:lang(en) .coverCaption{font-size:10px}
+ #languages button,#backup{font-size:12px}
+}
+@media(orientation:landscape) and (min-width:480px) and (max-height:515px){
+ .pocket .lobbyBar,.pocket #lobbyStorage{grid-column:1/-1;grid-row:auto;margin:0}
+ .pocket .splash{grid-row:auto / span 2;grid-column:1}
+ .pocket .lobbyBar{margin-bottom:2px}
+ .pocket #lobbyStorage{margin:4px 0 8px}
+ .pocket #languages button,.pocket #backup{padding-block:4px;min-height:32px}
+ .pocket #languages{padding:2px}
+ html:lang(en) .pocket .identity{width:100%;max-width:286px}
+ html:lang(en) .pocket .wordmark h1{font-size:clamp(25px,4.7vw,36px)}
+ html:lang(en) .pocket .wordmark span{display:none}
+ html:lang(en) .pocket .stats{font-size:10px}
+ html:lang(en) .pocket .levelPick small{font-size:10px}
+ html:lang(en) .pocket #pockets button{font-size:12px;gap:2px}
+}
+
+#pop:has(.backupPanel){width:min(478px,94vw);max-height:calc(100dvh - var(--topSafe,0px) - var(--btSafe,0px) - 24px);overflow:auto;overscroll-behavior:contain}
+#content .backupPanel p{font-size:14px;line-height:1.52;margin:6px 0}
+#backupStatus,.backupPanel .backupWarning,#content .backupPanel #backupError{padding:12px 14px;border-radius:13px}
+#backupStatus{background:#eaf6f0;color:#0a654e;border:1px solid #bde5d4}
+#content #backupStatus p{margin-bottom:0;color:inherit}
+#content .backupPanel .backupWarning,#content .backupPanel #backupError{color:#853b00;background:#fff2d9;border:1px solid #f1c988}
+#content .backupPanel .backupCount{margin-top:12px;color:#354c72;font-variant-numeric:tabular-nums}
+#content .backupPanel h3{margin:15px 0 6px}
+.backupRow{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+#content .backupPanel button{flex:1 1 100px;min-height:44px;min-width:0;white-space:normal;font-size:14px;font-weight:600;padding:7px 8px;line-height:1.22}
+#content .backupPanel button:not(.primary){border:1px solid #c9d9ed;color:#23477c;background:#f4f8ff}
+#content .backupPanel button:not(.primary):hover{border-color:#6b94df;background:#ebf3ff}
+#backupStatus .backupRow{margin-top:10px}
+#backupStatus a{font-weight:550;font-size:14px;color:#164ebc;text-decoration:underline;text-underline-offset:3px;line-height:1.5}
+#content .backupPanel textarea{display:block;resize:vertical;width:100%;border-radius:10px;border:1px solid #a8bad4;color:#1c345d;background:#fff;min-height:82px;padding:9px;font:16px/1.36 system-ui;overflow-wrap:anywhere;user-select:text;-webkit-user-select:text;margin:8px 0}
+#content .backupPanel textarea:focus-visible{outline:2px solid #2863de;outline-offset:1px}
+@media(max-width:400px),(max-height:510px){
+ #pop:has(.backupPanel){padding:15px 14px;border-radius:16px}
+ #pop:has(.backupPanel) .dialoghead h2{font-size:18px}
+ #pop:has(.backupPanel) .dialoghead{margin-bottom:8px}
+ #content .backupPanel p,#content .backupPanel button{font-size:13px}
+ #backupStatus{padding:10px 11px}
+}
+/* A short window needs both file actions beside the warning, not below it. */
+@media(min-width:480px) and (max-height:455px){
+ #pop:has(#backupStatus){width:min(760px,calc(100vw - var(--lSafe,0px) - var(--rSafe,0px) - 16px));padding:9px 12px}
+ #pop:has(#backupStatus) .dialoghead{margin-bottom:4px}
+ #content .backupPanel:has(#backupStatus){display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);column-gap:12px;align-items:start}
+ #backupStatus{grid-column:1;grid-row:1 / 6;align-self:stretch}
+ #content .backupPanel .backupCount{margin:0}
+ #content .backupPanel h3{margin:5px 0 3px;font-size:14px}
+ #content .backupPanel>h3,#content .backupPanel>.backupRow,#content .backupPanel>.backupCount{grid-column:2}
+ #content .backupPanel .backupRow{gap:6px}
+ #backupStatus .backupRow{margin-top:6px}
+ #content .backupPanel button{flex-basis:80px;padding:4px;min-height:42px}
+ #content .backupPanel p,#backupStatus a{font-size:13px;line-height:1.4}
+ #backupCopy,#backupPasteBox,#backupError{grid-column:1/-1}
+ #backupCopy{grid-row:6}
+ #backupPasteBox{grid-row:7}
+ #backupError{grid-row:8}
+}
+
+/* Type and spacing. The device supplies the fonts. */
+:root{--slate:#4e607b;--muted:#546a88;--good:#087156;font-family:system-ui,-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif}
+:lang(zh) :is(.ruleList p,#content p,#lessonText,#lobbyStorage p,.exInfo){line-break:strict;word-break:normal}
+:is(.ruleList p,#content p,#lobbyStorage p,#lessonText,.exInfo){text-wrap:pretty;overflow-wrap:break-word}
+:lang(en) :is(h2,h3,.family,.levelPick b,.dialoghead h2){letter-spacing:normal}
+#pop .dialoghead h2{line-height:1.25;text-wrap:balance}
+#pop #close{width:42px;min-height:42px;padding:6px}
+#pop .buttons{flex-wrap:wrap;gap:9px}
+#pop #content .buttons button{flex:1 1 max-content;white-space:normal;min-width:min(100%,7em);padding:10px 16px;line-height:1.32;min-height:46px;text-wrap:balance;overflow-wrap:break-word}
+#pop #content .levelgrid{grid-template-columns:repeat(3,minmax(0,1fr))}
+#pop #content .levelgrid button{padding:9px 8px;gap:3px;min-width:0;min-height:48px;line-height:1.25}
+#pop .levelgrid small{font-size:13px}
+#pop #content .shelf{grid-template-columns:repeat(auto-fit,minmax(min(100%,95px),1fr))}
+#pop #content .shelf button{padding:8px 9px}
+#pop #content .miniShelf button{gap:3px;min-height:68px;height:auto;padding:6px 5px 7px;line-height:1.3}
+#pop #content .miniShelf button canvas{max-width:100%}
+#pop .markKey .reason{font-size:13px;padding:5px 7px}
+#pop #content .backupPanel button{padding:9px 12px}
+#pop .backupRow{row-gap:8px}
+#pop .backupRow a{display:inline-flex;align-items:center;min-height:38px}
+#pop.baseDialog #content .levelgrid button{flex-direction:column}
+#pop.baseDialog .levelgrid b{font-size:16px}
+#pop #content .levelgrid small{line-height:1.35;white-space:normal}
+#pop .freecam{gap:12px}
+#pop #content .miniShelf{grid-template-columns:repeat(4,minmax(0,1fr))}
+@media(max-width:405px),(orientation:landscape) and (min-width:480px) and (max-height:515px){
+ #pop #content .miniShelf{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:420px){
+ #pop:not(.baseDialog){padding:15px 14px}
+ #pop .dialoghead h2{font-size:19px}
+ #pop .dialoghead{margin-bottom:10px}
+ #pop #content .buttons{gap:8px;margin-top:14px}
+ #pop #content .buttons button{padding:9px 12px;font-size:15px}
+ #pop #content .backupPanel button{flex-basis:105px}
+ #pop #content .miniShelf button{font-size:12px}
+}
+@media(max-height:455px){
+ #pop #content .buttons{margin-top:10px}
+ #pop #content .levelgrid button{padding:6px 7px;gap:1px}
+ #pop #content .miniShelf button{min-height:61px;padding-block:4px}
+ #pop.baseDialog #content .levelgrid button{padding:5px 7px}
+ #pop #content .backupPanel button{padding:7px 9px}
+ #pop #content .backupPanel .backupRow{gap:5px}
+}
+@media(max-height:440px) and (min-width:445px){
+ #pop.baseDialog #content .levelgrid button{flex-direction:row;gap:8px}
+}
+@media(max-width:319px){
+ #pop #content .levelgrid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ #pop.baseDialog #content .levelgrid{grid-template-columns:repeat(3,minmax(0,1fr))}
+ #pop .dialoghead h2{white-space:normal;font-size:17px}
+}
+/* Keep a label's natural width; short panels may trade the secondary icon for text. */
+#tools>div>span,#tools #rays small{color:#4e6380}
+#tools #projections button:not([aria-pressed=true]){color:#475e7e}
+#tools :is(#views,#options,#rays){--name:minmax(max-content,3.85em);--space:8px;font-size:var(--label)}
+#tools #base{padding-inline:7px}
+#tools #views{grid-template-columns:var(--name) minmax(max-content,1.2fr) 1fr 1fr}
+#tools #options{grid-template-columns:var(--name) 1.2fr 1fr}
+#tools #rays{grid-template-columns:var(--name) minmax(0,1fr)}
+@container(max-width:310px){
+ #tools :is(#views,#options,#rays){--space:7px;--label:12px}
+ #tools #hand svg,#tools #home svg{display:none}
+ #tools #options button{gap:5px;padding-inline:2px}
+}
+@container(max-width:248px){
+ #tools #base svg,#tools #projections button svg{display:none}
+ #tools #options button{padding-inline:0}
+ #tools #views button{padding-inline:2px}
+}
+#languages button,#backup{min-height:42px}
+#openSave{min-height:44px}
+#languages{gap:4px}
+#lobby .levelPick small{color:#49607e;font-variant-numeric:tabular-nums}
+#lobby .levelPick.current small{color:#1f55be}
+#lobby .levelPick.cleared small{color:#086749}
+#lobby .levelPick{grid-template-columns:minmax(0,1fr);white-space:normal}
+#lobby .levelPick small{overflow-wrap:normal;line-height:1.35}
+#lobby .family small{color:#47607e}
+@media(max-width:740px){
+ #lobby .splash{height:auto;min-height:clamp(140px,40vw,178px)}
+ #lobby .coverStage{height:clamp(138px,40vw,178px);min-width:0}
+ #lobby .identity .stats{font-size:12px;gap:7px}
+ #lobby .identity .stats #savedCount{padding-inline:9px}
+ #languages button,#backup{min-height:44px}
+}
+@media(max-width:410px){
+ #lobby .identity .stats{gap:5px;font-size:11.5px}
+ #lobby .identity .stats #savedCount{padding-inline:7px}
+ #lobby .identity>p{line-height:1.5}
+}
+@media(max-width:355px){
+ #lobby .identity .stats{flex-direction:column;align-items:flex-start;gap:5px;font-size:12px}
+ #lobby .identity .stats #savedCount{padding-inline:10px;min-height:42px}
+ #lobby .coverStage{height:134px}
+ #lobby .coverCaption{font-size:11px}
+ #lobby .splash{margin-block:12px 17px}
+ #lobby .pickHead{gap:8px}
+ #lobby .pickHead h2{font-size:18px}
+ #lobby #teachSwitch{gap:6px;padding-inline:7px}
+}
+@media(max-width:338px){
+ #lobby .coverCaption{flex-direction:column;gap:0;line-height:1.35}
+ #lobby .coverCaption .divider{display:none}
+ #lobby .coverStage{grid-template-rows:minmax(0,1fr) auto}
+ #lobby .wordmark span{display:none}
+ #languages button,#backup{padding-inline:5px}
+}
+@media(orientation:landscape) and (min-width:480px) and (max-height:515px){
+ .pocket #lobby .splash{min-height:0}
+ .pocket #lobby .coverStage{height:clamp(124px,40dvh,176px)}
+ .pocket #lobby .identity .stats{font-size:12px;gap:6px}
+ .pocket #lobby #pickList .chooseRow{container:family / inline-size}
+ .pocket #lobby #pickList .picks .levelPick{padding:6px 8px;gap:3px;min-height:52px}
+ .pocket #lobby #pickList .levelPick small{font-size:12px}
+ .pocket #lobby #pickList .levelPick .stageTag{display:none}
+ .pocket #lobby #pickList .picks{gap:7px}
+ .pocket #languages button,.pocket #backup{min-height:39px}
+ @container family (max-width:402px){
+   .pocket #lobby #pickList .picks .levelPick{padding:6px 4px;text-align:center}
+   .pocket #lobby #pickList .levelPick:has(.compactCount) small{display:none}
+   .pocket #lobby #pickList .levelPick .compactCount{display:flex;align-items:center;justify-content:center;gap:3px;font-size:11px;line-height:1.45;color:#405c83;font-variant-numeric:tabular-nums}
+   .pocket #lobby #pickList .levelPick.cleared .compactCount{color:#076650}
+   .pocket #lobby .compactCount svg{width:14px;height:14px}
+ }
+ @container family (max-width:258px){
+   .pocket #lobby #pickList .chooseRow .picks{grid-template-columns:repeat(2,minmax(0,1fr))}
+ }
+}
+.compactCount{display:none}
+/* Gallery: split panes only when the preview and collection both have room. */
+.exTabs{grid-template-columns:repeat(3,minmax(0,1fr))}
+.exTabs button{padding-inline:6px;min-width:0}
+.exSlot{padding-inline:5px}
+.exGrid{gap:7px}
+@media(max-width:359px),(orientation:landscape) and (max-height:575px){
+ .exGrid{grid-template-columns:repeat(auto-fit,minmax(58px,1fr))}
+ .exTabs button{font-size:12px;gap:4px;min-height:39px}
+}
+@media(max-width:299px),(orientation:landscape) and (max-height:575px) and (max-width:635px){
+ .exTabs button{flex-direction:column;line-height:1.2;gap:2px;padding:5px 4px;min-height:44px}
+ .exGrid{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+@media(max-width:479px) and (max-height:479px){
+ .exBody{grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(192px,1fr) minmax(152px,.82fr);gap:8px;overflow-y:auto;overscroll-behavior:contain}
+ #exHint{display:none}
+ #exWall{overscroll-behavior:auto}
+ .exGrid{grid-template-columns:repeat(auto-fit,minmax(58px,1fr))}
+ .exTabs button{flex-direction:row;min-height:36px}
+}
+/* The short, narrow workspace cannot host a side pane. Reserve room for the board. */
+@media(max-width:479px) and (max-height:479px){
+ .small.pocket{--head:40px;--top:44px;--bottom:24px;--pad:6px;--tap:38px;--nineThumb:clamp(25px,8dvh,36px)}
+ .small.pocket header{height:var(--head)}
+ .small.pocket aside{padding-block:3px 4px}
+ .small.pocket:not(.training) aside{max-height:calc(100dvh - 216px);overflow-y:auto;overscroll-behavior:contain}
+ .small.pocket:not(.training) aside>*{flex:none}
+ .small.pocket:not(.training) #pockets{position:sticky;top:-3px;background:white;z-index:5}
+ .small.pocket.nine[data-panel=tray]:not(.training) aside #tray{grid-template-columns:repeat(6,minmax(0,1fr));gap:3px}
+ .small.pocket.nine[data-panel=tray]:not(.training) aside .tile canvas{height:var(--nineThumb)}
+ .small.pocket.training{--head:0px;--bottom:5px}
+ .small.pocket.training header,.small.pocket.training #statusLine,.small.pocket.training #meter,.small.pocket.training .editing{display:none}
+ .small.pocket.training aside #lesson{padding:3px 6px;display:grid;grid-template-columns:1fr auto;gap:2px 6px;align-items:center}
+ .small.pocket.training #lesson .lessonBar{display:contents}
+ .small.pocket.training #lesson>div[aria-live]{grid-area:1/1/3/2}
+ .small.pocket.training #lessonNum{grid-area:1/2;font-size:11px}
+ .small.pocket.training #stopLesson{grid-area:2/2;min-height:34px;background:#edf3ff;border-radius:8px;padding-inline:6px}
+ .small.pocket.training #lessonTitle{grid-area:1/1;font-size:14px}
+ .small.pocket.training #lessonText{grid-area:2/1;font-size:12px;line-height:1.35;margin:0}
+ .small.pocket.training aside :is(#tools,#tray,#editor){margin-top:5px}
+ .small.pocket.training .tile canvas{height:var(--nineThumb)}
+ .small.pocket.training #tools{--row:38px}
+}
+
+.pocket aside #editor .step{column-gap:3px}
+.pocket aside #editor .step button{padding-inline:2px;min-width:24px}
+.pocket aside #editor .step b{min-width:1em}
+@media(max-width:479px) and (max-height:479px){
+ .small.pocket aside #pockets{box-shadow:0 3px 5px -5px #2346738c}
+ .small.pocket:not(.training) aside{scroll-padding-top:44px}
+ .small.pocket:not(.training) aside:has(.tile){padding-inline:10px;scrollbar-width:thin}
+}
+@media(orientation:landscape) and (min-width:480px) and (max-height:515px){
+ .pocket #lobby .splash{align-self:start;padding-top:5px}
+ .pocket #lobby .identity .stats{flex-wrap:wrap;gap:5px}
+ .pocket #lobby .identity .stats #savedCount{min-height:40px}
+}
+#pop .previewContent{display:contents}
+@media(max-height:630px) and (max-width:479px){
+ #pop.previewDialog[open]{display:flex;flex-direction:column;overflow:hidden;padding:10px 12px 11px}
+ #pop.previewDialog .dialoghead{flex:none;margin-bottom:4px}
+ #pop.previewDialog #content{display:flex;flex-direction:column;min-height:0}
+ #pop.previewDialog .previewContent{display:block;min-height:0;overflow-y:auto;overscroll-behavior:contain;padding:4px 5px 7px;margin-inline:-5px;scroll-padding-block:6px}
+ #pop.previewDialog .previewContent h3:first-child{margin-top:0}
+ #pop.previewDialog #content .buttons{flex:none;padding-top:9px;margin-top:2px;background:white;border-top:1px solid #dce4f2}
+}
+@media(min-height:456px){#pop #content .backupPanel button{min-height:46px}}
+@media(max-width:379px){.small.pocket header .navigator>button:not(#choose){min-width:28px}}
+@media(max-width:479px) and (max-height:630px){
+ #pop.previewDialog #content .miniShelf:not(:has(canvas)){grid-template-columns:repeat(4,minmax(0,1fr))}
+ #pop.previewDialog #content .miniShelf button{min-height:61px;font-size:11px;line-height:1.35;padding-block:6px}
+ #pop.previewDialog #content .miniShelf button svg{height:20px;margin-bottom:3px}
+}
+@media(max-width:310px){
+ #pop.previewDialog #content .miniShelf:not(:has(canvas)){grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+#pop #content p{line-height:1.65}
+#pop #content .backupPanel p{line-height:1.55}
+#pop #content .markKey{gap:6px}
+:lang(en) .brand span{letter-spacing:.01em}
+#lobby .levelPick b,.exTabs b{font-variant-numeric:tabular-nums}
+@media(max-height:455px){
+ #pop #content .backupPanel p{line-height:1.45}
+ #pop.baseDialog #content p{line-height:1.45}
+}
 </style></head>
 <body class="atStart">
 <section id="lobby" aria-labelledby="gameName">
   <div class="welcome">
+    <div class="lobbyBar" data-custom-copy>
+      <div id="languages" role="group"><button id="langZh" lang="zh-CN"><svg viewBox="0 0 30 20" aria-hidden="true"><path fill="#de2910" d="M0 0h30v20H0z"/><g fill="#ffde00"><polygon points="5.000,2.000 6.763,7.427 2.147,4.073 7.853,4.073 3.237,7.427"/><polygon points="9.143,2.514 10.391,1.080 10.224,2.975 9.246,1.343 10.996,2.088"/><polygon points="11.010,4.141 12.718,3.304 11.829,4.985 11.560,3.102 12.884,4.467"/><polygon points="11.038,6.725 12.939,6.657 11.442,7.830 11.964,6.001 12.616,7.787"/><polygon points="9.219,8.375 10.999,9.046 9.165,9.550 10.353,8.064 10.265,9.964"/></g></svg>中文</button><button id="langEn" lang="en"><svg viewBox="0 0 60 40" aria-hidden="true"><path fill="#012169" d="M0 0h60v40H0z"/><path stroke="white" stroke-width="8" d="M0 0l60 40M0 40L60 0"/><path fill="#c8102e" d="M0 0l30 20h-5L0 3.33zM60 40L30 20h5l25 16.67zM0 40l30-20h-5L0 36.67zM60 0L30 20h5L60 3.33z"/><path d="M30 0v40M0 20h60" stroke="white" stroke-width="13"/><path d="M30 0v40M0 20h60" stroke="#c8102e" stroke-width="8"/></svg>English</button></div>
+      <button id="backup" aria-haspopup="dialog"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><rect x="3" y="4" width="18" height="5" rx="1.5"/><path d="M5 9v10a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V9M10 13h4"/></svg><span id="backupLabel"></span></button>
+    </div>
+    <div role="alert" id="lobbyStorage" data-custom-copy hidden><i data-svg="warn"></i><div><strong id="saveAlert"></strong><p id="saveAdvice"></p></div><button id="openSave" aria-haspopup="dialog"></button></div>
     <div class="splash">
       <div class="identity">
         <div class="wordmark"><h1 id="gameName">留一格</h1><span>立体拼图</span></div>
-        <p><span>把拼块装进箱子，</span><span>彼此留出一格空隙。</span></p>
+        <p><span>把拼块装进箱子，</span> <span>彼此留出一格空隙。</span></p>
         <div class="stats"><span id="wonCount"></span><i></i><button id="savedCount" aria-haspopup="dialog"></button></div>
       </div>
-      <div class="coverStage"><canvas id="cover" tabindex="0" role="button" aria-label="4 × 4 × 4 示范解。点击转一面，拖动或用方向键旋转，双击或按 Home 键复位。"></canvas><span class="coverCaption"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M9 16C5 15.6 2 14 2 12C2 9.5 6 8 12 8S22 9.5 22 12C22 14 19 15.5 15 16M17 13L14 16L17 19"/></svg>4 × 4 × 4<span> · </span>拖动旋转</span></div>
+      <div class="coverStage"><canvas id="cover" tabindex="0" role="button" aria-label="4 × 4 × 4 示范解。点击转一面，拖动或用方向键旋转，双击或按 Home 键复位。"></canvas><span class="coverCaption"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M9 16C5 15.6 2 14 2 12C2 9.5 6 8 12 8S22 9.5 22 12C22 14 19 15.5 15 16M17 13L14 16L17 19"/></svg><span>4 × 4 × 4</span><span class="divider"> · </span><span>拖动旋转</span></span></div>
     </div>
     <div class="pickHead"><h2>选择关卡</h2><button id="teachSwitch" role="switch" aria-checked="true">新手教程<i></i><b id="teachState">开</b></button></div>
     <div id="pickList"></div>
@@ -1043,7 +1413,7 @@ body.training:not(.pocket) #arena{bottom:calc(var(--stripBottom) + var(--stripHe
         <div><i data-svg="layers"></i><div><b>收集新解法</b><p>拼出任意一种解即可过关。整箱旋转算同一解，拼块不能镜像翻转。</p></div></div>
       </div>
     </div>
-    <p id="lobbyStorage" hidden>浏览器未允许保存，进度和教程开关只在本页有效。</p>
+    
   </div>
 </section>
 <section id="coach" hidden aria-label="新手教程">
@@ -1057,7 +1427,7 @@ body.training:not(.pocket) #arena{bottom:calc(var(--stripBottom) + var(--stripHe
 <div id="hintBubble" hidden role="tooltip"></div>
 
 <header>
-<button class="brand" id="toStart" aria-label="返回选关首页"><svg viewBox="0 0 40 42" aria-hidden="true"><path d="M20 1 37.3 10.6 20 20.2 2.7 10.6Z" fill="#62b9ff"/><path d="M2 13.7 18.5 23v18L2 31.5Z" fill="#3676ed"/><path d="M38 13.7 21.5 23v18L38 31.5Z" fill="#213d98"/><path d="m15 10.6 5-2.9 5 2.9-5 2.9z" fill="#fff"/></svg>留一格<span>选关首页</span></button>
+<button class="brand" id="toStart" aria-label="返回选关首页"><svg viewBox="0 0 40 42" aria-hidden="true"><path d="M20 1 37.3 10.6 20 20.2 2.7 10.6Z" fill="#62b9ff"/><path d="M2 13.7 18.5 23v18L2 31.5Z" fill="#3676ed"/><path d="M38 13.7 21.5 23v18L38 31.5Z" fill="#213d98"/><path d="m15 10.6 5-2.9 5 2.9-5 2.9z" fill="#fff"/></svg><strong class="brandName">留一格</strong><span>选关首页</span><small data-custom-copy id="storage" role="status" hidden></small></button>
 <div class="navigator">
 <button id="prev" data-i="left" title="上一关" aria-label="上一关"></button>
 <button id="choose" data-i="levels"><strong id="levelname"></strong><i data-svg="down"></i></button>
@@ -1111,7 +1481,7 @@ body.training:not(.pocket) #arena{bottom:calc(var(--stripBottom) + var(--stripHe
 <div class="editing"><b id="selection"></b><button id="remove" data-i="remove">收回</button></div>
 <div class="axislist" id="actions"></div>
 </div>
-<div class="finish"><div id="storage" role="status" hidden>浏览器未允许保存，进度只在本页有效。</div>
+<div class="finish">
 <div id="feedback" aria-live="polite"></div>
 <p class="pulltip">拖入棋盘即可摆放，拖回拼块栏可收回。</p>
 </div>
@@ -1182,23 +1552,120 @@ const valid=p=>p.every(v=>v>=0&&v<N), copy=s=>JSON.parse(JSON.stringify(s));
 const canonical=c=>c.map(p=>p.join(',')).sort().join('/'),eq=(a,b)=>a&&b&&canonical(a)===canonical(b);
 function centered(k){const p=shape(k),delta=mid(p).map(v=>Math.floor((N-1)/2-v));return p.map(t=>plus(t,delta))}
 let training=null;
-let db={},persistent=true;try{db=JSON.parse(localStorage.getItem(keyName)||'{}')||{}}catch{}
+// Language is a preference, independent of puzzle progress.
+const prefKey=keyName+'.language';
+function browserLanguage(){
+ try{
+   const language=navigator.languages?.[0]||navigator.language||'';
+   return /^(zh|cmn|yue)(?:[-_]|$)/i.test(language)?'zh-CN':'en'
+ }catch{return 'en'}
+}
+function firstLanguage(){
+ try{const choice=localStorage.getItem(prefKey);if(choice==='en'||choice==='zh-CN')return choice}catch{}
+ return browserLanguage()
+}
+let isEn=firstLanguage()==='en';
+const L=(zh,en)=>isEn?en:zh;
+const staticCopy={"留一格": "Leave a Gap", "立体拼图": "3D Puzzle", "把拼块装进箱子，": "Pack the cube.", "彼此留出一格空隙。": "Keep the pieces apart.", "4 × 4 × 4 示范解。点击转一面，拖动或用方向键旋转，双击或按 Home 键复位。": "A 4 × 4 × 4 solution. Click to turn, drag or use the arrow keys to rotate. Double-click or press Home to reset.", "拖动旋转": "Drag to spin", "选择关卡": "Levels", "新手教程": "Tutorial", "开": "On", "基本规则": "How to play", "全部装入": "Fit every piece", "拖入本关所有拼块，每个用一次。可以贴箱壁，不能伸出箱外。": "Use each piece once. Pieces may touch the walls, but every cell must stay inside the box.", "彼此不接触": "Leave a gap", "不同拼块不能重叠，面、棱、角也不能相碰。只检查最后的摆法。": "No two pieces can overlap or touch, even at an edge or a corner. Only the final positions count.", "收集新解法": "Collect solutions", "拼出任意一种解即可过关。整箱旋转算同一解，拼块不能镜像翻转。": "Find any solution to clear a level. Turning the whole box counts as the same solution. Pieces cannot be mirrored.", "浏览器未允许保存，进度和教程开关只在本页有效。": "Saving is blocked. Progress, language and tutorial settings last only until you close or reload this page.", "退出练习": "Exit tutorial", "返回选关首页": "Back to levels", "选关首页": "Levels", "上一关": "Previous level", "下一关": "Next level", "查看解法收藏": "View saved solutions", "查看玩法": "How to play", "玩法": "Help", "退出": "Exit ", "专注": "Focus", "常用操作": "Quick controls", "选底面或切换自由 3D": "Choose a base or switch to Free 3D", "拼块可贴箱壁，彼此不能重叠或碰面、棱、角。": "Pieces can touch walls, but never each other.", "拖动限界": "Bounds", "透过已放的拼块看选中块": "See the selected piece through the others", "透明": "Fade", "按底面逐层展开": "Spread the layers parallel to the base", "分层": "Layers", "恢复初始视角": "Reset the viewing angle", "恢复视角": "Reset view", "立体拼图操作区": "3D puzzle board", "三面投影": "Projections on three planes", "投影": "Project", "底面 XY 投影射线": "XY projection lines", "底面 XY · 沿 Z 轴投影": "XY plane · project along Z", "侧面 XZ 投影射线": "XZ projection lines", "侧面 XZ · 沿 Y 轴投影": "XZ plane · project along Y", "侧面 YZ 投影射线": "YZ projection lines", "侧面 YZ · 沿 X 轴投影": "YZ plane · project along X", "拖动 XY": "Drag XY", "拖空白旋转": "Drag empty space to orbit", "滚轮 Z": "Scroll Z", "视图缩放": "Zoom", "分层动画": "Layer animation", "暂停动画": "Pause animation", "分层动画进度": "Layer animation progress", "缩小": "Zoom out", "恢复 100% 并居中": "Center at 100%", "恢复原始比例并居中": "Reset zoom and center", "放大": "Zoom in", "平移画面，也可按住 Shift 拖动": "Pan the view or hold Shift and drag", "平移画面": "Pan view", "撤销": "Undo", "重做": "Redo", "重来": "Reset", "棋盘面板": "Board panels", "拼块": "Pieces", "调整": "Edit", "工具": "Tools", "棋盘工具": "Board tools", "视角": "View", "辅助": "Aids", "合拢后可用": "Fold to use", "拼块栏": "Pieces", "收回": "Return", "浏览器未允许保存，进度只在本页有效。": "Saving is blocked. Progress lasts only until you close or reload this page.", "拖入棋盘即可摆放，拖回拼块栏可收回。": "Drag back to the tray to return a piece.", "关闭": "Close", "返回": "Back", "解法展览": "Gallery", "已解锁": "Found", "上一个展位": "Previous solution", "下一个展位": "Next solution", "旋转": "Spin", "视角复位": "Reset view", "全部展位": "All solutions", "按解锁状态筛选": "Filter by progress", "全部": "All", "未解锁": "Locked"};
+const bindings=[];
+for(const el of document.querySelectorAll('body *:not(script):not(style)')){
+ if(el.closest('[data-custom-copy]'))continue;
+ for(const attr of ['title','aria-label']){
+   const raw=el.getAttribute(attr);
+   if(raw&&staticCopy[raw])bindings.push(()=>el.setAttribute(attr,L(raw,staticCopy[raw])))
+ }
+ for(const n of el.childNodes){
+   if(n.nodeType!==3)continue;
+   const raw=n.data,source=raw.trim(),phrase=staticCopy[source];
+   if(phrase)bindings.push(()=>{n.data=L(raw,raw.replace(source,phrase))})
+ }
+}
+function paintLanguage(){
+ document.documentElement.lang=L('zh-CN','en');
+ document.title=L('留一格 · 全 261 种 · 精选十二关','Leave a Gap · 12 puzzles from 261 shapes');
+ $('langEn').setAttribute('aria-pressed',String(isEn));
+ $('langZh').setAttribute('aria-pressed',String(!isEn));
+ $('languages').setAttribute('aria-label',L('选择语言','Language'));
+ for(const localize of bindings)localize();
+ const focus=$('focusView');
+ focus.setAttribute('aria-label',focus.getAttribute('aria-pressed')==='true'?L('退出专注','Exit focus'):L('专注','Focus'));
+ $('backupLabel').textContent=L('存档管理','Saves');
+ $('backup').setAttribute('aria-label',L('导出或导入存档','Export or import progress'));
+ $('openSave').textContent=L('备份与重试','Save options');
+ $('storage').textContent=L('未保存','Unsaved');
+}
+function chooseLanguage(en){
+ isEn=en;
+ try{localStorage.setItem(prefKey,L('zh-CN','en'))}catch{}
+ hideBubble();finishMotion();paintLanguage();
+ lessons=lessonList();lastView='';trayLevel=null;delete $('album').dataset.tally;
+ createAxes();refresh();syncPlayback();updateStorageInfo();showLobby()
+}
+$('langEn').onclick=()=>chooseLanguage(true);
+$('langZh').onclick=()=>chooseLanguage(false);
+$('openSave').onclick=$('backup').onclick=()=>openBackup();
+paintLanguage();
+
+// Never overwrite unreadable saves, or a board changed by another tab.
+let db={},persistent=true,storageIssue='',lastWritten=null,unread=false;
+function reason(error){return error?.name==='QuotaExceededError'?'quota':'blocked'}
+try{
+ lastWritten=localStorage.getItem(keyName);
+ if(lastWritten!==null){
+  try{
+   const data=validateBackup(lastWritten,true);
+   if(!data||typeof data!=='object'||Array.isArray(data))throw Error();
+   db=data
+  }catch{storageIssue='invalid';persistent=false}
+ }
+}catch(e){storageIssue=reason(e);unread=true;persistent=false}
+function updateStorageInfo(){
+ const warning=$('lobbyStorage');
+ warning.hidden=$('storage').hidden=persistent;
+ document.body.classList.toggle('notSaved',!persistent);
+ if(!persistent){
+  $('saveAlert').textContent=({
+   quota:L('存储空间不足，无法自动保存','Storage full. Autosave is off.'),
+   changed:L('其他页面已修改存档，自动保存已暂停','Another tab changed this save. Autosave paused.'),
+   invalid:L('无法读取旧存档，已保护原文件','Cannot read the previous save. It has been left intact.'),
+   blocked:L('浏览器未允许保存进度','This browser blocked saving.')
+  })[storageIssue];
+  $('saveAdvice').textContent=L('离开或刷新前请先导出存档，否则本次进度会丢失。','Export before reloading or leaving to keep this session’s progress.');
+  $('toStart').setAttribute('aria-label',L('进度未保存，返回首页备份','Unsaved progress. Return to levels to export.'))
+ }else $('toStart').setAttribute('aria-label',L('返回选关首页','Back to levels'))
+}
+function save(){
+ if(!training){db.last=index;db[level().id]=copy(state)}
+ const was=persistent;
+ if(!['changed','invalid'].includes(storageIssue)){
+  try{
+   const last=localStorage.getItem(keyName);
+   if(last!==lastWritten){storageIssue='changed';persistent=false}
+   else{
+    const next=JSON.stringify(db);
+    if(next!==lastWritten||!persistent)localStorage.setItem(keyName,next);
+    lastWritten=next;
+    if(localStorage.getItem(keyName)!==next)throw Error('Storage unavailable');
+    persistent=true;storageIssue='';unread=false
+   }
+  }catch(e){storageIssue=reason(e);persistent=false}
+ }
+ updateStorageInfo();
+ if(was&&!persistent&&!$('lobby').hidden)return;
+ if(was&&!persistent&&!training)notice(L('未保存 · 请回首页导出存档','Unsaved · Go to Levels to export'))
+}
+
 let limited=db.limited!==false;
 const rays=axes.map(j=>db.rays?.[j]!==false);
 const basis={3:[1,2,3],'-3':[1,-2,-3],2:[1,-3,2],'-2':[1,3,-2],1:[2,3,1],'-1':[-2,3,-1]};
 let base=Number.isInteger(db.base)&&Math.abs(db.base)<=3?db.base:0;
 const axisIndex=a=>Math.abs(a)-1, planeName=['YZ','XZ','XY'];
-const baseLabel=a=>a?'XYZ'[axisIndex(a)]+' = '+(a<0?N:1):'自由 3D';
+const baseLabel=a=>a?'XYZ'[axisIndex(a)]+' = '+(a<0?N:1):L('自由 3D',"Free 3D");
 const localBasis=()=>basis[base]||basis[3];
 const toLocal=(p,span=0)=>localBasis().map(a=>a<0?span-p[axisIndex(a)]:p[axisIndex(a)]);
 const toWorld=d=>localBasis().reduce((v,a,i)=>{v[axisIndex(a)]=Math.sign(a)*d[i];return v},[0,0,0]);
 let index,N,ids,state,undoStack=[],redoStack=[],mode='iso',ghost=false,yaw=.6,pitch=.53,drag=null,toastId;
 const level=()=>levels[index];
-function save(){
- if(!training){db.last=index;db[level().id]=copy(state)}
- try{localStorage.setItem(keyName,JSON.stringify(db));persistent=true}catch{persistent=false}
- $('storage').hidden=persistent
-}
 const activeCells=()=>state.pieces[state.active]||[];
 const present=()=>ids.filter(k=>state.pieces[k]);
 const onShelf=k=>state.shelf[k]||shape(k);
@@ -1241,7 +1708,7 @@ function resetLevel(){
 }
 function choosePiece(k){
  if(drag||!ids.includes(k)||k===state.active)return;
- if(!state.pieces[k]){notice('把 '+letter(k)+' 拖进棋盘');return}
+ if(!state.pieces[k]){notice(L('把 ',"Drag ")+letter(k)+L(' 拖进棋盘'," onto the board"));return}
  state.active=k;save();refresh()
 }
 // Every pair on the board takes part, independently of selection.
@@ -1424,13 +1891,13 @@ function updateViewLabels(p){
  const depth=depthAxis(p),key=[mode,base,depth,N].join();
  if(lastView!==key){
    lastView=key;
-   $('dragInfo').textContent='拖动 '+planeName[depth];
-   $('scrollInfo').textContent='滚轮 '+'XYZ'[depth];
+   $('dragInfo').textContent=L('拖动 ',"Drag ")+planeName[depth];
+   $('scrollInfo').textContent=L('滚轮 ',"Scroll ")+'XYZ'[depth];
    for(const j of axes){
      const s=$('v'+j).closest('.axis').querySelector('span');
-     const t=base?['横向','纵向','高度'][localBasis().map(axisIndex).indexOf(j)]:(depth===j?'远近':'平移');
+     const t=base?[L('横向',"Across"),L('纵向',"Along"),L('高度',"Height")][localBasis().map(axisIndex).indexOf(j)]:(depth===j?L('远近',"Depth"):L('平移',"Move"));
      s.lastChild.nodeValue=t;
-     const label=(base&&j===depth?'底面 ':'')+planeName[j]+' 投影 · 沿 '+'XYZ'[j]+' 轴';
+     const label=(base&&j===depth?L('底面 ',"Base "):'')+planeName[j]+L(' 投影 · 沿 '," projection along ")+'XYZ'[j]+L(' 轴'," axis");
      $('ray'+j).title=label;$('ray'+j).setAttribute('aria-label',label)
    }
  }
@@ -1612,7 +2079,7 @@ function draw(now=performance.now()){
    if(!valid(pos))box.push(...cube(pos));
    arr.push({k,pos,selected:k===state.active,bad:check.bad.has(pos),depth:p(center(pos))[2],c:colors[k]})
  }
- const cam=(drag?.moving&&mode==='iso')?drag.camera:lensCam(space(w,h,box,p,Math.min(.89,1-53/w,1-57/h),-3),w,h,optics.iso);
+ const cam=(drag?.moving&&mode==='iso')?drag.camera:lensCam(space(w,h,box,p,Math.min(.89,1-Math.min(53/w,.32),1-Math.min(57/h,.32)),-3),w,h,optics.iso);
  updateViewLabels(cam.p);
  if(t>0){unfold(g,w,h,cam,t,arr,check);return}
  scene=cam;axesView(g,cam);
@@ -1686,8 +2153,8 @@ function showFrame(){if(flight)showPlayback(flight,spread,$)}
 function showPlayback(flight,spread,$){
  $('scrub').value=Math.round(spread*1000);
  const step=spread<.408?0:spread<.757?1:2;
- const label=flight.to?['沿层切开','移开各层','放平各层'][step]:['拼合各层','收拢各层','抬起各层'][step];
- const stateLabel=flight.paused?'已暂停':'播放中';
+ const label=flight.to?[L('沿层切开',"Slicing"),L('移开各层',"Spreading"),L('放平各层',"Flattening")][step]:[L('拼合各层',"Joining"),L('收拢各层',"Stacking"),L('抬起各层',"Lifting")][step];
+ const stateLabel=flight.paused?L('已暂停',"Paused"):L('播放中',"Playing");
  if($('playState').textContent!==stateLabel)$('playState').textContent=stateLabel;
  if($('playPhase').textContent!==label)$('playPhase').textContent=label;
  const percent=Math.round(spread*100)+'%';
@@ -1699,10 +2166,10 @@ function applyPlayback(){
  $('timeline').hidden=!flight;
  $('projections').hidden=!!flight||mode==='layers';
  $('sliceInfo').hidden=!!flight||mode==='iso';
- $('lens').setAttribute('aria-label',flight?'分层播放控制':'视图缩放');
+ $('lens').setAttribute('aria-label',flight?L('分层播放控制',"Layer playback"):L('视图缩放',"Zoom"));
 
  if(!flight){
-   $('sliceInfo').textContent=(base?'沿 ':'默认 ')+'XYZ'[axisIndex(localBasis()[2])]+' 轴 · '+N+' 层';
+   $('sliceInfo').textContent=(base?L('沿 ',"Along "):L('默认 ',"Default "))+'XYZ'[axisIndex(localBasis()[2])]+L(' 轴 · '," · ")+N+L(' 层'," layers");
    return
  }
  syncPlayButton(flight,$);showFrame()
@@ -1711,7 +2178,7 @@ function syncPlayButton(job,$){
  const stopped=job.paused;
  $('timeline').classList.toggle('paused',!!stopped);
  $('pauseMark').setAttribute('d',stopped?'M5 2L18 10L5 18Z':'M4 3h4v14H4zm8 0h4v14h-4z');
- $('pause').title=stopped?'继续动画':'暂停动画';
+ $('pause').title=stopped?L('继续动画',"Resume animation"):L('暂停动画',"Pause animation");
  $('pause').setAttribute('aria-label',$('pause').title);
 }
 $('pause').onclick=()=>{
@@ -1954,7 +2421,7 @@ function syncPanel(){
  for(const [name,id] of Object.entries(panelTabs)){
    const active=name===open,e=$(id);
    e.setAttribute('aria-expanded',String(active));
-   e.setAttribute('aria-label',(active?'收起':'展开')+({tray:'拼块栏',editor:'拼块调整',tools:'棋盘工具'})[name]+(name==='tray'?'，已入场 '+present().length+' / '+ids.length:''))
+   e.setAttribute('aria-label',(active?L('收起',"Collapse "):L('展开',"Expand "))+({tray:L('拼块栏',"Pieces"),editor:L('拼块调整',"Piece controls"),tools:L('棋盘工具',"Board tools")})[name]+(name==='tray'?L('，已入场 ',", placed ")+present().length+' / '+ids.length:''))
  }
  $('toolsTab').classList.toggle('panActive',hand);
  if(was!==open){
@@ -1985,7 +2452,7 @@ function setupCompact(){
    body.classList.toggle('small',small.matches);
    body.classList.toggle('studio',desk);
    focus.setAttribute('aria-pressed',String(desk));
-   focus.setAttribute('aria-label',desk?'退出专注':'专注');
+   focus.setAttribute('aria-label',desk?L('退出专注',"Exit focus"):L('专注',"Focus"));
    if(compact===enabled)return;
    if(drag||pinch)cancelInput();
    compact=enabled;
@@ -2401,7 +2868,7 @@ function moveLesson(previous){
  const lesson=$('lesson'),r=rectOf(lesson);
  if(!previous||!previous.width){appear(lesson,9,210);appear($('spot'),0,195);return}
  if(Math.abs(previous.x-r.x)+Math.abs(previous.y-r.y)>1)
-   brief(lesson,[{transform:towards(r,previous)},{transform:'none'}],230);
+   brief(lesson,[{opacity:.55},{opacity:1}],165);
  const bars=$('meter').children;
  const tick=bars[training.step];
  if(tick)brief(tick,[{transformOrigin:'left',transform:'scaleX(.15)'},{transformOrigin:'left',transform:'none'}],200);
@@ -2428,12 +2895,16 @@ const ico={
 const svg=k=>'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="'+ico[k]+'"/></svg>';
 document.querySelectorAll('[data-i]').forEach(b=>b.insertAdjacentHTML('afterbegin',svg(b.dataset.i)));
 document.querySelectorAll('[data-svg]').forEach(b=>b.innerHTML=svg(b.dataset.svg));
-const actionNames=['左右','前后','高度'];
+function createAxes(){
+ $('actions').replaceChildren();
+ const actionNames=[L('左右',"Across"),L('前后',"Along"),L('高度',"Height")];
 axes.forEach(j=>{
  const l='XYZ'[j],div=document.createElement('div');div.className='axis';
- div.innerHTML='<span><strong style="color:'+['#ae3949','#0a8560','#3460c2'][j]+'">'+l+'</strong>'+actionNames[j]+'</span><div class="step"><button id="m'+j+'" aria-label="'+l+' 减一格">'+svg('minus')+'</button><b id="v'+j+'"></b><button id="p'+j+'" aria-label="'+l+' 加一格">'+svg('plus')+'</button></div><button data-axis="'+l+'" class="turn" id="r'+j+'" aria-label="绕 '+l+' 轴旋转 90 度">'+svg('turn')+'转 90°</button>';
+ div.innerHTML='<span><strong style="color:'+['#ae3949','#0a8560','#3460c2'][j]+'">'+l+'</strong>'+actionNames[j]+'</span><div class="step"><button id="m'+j+'" aria-label="'+l+L(' 减一格">'," −1 cell\">")+svg('minus')+'</button><b id="v'+j+'"></b><button id="p'+j+'" aria-label="'+l+L(' 加一格">'," +1 cell\">")+svg('plus')+'</button></div><button data-axis="'+l+'" class="turn" id="r'+j+L('" aria-label="绕 ',"\" aria-label=\"Rotate around ")+l+L(' 轴旋转 90 度">'," by 90°\">")+svg('turn')+L('转 90°</button>',"90°</button>");
  $('actions').append(div);$('m'+j).onclick=()=>moveBy(one(j,-1));$('p'+j).onclick=()=>moveBy(one(j,1));$('r'+j).onclick=()=>rotate(j)
 });
+}
+createAxes();
 // Each switch stays tied to a coordinate plane as the camera turns.
 const panelFaces=['M12 2 22 7v10l-10-5Z','M12 2 2 7v10l10-5Z','M2 17l10-5 10 5-10 5Z'];
 for(const j of axes){
@@ -2445,14 +2916,14 @@ for(const j of axes){
    b.setAttribute('aria-pressed',String(rays[j]));save();requestDraw()
  }
 }
-const labels=['重叠','碰面','碰棱','碰角'];
+const conflictLabels=()=>[L('重叠',"Overlap"),L('碰面',"Face"),L('碰棱',"Edge"),L('碰角',"Corner")];
 let trayLevel=null;
 function tray(test){
  if(trayLevel!==index){
   trayLevel=index;$('tray').replaceChildren();
   for(const k of ids){
     const t=document.createElement('button');t.id='piece'+k;t.className='tile';t.style.setProperty('--tile',colors[k]);
-    t.innerHTML='<canvas aria-hidden="true"></canvas><span><i class="dot"></i>'+letter(k)+' '+code(k)+'</span><i class="flag">'+svg('check')+'已入场</i>';
+    t.innerHTML='<canvas aria-hidden="true"></canvas><span><i class="dot"></i>'+letter(k)+' '+code(k)+'</span><i class="flag">'+svg('check')+L('已入场</i>',"Placed</i>");
     bindTile(t,k);$('tray').append(t)
   }
  }
@@ -2460,7 +2931,7 @@ function tray(test){
    const t=$('piece'+k),on=!!state.pieces[k],problem=test.involved.has(k);
    t.classList.toggle('placed',on);t.classList.toggle('problem',problem);
    t.setAttribute('aria-pressed',String(k===state.active));t.querySelector('.flag').hidden=!on;
-   t.title=letter(k)+' · '+code(k)+(on?' · 已入场，点选定位':' · 拖入棋盘')+(problem?' · 有冲突':'');
+   t.title=letter(k)+' · '+code(k)+(on?L(' · 已入场，点选定位'," · Placed. Select on board"):L(' · 拖入棋盘'," · Drag onto the board"))+(problem?L(' · 有冲突'," · Conflict"):'');
    t.setAttribute('aria-label',t.title);
    const key=base+'/'+(state.pieces[k]||onShelf(k)).join('/');
    if(t.dataset.pose!==key){t.dataset.pose=key;mini(t.querySelector('canvas'),k)}
@@ -2472,14 +2943,14 @@ function refresh(){
  document.body.classList.toggle('nine',N===7);document.body.classList.toggle('empty',!count);
  const tally=collection().length+' / '+level().total;
  if($('album').dataset.tally!==tally){
-   $('album').dataset.tally=tally;$('album').innerHTML=svg('layers')+'<span>解法</span>'+tally
+   $('album').dataset.tally=tally;$('album').innerHTML=svg('layers')+L('<span>解法</span>',"<span>Solutions</span>")+tally
  }
- $('levelname').textContent='关卡 '+level().id;$('size').textContent=N+' × '+N+' × '+N;
- $('goalcount').textContent=ids.length+' 块';$('progress').textContent='已入场 '+count+' / '+ids.length;
+ $('levelname').textContent=L('关卡 ',"Level ")+level().id;$('size').textContent=N+' × '+N+' × '+N;
+ $('goalcount').textContent=ids.length+L(' 块'," pieces");$('progress').textContent=L('已入场 ',"Placed ")+count+' / '+ids.length;
  $('prev').disabled=index===0;$('next').disabled=index===levels.length-1;
  $('undo').disabled=!undoStack.length;$('redo').disabled=!redoStack.length;
  const previousSelection=$('selection').textContent;
- $('selection').innerHTML=k?'<span style="--tile:'+colors[k]+'" class="dot"></span>'+letter(k)+'　'+code(k):'从拼块栏拖入棋盘';
+ $('selection').innerHTML=k?'<span style="--tile:'+colors[k]+'" class="dot"></span>'+letter(k)+'　'+code(k):L('从拼块栏拖入棋盘',"Drag in a piece");
  if(!drag&&!panelMotion&&previousSelection!==$('selection').textContent&&$('selection').offsetWidth)
    appear($('selection'),4,130);
  $('remove').disabled=!k;
@@ -2489,25 +2960,25 @@ function refresh(){
    for(const d of [-1,1])$((d>0?'p':'m')+j).disabled=!k||!delta(c,one(j,d))[j]
  }
  $('feedback').classList.toggle('invalid',!test.ok);
- const groups=labels.map((name,i)=>{
+ const groups=conflictLabels().map((name,i)=>{
    const pairs=[...new Set(test.marks.filter(o=>o.kind===i).map(o=>letter(o.a)+letter(o.b)))];
-   return pairs.length?'<span class="reason kind'+i+'" title="'+pairs.join('、')+'"><i></i>'+name+' '+(pairs.length>2?pairs.length+' 组':pairs.join('、'))+'</span>':''
+   return pairs.length?'<span class="reason kind'+i+'" title="'+pairs.join(L('、',", "))+'"><i></i>'+name+' '+(pairs.length>2?pairs.length+L(' 组'," pairs"):pairs.join(L('、',", ")))+'</span>':''
  }).join('');
- const outside=test.outside.size?'<span class="reason kind0"><i></i>越界 '+[...test.outside].map(letter).join('、')+'</span>':'';
- const status=!test.ok?outside+groups:!count?'把拼块拖到箱内开始':count===ids.length?(drag?'松开检查摆法':'本关已完成'):'没有接触或重叠';
+ const outside=test.outside.size?L('<span class="reason kind0"><i></i>越界 ',"<span class=\"reason kind0\"><i></i>Outside ")+[...test.outside].map(letter).join(L('、',", "))+'</span>':'';
+ const status=!test.ok?outside+groups:!count?L('把拼块拖到箱内开始',"Drag a piece into the box"):count===ids.length?(drag?L('松开检查摆法',"Release to check"):L('本关已完成',"Level complete")):L('没有接触或重叠',"No contact or overlap");
  const feel=$('feedback'),feedbackHTML=svg(test.ok?(count?'ok':'grab'):'warn')+status;
  if(feel.dataset.message!==feedbackHTML){
    feel.dataset.message=feedbackHTML;feel.innerHTML=feedbackHTML;
    if(!drag&&!panelMotion&&feel.offsetWidth)appear(feel,3,135)
  }
- $('baseName').textContent=base?'底面 '+baseLabel(base).replace(' = ',''):'自由 3D';
- $('base').setAttribute('aria-label',(base?'底面 '+baseLabel(base):'自由 3D，无底面')+'，切换底面');
- $('sliceName').textContent=mode==='layers'?'合拢':'分层';
- $('slice').title=mode==='layers'?'合拢立方体':'按底面逐层展开';
- $('slice').setAttribute('aria-label',mode==='layers'?'合拢':'分层');
+ $('baseName').textContent=base?L('底面 ',"Base ")+baseLabel(base).replace(' = ',''):L('自由 3D',"Free 3D");
+ $('base').setAttribute('aria-label',(base?L('底面 ',"Base ")+baseLabel(base):L('自由 3D，无底面',"Free 3D, no fixed base"))+L('，切换底面',", change base"));
+ $('sliceName').textContent=mode==='layers'?L('合拢',"Fold"):L('分层',"Layers");
+ $('slice').title=mode==='layers'?L('合拢立方体',"Fold into a cube"):L('按底面逐层展开',"Spread the layers parallel to the base");
+ $('slice').setAttribute('aria-label',mode==='layers'?L('合拢',"Fold"):L('分层',"Layers"));
  for(const [id,v] of [['slice',mode==='layers'],['ghost',ghost],['limit',limited]])$(id).setAttribute('aria-pressed',String(v));
- $('limit').innerHTML=svg(limited?'lock':'free')+'<span>拖动限界</span>';
- $('limit').title=limited?'拖动限界已开，点击允许拖到箱外':'拖动限界已关，点击限制在箱内';
+ $('limit').innerHTML=svg(limited?'lock':'free')+L('<span>拖动限界</span>',"<span>Bounds</span>");
+ $('limit').title=limited?L('拖动限界已开，点击允许拖到箱外',"Bounds on. Allow dragging outside the box"):L('拖动限界已关，点击限制在箱内',"Bounds off. Keep drags inside the box");
  $('limit').setAttribute('aria-label',$('limit').title);
  syncLens();tray(test);syncPanel();requestDraw()
 }
@@ -2519,6 +2990,10 @@ function modal(title,html,buttons=[],anchor){
  const from=anchor||document.activeElement?.closest?.('button')||dialogFrom;
  hideBubble();$('pop').classList.remove('previewDialog','baseDialog');
  $('heading').textContent=title;$('content').innerHTML=html;
+ if($('content').querySelector('.showpieces')){
+   const box=document.createElement('div');box.className='previewContent';
+   box.append(...$('content').childNodes);$('content').append(box)
+ }
  if(buttons.length){
    const r=document.createElement('div');r.className='buttons';
    for(let [label,fn,primary]of buttons){
@@ -2538,9 +3013,20 @@ $('pop').onclick=e=>{if(e.target===$('pop')){const b=e.target.getBoundingClientR
 function selectLevel(){showLobby()}
 function winner(hit){
  const [fresh,j]=hit,total=level().total,num=collection().length;
- modal('关卡 '+level().id,'<div class="victory">'+svg('check')+'<b>'+(fresh?'解锁了新摆法！':'这份解法已收藏')+'</b><p>解法 '+(j+1)+'　·　已解锁 '+num+' / '+total+'</p></div>',[['查看收藏',openAlbum],num<total?['再拼一次',resetLevel,true]:index<levels.length-1?['下一关',()=>advanceLevel(index+1),true]:['选择关卡',selectLevel,true]])
+ modal(L('关卡 ',"Level ")+level().id,'<div class="victory">'+svg('check')+'<b>'+(fresh?L('解锁了新摆法！',"New solution!"):L('这份解法已收藏',"Solution already saved"))+L('</b><p>解法 ',"</b><p>Solution ")+(j+1)+L('　·　已解锁 '," · Found ")+num+' / '+total+'</p></div>',[[L('查看收藏',"View solutions"),openAlbum],num<total?[L('再拼一次',"Play again"),resetLevel,true]:index<levels.length-1?[L('下一关',"Next level"),()=>advanceLevel(index+1),true]:[L('选择关卡',"Levels"),selectLevel,true]])
 }
-$('help').onclick=()=>modal('怎么玩',`<h3>把本关的拼块全部放进箱子</h3><p>可以贴着箱壁。不同拼块之间不能重叠，也不能面贴面、棱碰棱，或只碰一个角。只有重叠和伸出箱外的格子会整格变红。只检查最后的位置，没有重力或装入路径限制。</p>
+$('help').onclick=()=>modal(L('怎么玩','How to play'),isEn?`<h3>Fit every piece inside the box</h3><p>Pieces can touch the walls, but never each other, even along an edge or at a corner. Only cells that overlap or stick out turn fully red. Only the final arrangement matters. There is no gravity and no need to find a path into the box.</p>
+<div class="markKey"><span class="reason kind1"><i></i>Face</span><span class="reason kind2"><i></i>Edge</span><span class="reason kind3"><i></i>Corner</span><span class="reason kind0"><i></i>Overlap or outside</span></div>
+<p>Pink faces, orange lines and purple dots mark contact. You can see these marks through other pieces. Turn the box to tell which ones are closer.</p>
+<div class="pocketHelp"><h3>Panels and touch</h3><p>Tap Pieces, Edit or Tools to open or close a panel. Drop a piece on the Pieces tab to return it. Pinch to zoom, slide two fingers to pan and tap the percentage to recenter. Select a piece and open Edit to move or turn it.</p></div>
+<h3>Place a piece</h3><p>Drag from the tray into the box and release. Pick another piece or tap a placed piece in the tray to select it again. Drag it back to the tray or tap Return to put it away. The level clears automatically when every piece fits.</p>
+<p>Drag the selected piece and scroll to change its height or depth. Use − and + to move one cell along X, Y or Z. Turn buttons rotate the piece 90° around that axis. Each number is the lowest cell the piece occupies along that axis, starting at 1.</p>
+<h3>Zoom and layers</h3><p>Use − and +, pinch, or hold Alt / Option and scroll to zoom. Tap the percentage to recenter at 100%. Choose the four-way arrow or hold Shift and drag to pan.</p><p>Choose Layers to split the box parallel to the base and lay the slices flat. Pause or drag the slider to inspect the animation. Press play to resume or Fold to return to the original view. In layer view, scroll to zoom and drag empty space to pan. You can still place and edit pieces. Only cells inside the box appear.</p>
+<h3>Base and projections</h3><p><span class="deskHelp">Use the view button beside the box size</span><span class="pocketHelp">Open Tools and tap the button beside View</span> to set a base or choose Free 3D. In Free 3D, pieces move on the grid plane facing you. Scroll to adjust depth. Layers and thumbnails use the original Z axis.</p>
+<p>In 3D, XY, XZ and YZ toggle projection lines and shadows on the far walls. They follow your selection and viewing angle.</p>
+<h3>View and bounds</h3><p>Drag empty space to orbit the box. Fade dims the other pieces. Use Layers to view each slice from bottom to top. A dark outline marks your selection.</p><p>Tap Bounds or the lock icon to turn off the walls and park a piece outside. It stays there when you switch pieces. Turns can cross the walls even with Bounds on. Bring every piece inside to finish.</p>
+<div class="deskHelp"><h3>Focus mode</h3><p>Choose Focus at the top right or press F to hide extra controls. Use the side tabs to open and close panels. Drop a piece on Pieces to return it. Esc or F restores the full view.</p></div><h3>Keyboard</h3><p>Use the arrow keys to move on the drag plane. Q and E move along the scroll axis. X, Y and Z turn the selected piece. Select placed pieces with 1–9, J (10) or K (11). Backspace returns a piece. ⌘ / Ctrl + Z undoes the last move. Open the solution counter at the top to see your saved arrangements. ${persistent?'Progress is saved in this browser.':'Autosave is off. Export your progress from Levels before closing or reloading this page.'}</p>`:
+`<h3>把本关的拼块全部放进箱子</h3><p>可以贴着箱壁。不同拼块之间不能重叠，也不能面贴面、棱碰棱，或只碰一个角。只有重叠和伸出箱外的格子会整格变红。只检查最后的位置，没有重力或装入路径限制。</p>
 <div class="markKey"><span class="reason kind1"><i></i>碰面</span><span class="reason kind2"><i></i>碰棱</span><span class="reason kind3"><i></i>碰角</span><span class="reason kind0"><i></i>重叠或越界</span></div>
 <p>粉红色标出相贴的面，橙线标出相碰的棱，紫色圆点标出相碰的角。隔着其他拼块也能看到标记，转动视角可以区分前后。</p>
 <div class="pocketHelp"><h3>收放面板</h3><p>点「拼块」「调整」或「工具」展开，再点一次收起。将拼块拖回「拼块」按钮也能收回。双指捏合缩放，双指同向拖动平移，点百分比恢复居中。选好拼块后点「调整」移动或旋转。</p></div>
@@ -2550,19 +3036,19 @@ $('help').onclick=()=>modal('怎么玩',`<h3>把本关的拼块全部放进箱�
 <h3>底面和投影</h3><p><span class="deskHelp">点箱子尺寸旁的视角按钮</span><span class="pocketHelp">打开「工具」，点「视角」旁的按钮</span>，可任选底面，或选「自由 3D」从任意方向查看。自由模式会沿最正对你的网格面拖动，滚轮调远近。自由模式下，分层和缩略图都以原来的 Z 轴为准。</p>
 <p>立体视图的 XY、XZ、YZ 分别控制三个方向的虚线和投影。投影落在对应的远侧箱壁上，随当前拼块和视角更新。</p>
 <h3>视角和边界</h3><p>拖空白处转视角。透明模式淡化其他块，分层模式由下往上显示各层，深色描边标记选中的块。</p><p>点「拖动限界」开关或锁形按钮切换。关掉后可以把拼块拖到旁边暂放，换块后仍留在那里。旋转随时可以转出边界，只有全部回到箱内才能通关。</p>
-<div class="deskHelp"><h3>专注模式</h3><p>点右上角「专注」或按 F 收起工具和拼块栏。点侧栏按钮展开，再点收起。拼块可直接拖回「拼块」按钮。按 Esc 或 F 恢复完整界面。</p></div><h3>键盘操作</h3><p>方向键沿拖动平面移动，Q / E 沿滚轮方向移动。X、Y、Z 旋转，1 至 9 选已入场的前九块，J、K 选第十、十一块，退格键收回，⌘ / Ctrl + Z 撤销。通关会自动收藏三维布局，点击顶部解法按钮可查看。${persistent?'进度保存在本机浏览器。':'浏览器未允许保存，进度只在本页有效。'}</p>`,[['继续拼图',null,true]]);
+<div class="deskHelp"><h3>专注模式</h3><p>点右上角「专注」或按 F 收起工具和拼块栏。点侧栏按钮展开，再点收起。拼块可直接拖回「拼块」按钮。按 Esc 或 F 恢复完整界面。</p></div><h3>键盘操作</h3><p>方向键沿拖动平面移动，Q / E 沿滚轮方向移动。X、Y、Z 旋转，1 至 9 选已入场的前九块，J、K 选第十、十一块，退格键收回，⌘ / Ctrl + Z 撤销。通关会自动收藏三维布局，点击顶部解法按钮可查看。${persistent?'进度保存在本机浏览器。':'浏览器未允许保存，进度只在本页有效。'}</p>`,[[L('继续拼图','Resume'),null,true]]);
 $('choose').onclick=selectLevel;
 $('prev').onclick=()=>advanceLevel(index-1);$('next').onclick=()=>advanceLevel(index+1);
 $('remove').onclick=remove;
-$('restart').onclick=()=>modal('重来本关？','<p>所有拼块都会回到初始状态。已解锁的解法会保留。</p>',[['取消'],['重来',resetLevel,true]]);
+$('restart').onclick=()=>modal(L('重来本关？',"Reset this level?"),L('<p>所有拼块都会回到初始状态。已解锁的解法会保留。</p>',"<p>All pieces will return to their starting positions. Your solutions will stay in the gallery.</p>"),[[L('取消',"Cancel")],[L('重来',"Reset"),resetLevel,true]]);
 $('undo').onclick=()=>historyStep(true);$('redo').onclick=()=>historyStep(false);
 $('home').onclick=()=>{resetCamera();refresh()};
 $('base').onclick=()=>{
- const names=['下','上','前','后','左','右'],types=[3,-3,2,-2,1,-1];
+ const names=[L('下',"Bottom"),L('上',"Top"),L('前',"Front"),L('后',"Back"),L('左',"Left"),L('右',"Right")],types=[3,-3,2,-2,1,-1];
  const guide=lessonNow();
- modal(guide==='fixed'?'选一个固定底面':guide==='free'?'切回自由视角':'选择底面','<p>'+(guide==='fixed'?'任选一面朝下，拼块坐标保持不变。':guide==='free'?'选「自由 3D」，恢复任意方向旋转。':'只改变观察和移动方向，拼块位置与坐标保持不变。')+'</p>'+
- '<button class="freecam" data-base="0" aria-pressed="'+(base===0)+'">'+svg('orbit')+'<span>自由 3D · 无底面<small>拖空白处可向任意方向旋转。拖拼块沿最正对你的网格面移动，滚轮调远近。</small></span></button>'+
- '<h3>固定底面</h3><div class="levelgrid">'+types.map((a,i)=>'<button data-base="'+a+'" aria-pressed="'+(base===a)+'"><b>'+baseLabel(a)+'</b><small>原'+names[i]+'面</small></button>').join('')+'</div><p>固定后，沿底面拖动拼块，滚轮调高度。分层方向也会随之改变。</p>');
+ modal(guide==='fixed'?L('选一个固定底面',"Pick a fixed base"):guide==='free'?L('切回自由视角',"Back to Free 3D"):L('选择底面',"Choose a base"),'<p>'+(guide==='fixed'?L('任选一面朝下，拼块坐标保持不变。',"Pick any face to put on the bottom. The coordinates stay the same."):guide==='free'?L('选「自由 3D」，恢复任意方向旋转。',"Choose Free 3D to rotate in any direction."):L('只改变观察和移动方向，拼块位置与坐标保持不变。',"Change how you view and move pieces without changing their positions or coordinates."))+'</p>'+
+ '<button class="freecam" data-base="0" aria-pressed="'+(base===0)+'">'+svg('orbit')+L('<span>自由 3D · 无底面<small>拖空白处可向任意方向旋转。拖拼块沿最正对你的网格面移动，滚轮调远近。</small></span></button>',"<span>Free 3D · No fixed base<small>Drag empty space to orbit. Pieces move on the plane facing you. Scroll to change depth.</small></span></button>")+
+ L('<h3>固定底面</h3><div class="levelgrid">',"<h3>Fixed base</h3><div class=\"levelgrid\">")+types.map((a,i)=>'<button data-base="'+a+'" aria-pressed="'+(base===a)+'"><b>'+baseLabel(a)+L('</b><small>原',"</b><small>")+names[i]+L('面</small></button>',"</small></button>")).join('')+L('</div><p>固定后，沿底面拖动拼块，滚轮调高度。分层方向也会随之改变。</p>',"</div><p>Drag parallel to the base and scroll to adjust height. Layers follow the chosen base.</p>"));
  if(training)for(const btn of $('content').querySelectorAll('[data-base]'))btn.disabled=(btn.dataset.base==='0')===(guide==='fixed');
  $('content').querySelectorAll('[data-base]').forEach(b=>b.onclick=()=>{
    const choice=Number(b.dataset.base);
@@ -2575,8 +3061,8 @@ $('base').onclick=()=>{
  })
 };
 $('slice').onclick=()=>{if(!drag)toggleLayers()};
-$('ghost').onclick=()=>{ghost=!ghost;refresh();notice(ghost?'透明已开 · 淡化其他拼块':'透明已关')};
-$('limit').onclick=()=>{limited=!limited;if(!training){db.limited=limited;save()}refresh();if(training){lessonAction(limited?'lock':'unlock');return}notice(limited?'限界已开 · 拖动在箱壁停住':'限界已关 · 可拖到箱外暂放')};
+$('ghost').onclick=()=>{ghost=!ghost;refresh();notice(ghost?L('透明已开 · 淡化其他拼块',"Fade on · Other pieces dimmed"):L('透明已关',"Fade off"))};
+$('limit').onclick=()=>{limited=!limited;if(!training){db.limited=limited;save()}refresh();if(training){lessonAction(limited?'lock':'unlock');return}notice(limited?L('限界已开 · 拖动在箱壁停住',"Bounds on · Drags stop at walls"):L('限界已关 · 可拖到箱外暂放',"Bounds off · Drag outside the box"))};
 const pointers=new Map();
 let pinch=null,gesture=null;
 function syncLens(){
@@ -2687,9 +3173,10 @@ function returnFeedback(d,e,wanted,cells){
  }
  const msg=$('dropNote');msg.hidden=!thumb;
  if(thumb){
-   msg.textContent=back?'松开收回 '+letter(d.k):'拖入拼块栏收回';
+   msg.textContent=back?L('松开收回 ',"Release to return ")+letter(d.k):L('拖入拼块栏收回',"Drag back to tray");
    msg.classList.toggle('ready',back);
-   msg.style.left=clamp(e.clientX,74,innerWidth-74)+'px';
+   const edge=Math.ceil(msg.offsetWidth/2)+6;
+   msg.style.left=clamp(e.clientX,edge,innerWidth-edge)+'px';
    msg.style.top=(e.clientY>86?e.clientY-74:e.clientY+45)+'px'
  }
  return back
@@ -2876,7 +3363,8 @@ window.addEventListener('keydown',e=>{
  else return;e.preventDefault()
 });
 // 只保存实际拼成的摆法。只能整箱旋转。轴置换和反向的奇偶性须相同，共 24 种。
-function signature(layout){
+function signature(layout,stage=level()){
+ const {ids,size:N}=stage;
  let best=null;
  for(let a of [[0,1,2],[1,2,0],[2,0,1],[0,2,1],[2,1,0],[1,0,2]])for(let r=0;r<8;r++){
    const odd=(a[0]+1)%3!==a[1];
@@ -2903,7 +3391,7 @@ function renderSolved(canvas,pose,a=.61,b=.51,stage=level()){
 }
 function inspectSolved(i,idx=null){
  const stage=idx===null?level():levels[idx],pose=db['s'+stage.id][i].pose;
- modal(stage.id+'　解法 '+(i+1),'<canvas id="sample"></canvas><p>拖动可旋转这份已解锁的摆法。</p><div class="key">'+stage.ids.map((k,n)=>'<span><i class="dot" style="--tile:'+colors[k]+'"></i> '+String.fromCharCode(65+n)+' '+code(k)+'</span>').join('')+'</div>',idx===null?[['返回收藏',openAlbum],['再拼一次',restartFromAlbum,true]]:[['返回关卡',()=>previewLevel(idx)],['进入关卡',()=>enterGame(idx),true]]);
+ modal(stage.id+L('　解法 '," · Solution ")+(i+1),L('<canvas id="sample"></canvas><p>拖动可旋转这份已解锁的摆法。</p><div class="key">',"<canvas id=\"sample\"></canvas><p>Drag to rotate this solution.</p><div class=\"key\">")+stage.ids.map((k,n)=>'<span><i class="dot" style="--tile:'+colors[k]+'"></i> '+String.fromCharCode(65+n)+' '+code(k)+'</span>').join('')+'</div>',idx===null?[[L('返回收藏',"Back to solutions"),openAlbum],[L('再拼一次',"Play again"),restartFromAlbum,true]]:[[L('返回关卡',"Back to level"),()=>previewLevel(idx)],[L('进入关卡',"Play level"),()=>enterGame(idx),true]]);
  const c=$('sample');let a=.61,b=.51,start;
  const show=()=>renderSolved(c,pose,a,b,stage);
  c.onpointerdown=e=>{start=[e.clientX,e.clientY,a,b];c.setPointerCapture(e.pointerId)};
@@ -2911,12 +3399,12 @@ function inspectSolved(i,idx=null){
  c.onlostpointercapture=c.onpointerup=c.onpointercancel=()=>start=null;show()
 }
 function restartFromAlbum(){
- if(!done()&&present().length)modal('重新挑战？','<p>会清空当前摆放，已解锁的解法都会保留。</p>',[['继续当前拼图'],['重新挑战',resetLevel,true]]);
+ if(!done()&&present().length)modal(L('重新挑战？',"Try again?"),L('<p>会清空当前摆放，已解锁的解法都会保留。</p>',"<p>This clears the board but keeps all your saved solutions.</p>"),[[L('继续当前拼图',"Keep playing")],[L('重新挑战',"Start over"),resetLevel,true]]);
  else resetLevel()
 }
 function openAlbum(){
  const saved=collection(),total=level().total;
- modal('解法收藏 · '+level().id,'<p>已解锁 '+saved.length+' / '+total+'。整箱旋转算同一种解。</p><div class="shelf">'+Array.from({length:total},(_,i)=>'<button data-slot="'+i+'">'+(i<saved.length?'<canvas></canvas>解法 '+(i+1):svg('lock')+'未解锁')+'</button>').join('')+'</div><p>点已解锁的摆法可转动查看。点未解锁的位置可从头挑战本关，拼出任意新解即可解锁。</p><button id="allExhibits">'+svg('layers')+'全部关卡的解法展览'+svg('right')+'</button>');
+ modal(L('解法收藏 · ',"Solutions · ")+level().id,L('<p>已解锁 ',"<p>Found ")+saved.length+' / '+total+L('。整箱旋转算同一种解。</p><div class="shelf">',". Turning the whole box counts as the same solution.</p><div class=\"shelf\">")+Array.from({length:total},(_,i)=>'<button data-slot="'+i+'">'+(i<saved.length?L('<canvas></canvas>解法 ',"<canvas></canvas>Solution ")+(i+1):svg('lock')+L('未解锁',"Locked"))+'</button>').join('')+L('</div><p>点已解锁的摆法可转动查看。点未解锁的位置可从头挑战本关，拼出任意新解即可解锁。</p><button id="allExhibits">',"</div><p>Select a solution to rotate it. Pick a locked slot to try the level again. Any new arrangement unlocks the next slot.</p><button id=\"allExhibits\">")+svg('layers')+L('全部关卡的解法展览',"Gallery for all levels")+svg('right')+'</button>');
  $('allExhibits').onclick=()=>closeDialog(()=>openExhibit(index));
  $('content').querySelectorAll('[data-slot]').forEach((b,i)=>{
    if(saved[i])renderSolved(b.querySelector('canvas'),saved[i].pose);
@@ -3005,7 +3493,7 @@ coverCanvas.onkeydown=e=>{
 };
 function showSwitch(){
  const on=db.tutorial!==false;
- $('teachSwitch').setAttribute('aria-checked',String(on));$('teachState').textContent=on?'开':'关'
+ $('teachSwitch').setAttribute('aria-checked',String(on));$('teachState').textContent=on?L('开',"On"):L('关',"Off")
 }
 $('teachSwitch').onclick=()=>{db.tutorial=db.tutorial===false;showSwitch();save();$('lobbyStorage').hidden=persistent};
 function showLobby(){
@@ -3016,16 +3504,18 @@ function showLobby(){
  document.body.classList.add('atStart');lobby.scrollTop=0;
  const wins=levels.filter(l=>db['won'+l.id]).length;
  const recovered=levels.reduce((t,l)=>t+(db['s'+l.id]?.length||0),0);
- $('wonCount').innerHTML=svg('ok')+'已通关 <b>'+wins+' / '+levels.length+'</b>';
- $('savedCount').innerHTML=svg('layers')+'解法展览 <b>'+recovered+' / '+levels.reduce((s,t)=>s+t.total,0)+'</b>'+svg('right');
+ $('wonCount').innerHTML=svg('ok')+L('已通关 <b>',"Solved <b>")+wins+' / '+levels.length+'</b>';
+ $('savedCount').innerHTML=svg('layers')+L('解法展览 <b>',"Gallery <b>")+recovered+' / '+levels.reduce((s,t)=>s+t.total,0)+'</b>'+svg('right');
  let html='';
  for(const n of [5,6,7]){
-  html+='<section class="chooseRow '+(n===7?'bigPick':'')+'"><div class="family"><b>'+[n,n,n].join(' × ')+'</b><small>'+levels.find(t=>t.size===n).ids.length+' 块拼图</small></div><div class="picks">';
+  html+='<section class="chooseRow '+(n===7?'bigPick':'')+'"><div class="family"><b>'+[n,n,n].join(' × ')+'</b><small>'+levels.find(t=>t.size===n).ids.length+L(' 块拼图</small></div><div class="picks">'," pieces</small></div><div class=\"picks\">");
   levels.forEach(({id,size,ids,total},i)=>{
     if(size!==n)return;
     const won=db['won'+id],q=db[id],count=q?Object.keys(q.pieces||q.locked||{}).length:0;
-    const caption=won?'已收藏 '+(db['s'+id]?.length||0)+' / '+total:count?'已入场 '+count+' / '+ids.length:'未开始';
-    html+='<button class="levelPick '+(won?'cleared ':'')+(i===index?'current':'')+'" data-level="'+i+'"><b>'+id+'</b><small>'+caption+'</small><i class="stageTag">'+svg(won?'ok':'right')+'</i></button>'
+    const caption=won?L('已收藏 ',"Found ")+(db['s'+id]?.length||0)+' / '+total:count?L('已入场 '+count+' / '+ids.length,'Placed '+count+'/'+ids.length):L('未开始',"New");
+    const stat=won?(db['s'+id]?.length||0)+'/'+total:count?count+'/'+ids.length:'';
+    const short=stat?'<span class="compactCount" aria-hidden="true">'+svg(won?'ok':'ghost')+stat+'</span>':'';
+    html+='<button class="levelPick '+(won?'cleared ':'')+(i===index?'current':'')+'" data-level="'+i+'" aria-label="'+id+' · '+caption+'"><b>'+id+'</b><small>'+caption+'</small>'+short+'<i class="stageTag">'+svg(won?'ok':'right')+'</i></button>'
   });
   html+='</div></section>'
  }
@@ -3043,19 +3533,20 @@ function enterGame(i){
 }
 $('toStart').onclick=showLobby;
 new ResizeObserver(coverArt).observe($('cover'));
-const lessons=[
- ['tray','拖一块进来','从拼块栏按住任意一块，拖进箱子再松手。','insert','#tray .tile,#board',''],
- ['arena','自由转动视角','拖动棋盘空白处，从侧面或底下看看拼块。','orbit','#board',''],
- ['base','选一个底面','点「自由 3D」，任选一个固定底面。拖动和分层将以它为准。','fixed','#base','#base'],
- ['limit','解开边界锁定','点亮起的按钮，关闭「拖动限界」。拼块可以暂放在箱外。','unlock','#limit','#limit'],
- ['actions','试着移动一格','点亮起的 − 或 ＋。现在可以越过箱壁，越界的格子会变红。','move','#actions .step button','#actions .step button:not(:disabled)'],
- ['limit','重新锁定边界','再点「拖动限界」。锁定后拖动会在壁边停住，已有位置不变。','lock','#limit','#limit'],
- ['actions','转动拼块','点任意旋转键转 90°。锁定时旋转仍可能越界。','rotate','#actions .turn','#actions .turn'],
- ['slice','沿底面分层','点「分层」铺开各层。播放时可以暂停或拖动进度条。','open','#slice,#timeline','#slice'],
- ['slice','合回立方体','点「合拢」，回到刚才的底面视角。','fold','#slice,#timeline','#slice'],
- ['base','切回自由视角','点当前底面，选「自由 3D」。拼块将沿最正对你的网格面移动。','free','#base','#base'],
- ['tray','收回拼块','把拼块拖回拼块栏，或点「收回」，开始正式拼图。','return','#board,#remove','#remove']
-];
+let lessons=lessonList();
+function lessonList(){return [
+ ['tray',L('拖一块进来',"Place a piece"),L('从拼块栏按住任意一块，拖进箱子再松手。',"Drag any piece from the tray into the box and let go."),'insert','#tray .tile,#board',''],
+ ['arena',L('自由转动视角',"Orbit the box"),L('拖动棋盘空白处，从侧面或底下看看拼块。',"Drag empty space to see the side or underside."),'orbit','#board',''],
+ ['base',L('选一个底面',"Pick a base"),L('点「自由 3D」，任选一个固定底面。拖动和分层将以它为准。',"Tap Free 3D. Pick a face for dragging and layers."),'fixed','#base','#base'],
+ ['limit',L('解开边界锁定',"Unlock the walls"),L('点亮起的按钮，关闭「拖动限界」。拼块可以暂放在箱外。',"Tap the lit control to let pieces move outside the box."),'unlock','#limit','#limit'],
+ ['actions',L('试着移动一格',"Move one cell"),L('点亮起的 − 或 ＋。现在可以越过箱壁，越界的格子会变红。',"Tap a lit − or +. Cells outside the box turn red."),'move','#actions .step button','#actions .step button:not(:disabled)'],
+ ['limit',L('重新锁定边界',"Lock the walls"),L('再点「拖动限界」。锁定后拖动会在壁边停住，已有位置不变。',"Tap it again. Drags stop at walls. Pieces stay put."),'lock','#limit','#limit'],
+ ['actions',L('转动拼块',"Turn a piece"),L('点任意旋转键转 90°。锁定时旋转仍可能越界。',"Tap any turn button. A 90° turn can cross a locked wall."),'rotate','#actions .turn','#actions .turn'],
+ ['slice',L('沿底面分层',"Open the layers"),L('点「分层」铺开各层。播放时可以暂停或拖动进度条。',"Tap Layers. Pause or drag the slider to inspect the split."),'open','#slice,#timeline','#slice'],
+ ['slice',L('合回立方体',"Fold the box"),L('点「合拢」，回到刚才的底面视角。',"Tap Fold to return to the base view."),'fold','#slice,#timeline','#slice'],
+ ['base',L('切回自由视角',"Back to Free 3D"),L('点当前底面，选「自由 3D」。拼块将沿最正对你的网格面移动。',"Tap the base, then Free 3D. Drag on the plane facing you."),'free','#base','#base'],
+ ['tray',L('收回拼块',"Return the piece"),L('把拼块拖回拼块栏，或点「收回」，开始正式拼图。',"Drag it back to the tray or tap Return to start playing."),'return','#board,#remove','#remove']
+]}
 function lessonNow(){return training?lessons[training.step][3]:''}
 function beginLesson(){
  cancelInput();clearTimeout(toastId);$('toast').hidden=true;
@@ -3077,7 +3568,7 @@ function endLesson(finished){
  $('coach').hidden=true;document.body.classList.remove('training');delete document.body.dataset.guide;
  for(const el of document.querySelectorAll('.tourHot'))el.classList.remove('tourHot');
  hideBubble();resetCamera();refresh();redrawTray();
- if(finished){if(compact)appear($('pockets'),8,180);db.tutorial=false;save();notice('练习完成 · 现在开始 '+level().id+' 关')}
+ if(finished){if(compact)appear($('pockets'),8,180);db.tutorial=false;save();notice(L('练习完成 · 现在开始 ',"Ready to play · Level ")+level().id+L(' 关',""))}
  else showLobby()
 }
 $('stopLesson').onclick=()=>endLesson(false);
@@ -3090,7 +3581,7 @@ function renderLesson(){
  if(!training)return;
  hideBubble();
  const i=training.step,[target,title,text]=lessons[i],previous=i?rectOf($('lesson')):null;
- $('lessonNum').textContent='新手练习　'+(i+1)+' / '+lessons.length;
+ $('lessonNum').textContent=L('新手练习　',"Tutorial ")+(i+1)+' / '+lessons.length;
  $('lessonTitle').textContent=title;$('lessonText').textContent=text;document.body.dataset.guide=target;
  syncPanel();
  if(!$('meter').childElementCount)$('meter').innerHTML='<i></i>'.repeat(lessons.length);
@@ -3223,8 +3714,8 @@ function previewLevel(i){
  const seen=Object.keys(db[id]?.pieces||db[id]?.locked||{}).length;
  const enter=()=>enterGame(i);
  const tiles=keys.map((k,j)=>'<div><canvas aria-hidden="true"></canvas><span>'+String.fromCharCode(65+j)+' '+code(k)+'</span></div>').join('');
- const slots=Array.from({length:total},(_,j)=>'<button data-preview="'+j+'">'+(j<saved.length?'<canvas></canvas>解法 '+(j+1):svg('lock')+'未解锁')+'</button>').join('');
- modal('关卡 '+id+'　·　'+[size,size,size].join(' × '),'<h3>本关拼块　'+keys.length+' 块</h3><div class="showpieces">'+tiles+'</div><h3>解法　已解锁 '+saved.length+' / '+total+'</h3><div class="shelf miniShelf">'+slots+'</div>',[['返回选关'],[seen?'继续拼图':'开始拼图',enter,true]],findUI('[data-level="'+i+'"]'));
+ const slots=Array.from({length:total},(_,j)=>'<button data-preview="'+j+'">'+(j<saved.length?L('<canvas></canvas>解法 ',"<canvas></canvas>Solution ")+(j+1):svg('lock')+L('未解锁',"Locked"))+'</button>').join('');
+ modal(L('关卡 ',"Level ")+id+'　·　'+[size,size,size].join(' × '),L('<h3>本关拼块　',"<h3>Pieces · ")+keys.length+L(' 块</h3><div class="showpieces">',"</h3><div class=\"showpieces\">")+tiles+L('</div><h3>解法　已解锁 ',"</div><h3>Solutions found ")+saved.length+' / '+total+'</h3><div class="shelf miniShelf">'+slots+'</div>',[[L('返回选关',"Back to levels")],[seen?L('继续拼图',"Resume"):L('开始拼图',"Start"),enter,true]],findUI('[data-level="'+i+'"]'));
  $('pop').classList.add('previewDialog');
  $('content').querySelectorAll('.showpieces canvas').forEach((c,j)=>{
    const w=c.clientWidth,h=c.clientHeight;if(!w||!h)return;
@@ -3237,7 +3728,7 @@ function previewLevel(i){
      closeDialog();
      if(saved[j])inspectSolved(j,i);
      else if(!seen)enter();
-     else modal('开始新的摆法？','<p>重新挑战会收回本关已入场的拼块，保留所有已解锁的解法。</p>',[['继续原局',enter],['重新挑战',()=>{if(index!==i)changeLevel(i);resetLevel();enter()},true]])
+     else modal(L('开始新的摆法？',"Try a new solution?"),L('<p>重新挑战会收回本关已入场的拼块，保留所有已解锁的解法。</p>',"<p>Starting over returns every piece to the tray. Your saved solutions are safe.</p>"),[[L('继续原局',"Continue"),enter],[L('重新挑战',"Start over"),()=>{if(index!==i)changeLevel(i);resetLevel();enter()},true]])
    }
  })
 }
@@ -3252,65 +3743,67 @@ function hideBubble(){
 function describeButton(b){
  const id=b.id,label=b.textContent.trim(),a=b.getAttribute('aria-label'),on=b.getAttribute('aria-pressed')==='true';
  const fixed={
-   focusView:[on?'退出专注 · F':'专注模式 · F',on?'恢复全部工具和拼块栏。也可按 Esc。':'将右侧面板和次要工具收起，点侧边按钮按需展开。'],
-   trayTab:['拼块栏','点按展开或收起。把拼块拖回这里也能收回。'],
-   editTab:['调整拼块','移动、转动或收回当前拼块。再点一次收起面板。'],
-   toolsTab:['棋盘工具','更换底面、调节投影、限界与透明度，或重置视角。'],
-   toStart:['选关首页','保留当前进度，返回首页选关或开关新手教程。'],
-   allExhibits:['解法展览','查看所有关卡的 22 个展位，保留当前拼图。'],
-   exBack:[a||'返回','关闭展览，回到打开它的页面。'],
-   exPrev:['上一个展位','按当前筛选顺序向前浏览，也可按左方向键。'],
-   exNext:['下一个展位','按当前筛选顺序向后浏览，也可按右方向键。'],
-   exSpin:[on?'暂停旋转':'自动旋转',on?'停在当前观察角度。':'让这份收藏绕竖轴旋转，拖动可接手。'],
-   exLayers:[on?'立体查看':'分层查看',on?'回到刚才的观察角度。':'从底面向上逐层展示拼块的位置。'],
-   exReset:['视角复位','停止旋转，恢复收藏的初始角度。'],
-   exPlay:[label||'进入关卡',label==='浏览收藏'?'查看全部已解锁的摆法。':'前往对应关卡，保留已解锁的解法。'],
-   savedCount:['解法展览','查看十二关的收藏和未解锁展位。'],
-   teachSwitch:['新手教程',db.tutorial===false?'开启后，进入关卡会先练习基本操作。':'完成十一个实际操作后会自动关闭。也可以现在手动关闭。'],
-   stopLesson:['退出练习','回到选关页。未完成的练习不会关闭新手教程，也不会改动你的拼图。'],
-   prev:['上一关',b.disabled?'已经是第一关。':'保留当前摆放，打开前一关。'],
-   next:['下一关',b.disabled?'已经是最后一关。':'保留当前摆放，打开后一关。'],
-   choose:['选择关卡','返回首页查看各关的拼块和解法收藏。'],
-   album:['解法收藏','查看本关拼出的三维摆法。点未解锁的位置可以重新挑战。'],
-   help:['玩法说明','查看规则、操作说明、接触标记和键盘快捷键。'],
-   base:['选择底面','让指定面朝下，或在自由 3D 中从任意角度观察。'],
-   limit:['拖动限界',limited?'当前在箱壁停住。关闭后允许拖到箱外暂放。':'当前允许拖出箱外。开启后拖动会在箱壁停住。'],
-   ghost:['透明显示',ghost?'恢复其他拼块的正常颜色。':'淡化其他拼块，看清被挡住的选中块。'],
-   slice:[on?'合拢':'分层',on?'让各层回到原位，恢复刚才的观察角度。':'按底面逐层切开并铺平。可以暂停或拖动进度条。'],
-   home:['恢复视角','回到立体视图，重置观察角度和缩放。拼块不会移动。'],
-   pause:[flight?.paused?'继续动画':'暂停动画',flight?.paused?'从当前进度继续。':'停在这一帧。拖动进度条可来回查看。'],
-   scrub:['查看动画进度','拖动时暂停，点播放按钮继续。'],
-   zoomIn:['放大','放大当前画面，最大 400%。'],
-   zoomOut:['缩小','缩小当前画面，最小 50%。'],
-   zoomValue:['恢复原始大小','把当前视图调回 100% 并居中。'],
-   hand:['平移画面',hand?'关闭平移，恢复拖动拼块和转动视角。':'开启后拖动画面，不移动拼块。也可按住 Shift 拖动。'],
-   undo:['撤销',b.disabled?'暂时没有可撤销的操作。':'撤回上一步摆放或旋转。'],
-   redo:['重做',b.disabled?'暂时没有可重做的操作。':'恢复刚刚撤销的操作。'],
-   restart:['重来本关','确认后收回所有拼块，保留已解锁的收藏。'],
-   remove:['收回拼块',b.disabled?'先把拼块拖入棋盘。':'把选中块放回拼块栏，保留它的转向。'],
-   close:['关闭','关闭当前窗口，保留进度。']
+   backup:[L('存档管理','Saves'),L('导出进度或导入之前的备份。','Export progress or import a backup.')],
+   openSave:[L('存档未保存','Unsaved progress'),L('备份当前进度或重试保存。','Back up progress or try saving again.')],
+   focusView:[on?L('退出专注 · F',"Exit focus · F"):L('专注模式 · F',"Focus mode · F"),on?L('恢复全部工具和拼块栏。也可按 Esc。',"Restore the tray and tools. Esc works too."):L('将右侧面板和次要工具收起，点侧边按钮按需展开。',"Hide the side panel and extra tools. Open panels as needed.")],
+   trayTab:[L('拼块栏',"Pieces"),L('点按展开或收起。把拼块拖回这里也能收回。',"Open or close the tray. Drop a piece here to return it.")],
+   editTab:[L('调整拼块',"Edit piece"),L('移动、转动或收回当前拼块。再点一次收起面板。',"Move, turn or return a piece. Tap again to close.")],
+   toolsTab:[L('棋盘工具',"Board tools"),L('更换底面、调节投影、限界与透明度，或重置视角。',"Change the base, projections, bounds or visibility, or reset the view.")],
+   toStart:[L('选关首页',"Levels"),L('保留当前进度，返回首页选关或开关新手教程。',"Save your position and return to level selection and tutorial settings.")],
+   allExhibits:[L('解法展览',"Gallery"),L('查看所有关卡的 22 个展位，保留当前拼图。',"View all 22 solution slots without losing your current puzzle.")],
+   exBack:[a||L('返回',"Back"),L('关闭展览，回到打开它的页面。',"Close the gallery and return to the previous screen.")],
+   exPrev:[L('上一个展位',"Previous solution"),L('按当前筛选顺序向前浏览，也可按左方向键。',"Step back through the filtered results or use the left arrow.")],
+   exNext:[L('下一个展位',"Next solution"),L('按当前筛选顺序向后浏览，也可按右方向键。',"Step forward through the filtered results or use the right arrow.")],
+   exSpin:[on?L('暂停旋转',"Pause spin"):L('自动旋转',"Auto-spin"),on?L('停在当前观察角度。',"Hold the current angle."):L('让这份收藏绕竖轴旋转，拖动可接手。',"Turn the solution around its vertical axis. Drag to take control.")],
+   exLayers:[on?L('立体查看',"3D view"):L('分层查看',"Layer view"),on?L('回到刚才的观察角度。',"Return to the previous angle."):L('从底面向上逐层展示拼块的位置。',"See the pieces one layer at a time from the base up.")],
+   exReset:[L('视角复位',"Reset view"),L('停止旋转，恢复收藏的初始角度。',"Stop spinning and reset the view.")],
+   exPlay:[label||L('进入关卡',"Play level"),label===L('浏览收藏',"Browse gallery")?L('查看全部已解锁的摆法。',"View all your saved solutions."):L('前往对应关卡，保留已解锁的解法。',"Open this level and keep your saved solutions.")],
+   savedCount:[L('解法展览',"Gallery"),L('查看十二关的收藏和未解锁展位。',"Browse all 12 levels and see what remains to be solved.")],
+   teachSwitch:[L('新手教程',"Tutorial"),db.tutorial===false?L('开启后，进入关卡会先练习基本操作。',"Start with a practice run when you open a level."):L('完成十一个实际操作后会自动关闭。也可以现在手动关闭。',"Turns off after all 11 steps. You can also turn it off now.")],
+   stopLesson:[L('退出练习',"Exit tutorial"),L('回到选关页。未完成的练习不会关闭新手教程，也不会改动你的拼图。',"Return to levels. Your board stays intact and the tutorial stays on.")],
+   prev:[L('上一关',"Previous level"),b.disabled?L('已经是第一关。',"This is the first level."):L('保留当前摆放，打开前一关。',"Save this board and go to the previous level.")],
+   next:[L('下一关',"Next level"),b.disabled?L('已经是最后一关。',"This is the last level."):L('保留当前摆放，打开后一关。',"Save this board and go to the next level.")],
+   choose:[L('选择关卡',"Levels"),L('返回首页查看各关的拼块和解法收藏。',"Check the pieces and saved solutions for each level.")],
+   album:[L('解法收藏',"Saved solutions"),L('查看本关拼出的三维摆法。点未解锁的位置可以重新挑战。',"Inspect your solutions in 3D. Choose a locked slot to try again.")],
+   help:[L('玩法说明',"How to play"),L('查看规则、操作说明、接触标记和键盘快捷键。',"Review the rules, controls, contact markers and shortcuts.")],
+   base:[L('选择底面',"Choose a base"),L('让指定面朝下，或在自由 3D 中从任意角度观察。',"Pick the face that goes on the bottom or orbit freely in Free 3D.")],
+   limit:[L('拖动限界',"Bounds"),limited?L('当前在箱壁停住。关闭后允许拖到箱外暂放。',"Drags stop at the walls. Turn off to park pieces outside."):L('当前允许拖出箱外。开启后拖动会在箱壁停住。',"You can drag beyond the box. Turn on to stop at the walls.")],
+   ghost:[L('透明显示',"Fade other pieces"),ghost?L('恢复其他拼块的正常颜色。',"Restore all pieces to full color."):L('淡化其他拼块，看清被挡住的选中块。',"Dim the others to see the selected piece through them.")],
+   slice:[on?L('合拢',"Fold"):L('分层',"Layers"),on?L('让各层回到原位，恢复刚才的观察角度。',"Reassemble the layers and return to the previous angle."):L('按底面逐层切开并铺平。可以暂停或拖动进度条。',"Split the box into flat layers. Pause or drag the slider.")],
+   home:[L('恢复视角',"Reset view"),L('回到立体视图，重置观察角度和缩放。拼块不会移动。',"Reset the angle and zoom in 3D without moving any pieces.")],
+   pause:[flight?.paused?L('继续动画',"Resume animation"):L('暂停动画',"Pause animation"),flight?.paused?L('从当前进度继续。',"Continue from here."):L('停在这一帧。拖动进度条可来回查看。',"Hold this frame or drag the slider to move through the animation.")],
+   scrub:[L('查看动画进度',"Animation progress"),L('拖动时暂停，点播放按钮继续。',"Drag to pause. Press play to resume.")],
+   zoomIn:[L('放大',"Zoom in"),L('放大当前画面，最大 400%。',"Zoom in up to 400%.")],
+   zoomOut:[L('缩小',"Zoom out"),L('缩小当前画面，最小 50%。',"Zoom out to 50%.")],
+   zoomValue:[L('恢复原始大小',"Reset zoom"),L('把当前视图调回 100% 并居中。',"Center the view at 100%.")],
+   hand:[L('平移画面',"Pan view"),hand?L('关闭平移，恢复拖动拼块和转动视角。',"Stop panning to move pieces or orbit the box again."):L('开启后拖动画面，不移动拼块。也可按住 Shift 拖动。',"Drag the view without moving pieces. You can also hold Shift and drag.")],
+   undo:[L('撤销',"Undo"),b.disabled?L('暂时没有可撤销的操作。',"Nothing to undo yet."):L('撤回上一步摆放或旋转。',"Undo the last move or turn.")],
+   redo:[L('重做',"Redo"),b.disabled?L('暂时没有可重做的操作。',"Nothing to redo yet."):L('恢复刚刚撤销的操作。',"Restore the last action you undid.")],
+   restart:[L('重来本关',"Reset level"),L('确认后收回所有拼块，保留已解锁的收藏。',"Return all pieces to the tray after confirmation. Keep your solutions.")],
+   remove:[L('收回拼块',"Return the piece"),b.disabled?L('先把拼块拖入棋盘。',"Drag a piece onto the board first."):L('把选中块放回拼块栏，保留它的转向。',"Put the selected piece back in the tray in its current orientation.")],
+   close:[L('关闭',"Close"),L('关闭当前窗口，保留进度。',"Close this window and keep your progress.")]
  };
  if(fixed[id])return fixed[id];
- if(/^ray[012]$/.test(id))return [a,(on?'隐藏':'显示')+'选中拼块到这个面的射线和投影。'];
- if(/^[mpr][012]$/.test(id))return [a,!state.active?'先把拼块拖进棋盘，再使用这个按钮。':b.disabled?'已到达移动边界。':id[0]==='r'?'只旋转选中的拼块，伸出箱外的部分会标红。':'将选中的拼块沿这个轴移动一格。'];
- if(b.classList.contains('tile'))return [a,b.classList.contains('placed')?'点选棋盘上的这块拼图，再调整位置或转向。':'按住拖进棋盘，松开即可。缩略图会随拼块转向更新。'];
- if(b.dataset.ex!==undefined)return [a,b.classList.contains('found')?'在展台旋转或分层查看。':'只展示所需的拼块，拼出新解法后可查看摆放。'];
- if(b.dataset.show!==undefined)return [label,({all:'显示十二关的全部展位。',have:'只看自己已经拼出的解法。',miss:'只看还可以继续挑战的解法。'})[b.dataset.show]];
- if(b.closest('.exNone'))return [label,'清除筛选，回到全部展位。'];
- if(b.dataset.level!==undefined)return ['关卡 '+levels[+b.dataset.level].id,'查看本关所需的拼块、解法总数和已解锁的三维缩略图。'];
- if(b.dataset.base!==undefined)return [baseLabel(+b.dataset.base),+b.dataset.base?'让这一面朝下，沿它拖动和分层。':'自由旋转棋盘。分层沿默认的 Z 轴。'];
- if(b.dataset.slot!==undefined||b.dataset.preview!==undefined)return [label,b.querySelector('canvas')?'放大这份收藏，拖动可转动查看。':'用本关的拼块挑战新解法，解锁后才会显示摆法。'];
+ if(/^ray[012]$/.test(id))return [a,(on?L('隐藏',"Hide "):L('显示',"Show "))+L('选中拼块到这个面的射线和投影。',"the lines and shadow from the selected piece to this plane.")];
+ if(/^[mpr][012]$/.test(id))return [a,!state.active?L('先把拼块拖进棋盘，再使用这个按钮。',"Place a piece on the board first."):b.disabled?L('已到达移动边界。',"This piece has reached the boundary."):id[0]==='r'?L('只旋转选中的拼块，伸出箱外的部分会标红。',"Rotate only the selected piece. Cells outside the box turn red."):L('将选中的拼块沿这个轴移动一格。',"Move the selected piece one cell along this axis.")];
+ if(b.classList.contains('tile'))return [a,b.classList.contains('placed')?L('点选棋盘上的这块拼图，再调整位置或转向。',"Select this piece on the board to move or turn it."):L('按住拖进棋盘，松开即可。缩略图会随拼块转向更新。',"Drag onto the board and release. The thumbnail follows the orientation.")];
+ if(b.dataset.ex!==undefined)return [a,b.classList.contains('found')?L('在展台旋转或分层查看。',"Spin this solution or view its layers."):L('只展示所需的拼块，拼出新解法后可查看摆放。',"Preview the pieces. Find a new solution to see how they fit.")];
+ if(b.dataset.show!==undefined)return [label,({all:L('显示十二关的全部展位。',"Show all solution slots for all 12 levels."),have:L('只看自己已经拼出的解法。',"Show only the solutions you have found."),miss:L('只看还可以继续挑战的解法。',"Show only the solutions still to find.")})[b.dataset.show]];
+ if(b.closest('.exNone'))return [label,L('清除筛选，回到全部展位。',"Clear the filter to see every slot.")];
+ if(b.dataset.level!==undefined)return [L('关卡 ',"Level ")+levels[+b.dataset.level].id,L('查看本关所需的拼块、解法总数和已解锁的三维缩略图。',"Preview the pieces, solution count and 3D thumbnails for this level.")];
+ if(b.dataset.base!==undefined)return [baseLabel(+b.dataset.base),+b.dataset.base?L('让这一面朝下，沿它拖动和分层。',"Put this face on the bottom for dragging and layers."):L('自由旋转棋盘。分层沿默认的 Z 轴。',"Orbit freely. Layers use the original Z axis.")];
+ if(b.dataset.slot!==undefined||b.dataset.preview!==undefined)return [label,b.querySelector('canvas')?L('放大这份收藏，拖动可转动查看。',"Open a larger view and drag to rotate."):L('用本关的拼块挑战新解法，解锁后才会显示摆法。',"Find a different solution to reveal another arrangement.")];
  const captions={
- '继续原局':'保留这关当前摆放的位置，回到棋盘。','返回选关':'关闭预览，查看所有关卡。','返回关卡':'回到这关的拼块和解法预览。',
- '开始拼图':'进入本关，从拼块栏拖入拼块。','继续拼图':'回到棋盘，保留之前的摆放。','进入关卡':'打开这关的棋盘。',
- '返回收藏':'查看本关已经解锁的其他解法。','查看收藏':'打开刚刚完成的三维布局和本关收藏。',
- '再拼一次':'收回所有拼块，重新拼本关。已解锁的收藏会保留。','下一关':'进入下一关，挑战新的组合。','选择关卡':'回首页查看可选关卡。',
- '重新挑战':'清空当前摆放，继续寻找新解法。','重来':'收回所有拼块，保留解法收藏。','取消':'关闭窗口，不改变当前摆放。','继续当前拼图':'保留当前摆放，回到棋盘。'
+ [L('继续原局',"Continue")]:L('保留这关当前摆放的位置，回到棋盘。',"Go back to the board with your current layout."),[L('返回选关',"Back to levels")]:L('关闭预览，查看所有关卡。',"Close the preview and see all levels."),[L('返回关卡',"Back to level")]:L('回到这关的拼块和解法预览。',"Return to the pieces and solutions for this level."),
+ [L('开始拼图',"Start")]:L('进入本关，从拼块栏拖入拼块。',"Open this level and drag in the first piece."),[L('继续拼图',"Resume")]:L('回到棋盘，保留之前的摆放。',"Keep playing from your last position."),[L('进入关卡',"Play level")]:L('打开这关的棋盘。',"Go to this level."),
+ [L('返回收藏',"Back to solutions")]:L('查看本关已经解锁的其他解法。',"See your other solutions for this level."),[L('查看收藏',"View solutions")]:L('打开刚刚完成的三维布局和本关收藏。',"Inspect the solution you just found and your other discoveries."),
+ [L('再拼一次',"Play again")]:L('收回所有拼块，重新拼本关。已解锁的收藏会保留。',"Reset the board and keep all solutions for this level."),[L('下一关',"Next level")]:L('进入下一关，挑战新的组合。',"Try the next set of pieces."),[L('选择关卡',"Levels")]:L('回首页查看可选关卡。',"Return to the level list."),
+ [L('重新挑战',"Start over")]:L('清空当前摆放，继续寻找新解法。',"Clear the board to look for a new arrangement."),[L('重来',"Reset")]:L('收回所有拼块，保留解法收藏。',"Return all pieces and keep your solutions."),[L('取消',"Cancel")]:L('关闭窗口，不改变当前摆放。',"Close without changing the board."),[L('继续当前拼图',"Keep playing")]:L('保留当前摆放，回到棋盘。',"Continue playing with your current layout.")
  };
  return [label||a,captions[label]||a||'']
 }
 function queueBubble(b,immediate=false){
- if(bubbleTarget===b)return;
+ if(bubbleTarget===b||b?.closest('#languages'))return;
  hideBubble();if(!b||drag||pinch||panelMotion)return;
  bubbleTarget=b;b.removeAttribute('title');
  bubbleTimer=setTimeout(()=>{
@@ -3333,7 +3826,7 @@ function queueBubble(b,immediate=false){
    bubble.style.left=x+'px';bubble.style.top=clamp(y,8,innerHeight-h-8)+'px'
  },immediate?60:290)
 }
-const tooltipNode=t=>t?.closest?.('button,#scrub');
+const tooltipNode=t=>t?.closest?.('#languages')?null:t?.closest?.('button,#scrub');
 document.addEventListener('pointerover',e=>{if(e.pointerType!=='touch')queueBubble(tooltipNode(e.target))},true);
 document.addEventListener('pointerout',e=>{if(bubbleTarget&&tooltipNode(e.relatedTarget)!==bubbleTarget)hideBubble()},true);
 let keyboardFocus=false;
@@ -3343,6 +3836,194 @@ document.addEventListener('focusin',e=>{if(keyboardFocus&&e.target.matches(':foc
 document.addEventListener('focusout',hideBubble);
 for(const ev of ['pointerdown','click','scroll','keydown'])document.addEventListener(ev,hideBubble,true);
 window.addEventListener('blur',hideBubble);window.addEventListener('resize',hideBubble);
+
+// A backup contains only puzzle data. Rebuild permitted fields rather than assigning parsed objects.
+function validateBackup(text, local=false){
+ const check=ok=>{if(!ok)throw new Error('Invalid puzzle progress')};
+ const record=v=>!!v&&typeof v==='object'&&!Array.isArray(v);
+ const keys=(obj,allowed)=>check(record(obj)&&Object.keys(obj).every(k=>allowed.includes(k)));
+ check(typeof text==='string'&&text.length<=524288);
+ const parsed=JSON.parse(text);
+ if(!local){
+   keys(parsed,['game','version','progress']);
+   check(parsed.game==='liu-yi-ge'&&parsed.version===1)
+ }
+ const src=local?parsed:parsed.progress,out={};
+ keys(src,['last','tutorial','limited','base','rays',...levels.flatMap(t=>[t.id,'s'+t.id,'won'+t.id])]);
+ if(src.last!==undefined){check(Number.isInteger(src.last)&&!!levels[src.last]);out.last=src.last}
+ for(const k of ['tutorial','limited'])if(k in src){check(typeof src[k]==='boolean');out[k]=src[k]}
+ if('base' in src){check(Number.isInteger(src.base)&&Math.abs(src.base)<=3);out.base=src.base}
+ if('rays' in src){check(Array.isArray(src.rays)&&src.rays.length===3&&src.rays.every(v=>typeof v==='boolean'));out.rays=src.rays.slice()}
+ const rotations=new Map();
+ const normal=c=>{
+   const low=bounds(c).map(v=>v[0]);
+   return canonical(c.map(p=>shift(p,low)))
+ };
+ // Generate only rigid quarter turns. Reflections cannot be made by rotating a piece.
+ function orientations(id){
+   if(!rotations.has(id)){
+     const seen=new Set(),todo=[shape(id)];
+     while(todo.length){
+       const cells=todo.pop(),key=normal(cells);
+       if(seen.has(key))continue;
+       seen.add(key);
+       todo.push(cells.map(([x,y,z])=>[x,-z,y]),cells.map(([x,y,z])=>[z,y,-x]))
+     }
+     rotations.set(id,seen)
+   }
+   return rotations.get(id)
+ }
+ function layout(obj,t,mode){
+   keys(obj,t.ids.map(String));
+   const clean={},occupied=[];
+   for(const [k,cells] of Object.entries(obj)){
+     check(Array.isArray(cells)&&cells.length===data.shapes[k].length);
+     // A board in progress can have collisions and pieces parked beyond a wall.
+     check(cells.every(p=>Array.isArray(p)&&p.length===3&&p.every(v=>Number.isInteger(v)&&Math.abs(v)<=3*t.size)));
+     check(orientations(+k).has(normal(cells)));
+     if(mode==='shelf')check(bounds(cells).every(r=>r[0]===0));
+     if(mode==='solution'){
+       for(const p of cells){
+         check(p.every(v=>v>=0&&v<t.size));
+         check(!occupied.some(q=>p.every((v,i)=>Math.abs(v-q[i])<=1)))
+       }
+       occupied.push(...cells)
+     }
+     clean[k]=cells.map(p=>p.slice())
+   }
+   if(mode==='solution')check(Object.keys(clean).length===t.ids.length);
+   return clean
+ }
+ for(const t of levels){
+   const id=t.id,b=src[id],s='s'+id,w='won'+id;
+   if(b!==undefined){
+     keys(b,['pieces','shelf','active']);
+     const pieces=layout(b.pieces,t,'board'),shelf=layout(b.shelf,t,'shelf');
+     check(b.active===null||t.ids.includes(b.active)&&!!pieces[b.active]);
+     out[id]={pieces,shelf,active:b.active}
+   }
+   if(s in src){
+     check(Array.isArray(src[s])&&src[s].length<=t.total);
+     const seen=new Set();
+     out[s]=src[s].map(item=>{
+       keys(item,['sig','pose']);
+       const pose=layout(item.pose,t,'solution'),sig=signature(pose,t);
+       check(item.sig===sig&&!seen.has(sig));
+       seen.add(sig);return {sig,pose}
+     });
+     if(seen.size)out[w]=true
+   }
+   if(w in src)check(src[w]===!!out[w])
+ }
+ if(!local)check(levels.some(t=>out[t.id]||out['won'+t.id]));
+ return out
+}
+function backupText(){
+ return JSON.stringify({game:'liu-yi-ge',version:1,progress:db})
+}
+function progressCounts(progress){
+ let cleared=0,found=0,boards=0;
+ for(const {id} of levels){
+   if(progress[id])boards++;
+   const count=progress['s'+id]?.length||0;
+   if(count)cleared++;
+   found+=count
+ }
+ return {cleared,found,boards}
+}
+function mergeBackup(incoming){
+ const merged=copy(db);
+ for(const {id} of levels){
+   if(incoming[id])merged[id]=incoming[id];
+   const key='s'+id;
+   if(!incoming[key]?.length)continue;
+   const saved=merged[key]||(merged[key]=[]);
+   for(const item of incoming[key])if(!saved.some(other=>other.sig===item.sig))saved.push(item);
+   merged['won'+id]=true
+ }
+ merged.last=incoming.last??index;
+ return merged
+}
+function openBackup(){
+ const describe=p=>{
+   const {cleared,found}=progressCounts(p);
+   return L('已通关 '+cleared+' 关 · 已收集 '+found+' 种解法',cleared+' / '+levels.length+' levels cleared · '+found+' / '+levels.reduce((n,t)=>n+t.total,0)+' solutions')
+ };
+ const reason=()=>({
+   quota:L('浏览器的存储空间不足。腾出空间后再试，请勿清除此站点的数据。','Browser storage is full. Make room, then retry. Keep this site’s data intact.'),
+   blocked:L('浏览器可能限制了本站或嵌入游戏的存储。允许本站保存数据后再试。','The browser may block storage on this site or in embedded games. Allow site data and retry.'),
+   invalid:L('原存档无法读取，已保留原文件。先备份本页进度，再检查浏览器中的存档。','The existing save could not be read. It is untouched. Back up this session before checking it.'),
+   changed:L('其他页面已修改存档。先导出本页进度，再刷新读取最新记录。','The save changed in another tab. Export this session before reloading to see the latest save.')
+ }[storageIssue]||L('浏览器未能写入存档。','The browser could not save your progress.'));
+ const summary=()=>persistent
+  ?'<b>'+L('已保存在此浏览器','Saved in this browser')+'</b><p>'+L('进度按站点保存。换站点或设备时，请先导出再导入。','Each site has its own save. Export here and import on another site or device.')+'</p>'
+  :'<b>'+L('当前进度未保存','Progress not saved')+'</b><p>'+reason()+'</p><p>'+L('关闭或刷新前请先导出，也可以在独立站导入备份。','Export before leaving or reloading. You can import your backup on the standalone site.')+'</p>'+
+    '<div class="backupRow">'+(['invalid','changed'].includes(storageIssue)?'':'<button id="backupRetry">'+L('重试保存','Retry save')+'</button>')+
+    '<a href="https://liu-yi-ge.pages.dev/" target="_blank" rel="noopener noreferrer">'+L('打开独立站 ↗','Open standalone site ↗')+'</a></div>';
+ const panel='<div class="backupPanel"><div id="backupStatus" role="status"></div>'+
+  '<p class="backupCount">'+describe(db)+'</p>'+
+  '<h3>'+L('导出备份','Export')+'</h3><div class="backupRow"><button id="backupFile" class="primary">'+L('下载存档','Download save')+'</button><button id="backupShow">'+L('复制存档文本','Copy as text')+'</button></div>'+
+  '<div id="backupCopy" hidden><p>'+L('文本已选中。请复制全文，保存在安全的地方。','The text is selected. Copy it in full and keep it somewhere safe.')+'</p><textarea id="backupOut" readonly spellcheck="false" aria-label="'+L('存档文本','Save text')+'"></textarea></div>'+
+  '<h3>'+L('导入备份','Import')+'</h3><div class="backupRow"><input type="file" accept=".json,application/json,text/plain" hidden id="backupInput"><button id="backupChoose">'+L('选择存档','Choose file')+'</button><button id="backupPaste">'+L('粘贴存档文本','Paste text')+'</button></div>'+
+  '<div id="backupPasteBox" hidden><textarea id="backupIn" maxlength="524288" autocomplete="off" spellcheck="false" aria-label="'+L('粘贴完整存档','Paste the entire save')+'" placeholder="'+L('请在此粘贴存档全文','Paste the entire save here')+'"></textarea><button id="backupRead">'+L('检查存档','Check save')+'</button></div>'+
+  '<p role="alert" id="backupError" hidden></p></div>';
+ modal(L('管理存档','Manage saves'),panel);
+ const status=$('backupStatus'),error=$('backupError'),input=$('backupInput');
+ const update=()=>{
+   status.classList.toggle('backupWarning',!persistent);status.innerHTML=summary();
+   const retry=$('backupRetry');
+   if(retry)retry.onclick=()=>{
+     save();update();status.scrollIntoView({block:'nearest'});
+     if(!persistent)status.querySelector('b').textContent=L('仍然无法保存','Save still unavailable')
+   }
+ };
+ update();
+ const fail=()=>{
+   error.textContent=L('无法读取这份存档。请使用本游戏导出的完整文件或文本。当前进度未改动。','Invalid save. Use a complete file or text exported from this game. Your progress is unchanged.');
+   error.hidden=false;error.scrollIntoView({block:'nearest'})
+ };
+ function preview(text){
+   let incoming;
+   try{incoming=validateBackup(text)}catch{fail();return}
+   const merged=mergeBackup(incoming),boards=progressCounts(incoming).boards;
+   const info='<div class="backupPanel"><p><b>'+L('导入的存档','Backup')+'</b><br>'+describe(incoming)+'</p><p><b>'+L('导入后','After import')+'</b><br>'+describe(merged)+'</p><p>'+L('将覆盖备份中的 '+boards+' 关局面，保留所有已解锁解法和当前设置。','This replaces the boards included in the backup ('+boards+'). Your solutions and settings will be kept.')+'</p>'+
+      (persistent?'':'<p class="backupWarning">'+L('当前无法自动保存，导入只在本页有效。','Saving is unavailable. The import will last for this session only.')+'</p>')+'</div>';
+   closeDialog(()=>modal(L('确认导入？','Import this save?'),info,[
+     [L('取消','Cancel'),openBackup],
+     [L('导入','Import'),()=>{
+       const before=db,previous=index;
+       db=merged;changeLevel(db.last);showLobby();
+       const undoImport=()=>{db=before;changeLevel(previous);showLobby();openBackup()};
+       modal(L('导入完成','Import complete'),'<div class="backupPanel"><p>'+describe(db)+'</p><p class="'+(persistent?'':'backupWarning')+'">'+L(persistent?'进度已保存。':'自动保存仍不可用，请保留备份。',persistent?'Progress saved.':'Saving is still unavailable. Keep your backup.')+'</p></div>',[[L('撤销导入','Undo import'),undoImport],[L('完成','Done'),null,true]])
+     },true]
+   ]))
+ }
+ $('backupFile').onclick=()=>{
+   const a=document.createElement('a');
+   a.download='liu-yi-ge-'+new Date().toISOString().slice(0,19).replace(/:/g,'-')+'.json';
+   const url=URL.createObjectURL(new Blob([backupText()],{type:'application/json'}));
+   a.href=url;status.after(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),30000)
+ };
+ $('backupShow').onclick=async()=>{
+   const box=$('backupOut'),tip=$('backupCopy').querySelector('p');
+   box.value=backupText();$('backupCopy').hidden=false;
+   box.focus();box.select();box.scrollIntoView({block:'nearest'});
+   try{await navigator.clipboard.writeText(box.value);tip.textContent=L('已复制存档文本。','Save text copied.')}catch{}
+ };
+ $('backupChoose').onclick=()=>input.click();
+ input.onchange=async()=>{
+   const file=input.files[0];input.value='';if(!file)return;
+   try{
+     if(file.size>524288)throw new Error();
+     const text=await file.text();
+     if(input.isConnected&&$('pop').open)preview(text)
+   }catch{if(input.isConnected&&$('pop').open)fail()}
+ };
+ $('backupPaste').onclick=()=>{
+   $('backupPasteBox').hidden=false;$('backupIn').focus();$('backupPasteBox').scrollIntoView({block:'nearest'})
+ };
+ $('backupRead').onclick=()=>preview($('backupIn').value.trim())
+}
 
 setupCompact();
 changeLevel(Number.isInteger(db.last)&&levels[db.last]?db.last:0);
@@ -3374,7 +4055,7 @@ function openExhibit(from){
  for(const b of showRoom.querySelectorAll('[data-show]')){
    b.querySelector('b').textContent={all:exhibits.length,have:count,miss:exhibits.length-count}[b.dataset.show]
  }
- $('exBack').setAttribute('aria-label',lobby.hidden?'返回拼图':'返回选关');
+ $('exBack').setAttribute('aria-label',lobby.hidden?L('返回拼图',"Back to puzzle"):L('返回选关',"Back to levels"));
  showRoom.showModal();filterWall('all');appear(showRoom.querySelector('.exFrame'),11,230);
  if(!location.hash)try{history.replaceState(history.state,'','#gallery')}catch{}
 }
@@ -3393,19 +4074,19 @@ function filterWall(filter){
  wall.replaceChildren();wall.scrollTop=0;
  if(!visibleSlots.length){
    const empty=document.createElement('div');empty.className='exNone';
-   empty.innerHTML=(filter==='have'?'<b>还没有收藏</b>拼出第一种解法，就会保存在这里。':'<b>已集齐全部解法</b>每个展位都有你的作品了。')+'<br><button>查看全部展位</button>';
+   empty.innerHTML=(filter==='have'?L('<b>还没有收藏</b>拼出第一种解法，就会保存在这里。',"<b>No solutions yet</b>Your first solution will appear here."):L('<b>已集齐全部解法</b>每个展位都有你的作品了。',"<b>Collection complete</b>You found every solution."))+L('<br><button>查看全部展位</button>',"<br><button>Show all solutions</button>");
    empty.querySelector('button').onclick=()=>filterWall('all');wall.append(empty)
  }
  for(const n of [5,6,7]){
    const group=exhibits.filter(t=>t.stage.size===n),shown=visibleSlots.filter(t=>t.stage.size===n);
    if(!shown.length)continue;
    const heading=document.createElement('h3');heading.className='exFamily';
-   heading.innerHTML='<span>'+[n,n,n].join(' × ')+'</span><small>已解锁 '+group.filter(t=>t.pose).length+' / '+group.length+'</small>';
+   heading.innerHTML='<span>'+[n,n,n].join(' × ')+L('</span><small>已解锁 ',"</span><small>Found ")+group.filter(t=>t.pose).length+' / '+group.length+'</small>';
    const grid=document.createElement('div');grid.className='exGrid';grid.dataset.size=n;
    for(const t of shown){
      const b=document.createElement('button');b.className='exSlot'+(t.pose?' found':'');
      b.dataset.ex=t.idx+'-'+t.j;
-     b.setAttribute('aria-label',t.stage.id+' 解法 '+(t.j+1)+(t.pose?' 已解锁':' 未解锁'));
+     b.setAttribute('aria-label',t.stage.id+L(' 解法 '," Solution ")+(t.j+1)+(t.pose?L(' 已解锁'," Found"):L(' 未解锁'," Locked")));
      b.innerHTML='<span class="exThumb" aria-hidden="true">'+(t.pose?'<canvas></canvas>':svg('lock'))+'</span><span>'+entryName(t)+'</span>';
      b.onclick=()=>selectExhibit(t);t.button=b;grid.append(b)
    }
@@ -3413,7 +4094,7 @@ function filterWall(filter){
  }
  if(visibleSlots.length){
    const foot=document.createElement('p');foot.className='exInfo';
-   foot.textContent='按发现顺序编号，整箱旋转算同一种解。'+(persistent?'收藏保存在当前浏览器中。':'当前浏览器无法保存，关闭页面后收藏将丢失。');
+   foot.textContent=L('按发现顺序编号，整箱旋转算同一种解。',"Numbered as you find them. Rotations of the box count once. ")+(persistent?L('收藏保存在当前浏览器中。',"Solutions are saved in this browser."):L('当前浏览器无法保存，关闭页面后收藏将丢失。',"Autosave is off. Export from Levels before you leave."));
    wall.append(foot)
  }
  drawThumbnails();
@@ -3440,25 +4121,25 @@ function selectExhibit(t){
  $('exShow').classList.remove('flat');
  $('exViewer').hidden=!available;
  $('exLayers').setAttribute('aria-pressed','false');
- $('exLayers').setAttribute('aria-label','分层查看');
- $('exLayers').querySelector('span').textContent='分层';
+ $('exLayers').setAttribute('aria-label',L('分层查看',"Layer view"));
+ $('exLayers').querySelector('span').textContent=L('分层',"Layers");
  $('exSpin').disabled=$('exReset').disabled=false;
  $('exPrev').hidden=$('exNext').hidden=visibleSlots.length<2;
  $('exBadge').hidden=!t;
  if(t){
    revealSlot(t);
-   $('exName').innerHTML='<strong>'+stage.id+'</strong><i></i>解法 '+ordinal(t.j);
-   $('exMeta').textContent=Array(3).fill(stage.size).join(' × ')+'　·　'+stage.ids.length+' 个拼块';
-   $('exBadge').innerHTML=svg(available?'ok':'lock')+(available?'已解锁':'未解锁');
-   $('exPlay').textContent=(available&&hasPlacement(stage)?'继续 ':'挑战 ')+stage.id;
-   $('exHint').textContent=available?'拖动旋转，或切换分层查看每一格。':'每拼出一种新摆法，就会点亮本关的下一个展位。';
-   art.setAttribute('aria-label',entryName(t)+(available?' 的立体摆法，拖动旋转':' 的散装拼块，尚未解锁'))
+   $('exName').innerHTML='<strong>'+stage.id+L('</strong><i></i>解法 ',"</strong><i></i>Solution ")+ordinal(t.j);
+   $('exMeta').textContent=Array(3).fill(stage.size).join(' × ')+'　·　'+stage.ids.length+L(' 个拼块'," pieces");
+   $('exBadge').innerHTML=svg(available?'ok':'lock')+(available?L('已解锁',"Found"):L('未解锁',"Locked"));
+   $('exPlay').textContent=(available&&hasPlacement(stage)?L('继续 ',"Resume "):L('挑战 ',"Play "))+stage.id;
+   $('exHint').textContent=available?L('拖动旋转，或切换分层查看每一格。',"Drag to rotate or open the layers to see each cell."):L('每拼出一种新摆法，就会点亮本关的下一个展位。',"Each new solution fills the next slot for this level.");
+   art.setAttribute('aria-label',entryName(t)+(available?L(' 的立体摆法，拖动旋转',"  3D solution. Drag to rotate"):L(' 的散装拼块，尚未解锁',"  unassembled pieces. Solution locked")))
  }else{
-   $('exName').textContent=exFilter==='miss'?'全部集齐':'等待第一份收藏';
-   $('exMeta').textContent='留一格 · 解法展览';
-   $('exPlay').textContent=exFilter==='miss'?'浏览收藏':'开始挑战 5A';
-   $('exHint').textContent=exFilter==='miss'?'十二个关卡的解法已经全部解锁。':'整箱旋转得到的摆法计为同一种解法。';
-   art.setAttribute('aria-label',exFilter==='miss'?'已收藏的第一份解法':'首关拼块展示')
+   $('exName').textContent=exFilter==='miss'?L('全部集齐',"All found"):L('等待第一份收藏',"No solutions yet");
+   $('exMeta').textContent=L('留一格 · 解法展览',"Leave a Gap · Gallery");
+   $('exPlay').textContent=exFilter==='miss'?L('浏览收藏',"Browse gallery"):L('开始挑战 5A',"Play 5A");
+   $('exHint').textContent=exFilter==='miss'?L('十二个关卡的解法已经全部解锁。',"All solutions found across 12 levels."):L('整箱旋转得到的摆法计为同一种解法。',"Turning the whole box counts as the same solution.");
+   art.setAttribute('aria-label',exFilter==='miss'?L('已收藏的第一份解法',"First saved solution"):L('首关拼块展示',"First set of pieces"))
  }
  drawExhibit();appear(art,7,190);appear($('exName'),3,140)
 }
@@ -3492,21 +4173,21 @@ $('exPlay').onclick=()=>{
    else if(index!==pos)advanceLevel(pos)
  };
  if(!currentSlot?.pose&&hasPlacement(stage)){
-   modal('挑战 '+stage.id+' 的新解法','<p>可以接着拼，也可以收回本关的全部拼块重新开始。已收藏的解法都会保留。</p>',
-     [['继续原局',()=>play(false)],['重新挑战',()=>play(true),true]],$('exPlay'))
+   modal(L('挑战 ',"Play ")+stage.id+L(' 的新解法',"  again?"),L('<p>可以接着拼，也可以收回本关的全部拼块重新开始。已收藏的解法都会保留。</p>',"<p>Keep playing or start with an empty box. Your saved solutions will stay in the gallery.</p>"),
+     [[L('继续原局',"Continue"),()=>play(false)],[L('重新挑战',"Start over"),()=>play(true),true]],$('exPlay'))
  }else play(false)
 };
 function pauseSpin(){
  turning=false;cancelAnimationFrame(spinFrame);
  $('exSpin').setAttribute('aria-pressed','false');
- $('exSpin').setAttribute('aria-label','自动旋转');
- $('exSpin').querySelector('span').textContent='旋转'
+ $('exSpin').setAttribute('aria-label',L('自动旋转',"Auto-spin"));
+ $('exSpin').querySelector('span').textContent=L('旋转',"Spin")
 }
 $('exSpin').onclick=()=>{
  if(turning){pauseSpin();return}
  turning=true;lastFrame=performance.now();
- $('exSpin').setAttribute('aria-pressed','true');$('exSpin').setAttribute('aria-label','暂停旋转');
- $('exSpin').querySelector('span').textContent='暂停';
+ $('exSpin').setAttribute('aria-pressed','true');$('exSpin').setAttribute('aria-label',L('暂停旋转',"Pause spin"));
+ $('exSpin').querySelector('span').textContent=L('暂停',"Pause");
  const turn=now=>{
    if(!showRoom.open||!turning)return;
    viewA+=Math.min(now-lastFrame,65)*.00048;lastFrame=now;drawExhibit();spinFrame=requestAnimationFrame(turn)
@@ -3524,11 +4205,11 @@ function syncExPlayback(){
  $('exShow').classList.toggle('flat',flat);
  $('exTimeline').hidden=!playing;
  $('exLayers').setAttribute('aria-pressed',String(flat));
- $('exLayers').setAttribute('aria-label',flat?'合拢立方体':'分层查看');
- $('exLayers').querySelector('span').textContent=flat?'合拢':'分层';
+ $('exLayers').setAttribute('aria-label',flat?L('合拢立方体',"Fold into a cube"):L('分层查看',"Layer view"));
+ $('exLayers').querySelector('span').textContent=flat?L('合拢',"Fold"):L('分层',"Layers");
  $('exSpin').disabled=$('exReset').disabled=playing||flat;
- $('exHint').textContent=playing?'拖动进度条暂停，点播放继续。':flat?'按 Z 层从低到高排列，同色同字母为一块。':'拖动旋转，或切换分层查看每一格。';
- art.setAttribute('aria-label',entryName(currentSlot)+(playing?' 分层动画':flat?' 的分层摆法':' 的立体摆法，拖动旋转'));
+ $('exHint').textContent=playing?L('拖动进度条暂停，点播放继续。',"Drag to pause. Press play to resume."):flat?L('按 Z 层从低到高排列，同色同字母为一块。',"Low to high along Z. Colors and letters identify each piece."):L('拖动旋转，或切换分层查看每一格。',"Drag to rotate or open the layers to see each cell.");
+ art.setAttribute('aria-label',entryName(currentSlot)+(playing?L(' 分层动画'," Layer animation"):flat?L(' 的分层摆法',"  layer view"):L(' 的立体摆法，拖动旋转',"  3D solution. Drag to rotate")));
  if(playing){syncPlayButton(exFlight,exhibitControl);showPlayback(exFlight,exSpread,exhibitControl)}
 }
 function advanceEx(now){
