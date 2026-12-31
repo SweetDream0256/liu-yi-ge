@@ -1471,6 +1471,114 @@ html:lang(en) #tipbar{gap:8px;font-size:12px}
  #sharePanel #playLink{margin-top:5px}
 }
 
+/* The language switch stays at the far edge even as Focus expands. */
+body header{grid-template-columns:minmax(max-content,1fr) auto minmax(max-content,1fr)}
+body.pocket header{grid-template-columns:minmax(max-content,1fr) auto minmax(max-content,1fr)}
+#gameLang,#lessonLang{display:inline-flex;flex:none;align-items:center;justify-content:center;letter-spacing:normal;color:#254d96;background:#f0f5fd;font-size:14px;font-weight:600;gap:7px}
+header #gameLang{width:100px;padding-inline:7px;min-height:38px}
+#gameLang svg{width:21px;height:14px;border-radius:2px;box-shadow:0 0 0 1px #214b9126}
+#gameLang span:last-child,#lessonLang svg,#lessonLang span:last-child{display:none}
+#lesson .lessonBar{display:flex;align-items:center;gap:6px}
+#lessonLang{min-height:30px;min-width:52px;font-size:12px;padding:3px 7px;border-radius:8px}
+#lesson .lessonBar #stopLesson{min-height:30px}
+#lesson .lessonBar #lessonNum{margin-right:auto;white-space:nowrap}
+#gameLang:hover,#lessonLang:hover{background:#dfeaff;color:#174aa6}
+#gameLang:focus-visible,#lessonLang:focus-visible{outline-offset:-2px}
+.training header #gameLang{visibility:hidden}
+@media(max-width:1199px){
+ body header #gameLang{width:54px;min-height:38px;padding-inline:5px}
+ #gameLang svg,#gameLang span:first-of-type{display:none}
+ #gameLang span:last-child{display:inline}
+}
+@media(max-width:969px){
+ body.studio header #album span,body.studio header #help span,body:not(.small) header #help span,body:not(.small) header #album span{display:none}
+ body:not(.small) header .headtools{gap:3px}
+ body:not(.small) header .headtools button{padding-inline:7px}
+}
+@media(max-width:540px){
+ body.small header #gameLang{width:44px;min-height:38px;font-size:13px}
+ body.small header .headtools #album svg{display:none}
+ body.small header .headtools #album{padding-inline:5px}
+}
+@media(max-width:389px){
+ body.small header #toStart .brandName{display:none}
+ body.small:not(.notSaved) header #toStart svg{display:inline-block;width:23px;height:26px}
+ body.small:not(.notSaved) header #toStart{min-width:34px}
+ body.small.notSaved header #toStart svg{display:none}
+ body.small header .headtools{gap:2px}
+ body.small header #gameLang{width:39px;padding:3px;min-height:36px}
+}
+@media(max-width:319px){
+ body.small header .navigator #choose{padding-inline:3px}
+ body.small header .headtools #album{padding-inline:3px}
+ body.small header .headtools #help{padding-inline:4px}
+ body.small.notSaved header #toStart #storage{padding:3px;font-size:10px}
+ body.small header #toStart .brandName{display:none}
+}
+@media(max-width:479px) and (max-height:479px){
+ .small.pocket.training aside #lesson .lessonBar{display:contents}
+ .small.pocket.training aside #lesson #lessonNum{grid-area:1/2/2/4;margin:auto}
+ .small.pocket.training aside #lesson #lessonLang{grid-area:2/2;min-height:34px;min-width:34px}
+ .small.pocket.training aside #lesson #stopLesson{grid-area:2/3}
+ #lessonLang span:first-of-type{display:none}
+ #lessonLang span:last-child{display:inline}
+}
+@media(max-width:360px),(max-height:450px) and (orientation:landscape){
+ #lessonLang span:first-of-type{display:none}
+ #lessonLang span:last-child{display:inline}
+ #lesson #lessonLang{min-width:38px;padding:3px 5px}
+}
+/* Keep the secondary language choice visually distinct from leaving a tutorial. */
+#lesson{container-type:inline-size}
+#lesson .lessonBar #stopLesson{min-height:36px;padding:6px 11px;background:#263f68;color:white;border-radius:9px;gap:6px;font-size:13px;line-height:1.3;font-weight:600}
+#lesson .lessonBar #stopLesson svg{width:16px;height:16px}
+#lesson .lessonBar #stopLesson:hover{background:#17325f}
+#lesson .lessonBar #stopLesson:active{background:#102747}
+#lesson .lessonBar #stopLesson:focus-visible{outline:3px solid #3975de;outline-offset:2px}
+#lesson .lessonBar #lessonLang{min-height:36px}
+#lesson .lessonBar{margin-bottom:6px;gap:8px}
+@container(max-width:296px){
+ #lesson .lessonBar #stopLesson{padding:5px 8px;font-size:12px;gap:4px}
+ #lesson .lessonBar #lessonLang{min-width:38px;padding-inline:5px}
+ #lessonLang span:first-of-type{display:none}
+ #lessonLang span:last-child{display:inline}
+}
+@container(max-width:248px){
+ #lesson .lessonBar{gap:5px}
+ #lesson .lessonBar #lessonNum{font-size:11px}
+ #lesson .lessonBar #stopLesson{padding-inline:6px}
+ #lesson .lessonBar #stopLesson svg{width:14px;height:14px}
+}
+@media(max-height:480px){
+ #lesson .lessonBar #stopLesson,#lesson .lessonBar #lessonLang{min-height:32px}
+ #lesson .lessonBar{margin-bottom:3px}
+}
+@media(max-width:479px) and (max-height:479px){
+ #lesson .lessonBar #stopLesson{padding:5px 7px;gap:4px;font-size:12px}
+}
+/* The count can stand alone on the narrow landscape side panel. */
+@container(max-width:246px){
+ #lesson .lessonBar #lessonNum span{display:none}
+ #lesson .lessonBar #lessonNum{font-size:12px;font-variant-numeric:tabular-nums}
+}
+
+#actions button{touch-action:none;-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}
+#actions button.forecast:not(:disabled){background:#d1f6ef!important;color:#005349!important;outline:2px solid #007968!important;outline-offset:-2px!important;transform:none}
+#forecastStatus{pointer-events:none;position:absolute;z-index:2;font-weight:650;font-size:13px;line-height:1.3;border-radius:8px;white-space:nowrap;background:#064f50;color:white;padding:5px 9px;box-shadow:0 0 0 1px #fff,0 2px 7px #0c39451c}
+#forecastStatus.caution{background:#8b2946}
+.small #forecastStatus{padding:3px 7px;font-size:12px}
+.pocket:not(.training):has(#forecastStatus:not([hidden])) #statusLine #feedback,
+.pocket:has(#forecastStatus:not([hidden])) #toast{visibility:hidden}
+.pocket:not(.training) #forecastStatus{padding-block:3px;box-shadow:none}
+#forecastStatus{max-width:calc(100% - 4px);font-size:12px;letter-spacing:0}
+@media(max-width:360px),(max-height:412px){.pocket #forecastStatus{font-size:11px;padding-inline:4px}}
+#statusLine:has(#forecastStatus:not([hidden])) #feedback,
+.editing:has(#forecastStatus:not([hidden])) #selection{visibility:hidden}
+.editing{position:relative}
+#statusLine #forecastStatus,.editing #forecastStatus{position:absolute;inset:auto;max-width:none;line-height:1.25;box-shadow:none;padding:4px 7px;font-weight:600}
+#statusLine #forecastStatus{padding:3px 6px}
+.editing #forecastStatus{left:0}
+
 </style></head>
 <body class="atStart">
 <section id="lobby" aria-labelledby="gameName">
@@ -1504,7 +1612,7 @@ html:lang(en) #tipbar{gap:8px;font-size:12px}
 <section id="coach" hidden aria-label="新手教程">
   <canvas id="spot" aria-hidden="true"></canvas>
   <div id="lesson">
-    <div class="lessonBar"><b id="lessonNum"></b><button id="stopLesson">退出练习</button></div>
+    <div class="lessonBar"><b id="lessonNum"></b><button id="lessonLang" data-custom-copy></button><button id="stopLesson"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M10 4H4v16h6m-1-8h12m-5-5 5 5-5 5"/></svg>退出练习</button></div>
     <div aria-live="polite" aria-atomic="true"><h2 id="lessonTitle"></h2><p id="lessonText"></p></div>
     <div id="meter" aria-hidden="true"></div>
   </div>
@@ -1518,7 +1626,7 @@ html:lang(en) #tipbar{gap:8px;font-size:12px}
 <button id="choose" data-i="levels"><strong id="levelname"></strong><i data-svg="down"></i></button>
 <button id="next" data-i="right" title="下一关" aria-label="下一关"></button>
 </div>
-<div class="headtools"><button id="album" aria-label="查看解法收藏"></button><button data-i="help" id="help" aria-label="查看玩法"><span>玩法</span></button><button id="focusView" data-i="focus" aria-pressed="false" aria-keyshortcuts="F"><span><b>退出</b>专注</span></button></div>
+<div class="headtools"><button id="album" aria-label="查看解法收藏"></button><button data-i="help" id="help" aria-label="查看玩法"><span>玩法</span></button><button id="focusView" data-i="focus" aria-pressed="false" aria-keyshortcuts="F"><span><b>退出</b>专注</span></button><button id="gameLang" data-custom-copy></button></div>
 </header>
 <main>
 <section class="stage">
@@ -1531,6 +1639,7 @@ html:lang(en) #tipbar{gap:8px;font-size:12px}
 <button id="home" data-i="home" title="恢复初始视角" aria-label="恢复视角"></button>
 </div>
 <div id="arena">
+<span id="forecastStatus" role="status" hidden></span>
 <canvas id="board" aria-label="立体拼图操作区"></canvas>
 
 </div>
@@ -1672,6 +1781,14 @@ function paintLanguage(){
  $('langEn').setAttribute('aria-pressed',String(isEn));
  $('langZh').setAttribute('aria-pressed',String(!isEn));
  $('languages').setAttribute('aria-label',L('选择语言','Language'));
+ const target=$(isEn?'langZh':'langEn');
+ for(const b of [$('gameLang'),$('lessonLang')]){
+   b.lang=target.lang;
+   b.setAttribute('aria-label',L('Switch to English','切换到中文'));
+   const full=document.createElement('span'),abbr=document.createElement('span');
+   full.textContent=target.textContent;abbr.textContent=L('EN','中文');
+   b.replaceChildren(target.querySelector('svg').cloneNode(true),full,abbr)
+ }
  for(const localize of bindings)localize();
  const focus=$('focusView');
  focus.setAttribute('aria-label',focus.getAttribute('aria-pressed')==='true'?L('退出专注','Exit focus'):L('专注','Focus'));
@@ -1682,12 +1799,22 @@ function paintLanguage(){
  $('storage').textContent=L('未保存','Unsaved');
 }
 function chooseLanguage(en){
+ if(drag||pinch||forecastHold)return;
+ const playing=lobby.hidden;
+ const rack=$('tray'),sx=rack.scrollLeft,sy=rack.scrollTop;
  isEn=en;
  try{localStorage.setItem(prefKey,L('zh-CN','en'))}catch{}
- hideBubble();finishMotion();paintLanguage();
+ hideBubble();finishStrip();finishMotion();
+ clearTimeout(toastId);$('toast').hidden=true;
+ paintLanguage();
  lessons=lessonList();lastView='';trayLevel=null;delete $('album').dataset.tally;
- createAxes();refresh();syncPlayback();updateStorageInfo();showLobby()
+ createAxes();refresh();updateStorageInfo();
+ if(!playing){showLobby();return}
+ rack.scrollLeft=sx;rack.scrollTop=sy;
+ if(training)renderLesson(true);
+ redrawTray();requestDraw()
 }
+$('gameLang').onclick=$('lessonLang').onclick=()=>chooseLanguage(!isEn);
 $('langEn').onclick=()=>chooseLanguage(true);
 $('langZh').onclick=()=>chooseLanguage(false);
 $('openSave').onclick=$('backup').onclick=()=>openBackup();
@@ -1799,14 +1926,14 @@ function choosePiece(k){
  state.active=k;save();refresh()
 }
 // Every pair on the board takes part, independently of selection.
-function inspect(omit=null){
+function inspect(omit=null,pieces=state.pieces){
  const bad=new Set(),outside=new Set(),involved=new Set(),marks=[],keys=present().filter(k=>k!==omit);
  for(let i=0;i<keys.length;i++){
-   const a=keys[i],pa=state.pieces[a];
+   const a=keys[i],pa=pieces[a];
    for(const p of pa)if(!valid(p)){bad.add(p);outside.add(a);involved.add(a)}
    for(const b of keys.slice(i+1)){
      const all=new Map();
-     for(const p of pa)for(const q of state.pieces[b]){
+     for(const p of pa)for(const q of pieces[b]){
        const v=shift(p,q).map(Math.abs);
        if(Math.max(...v)>1)continue;
        const kind=v[0]+v[1]+v[2];
@@ -1822,12 +1949,16 @@ function inspect(omit=null){
  marks.sort((a,b)=>a.kind-b.kind);
  return {ok:!involved.size,outside,involved,bad,marks}
 }
+function turnPose(c,axis){
+ const center=mid(c),pivot=c.reduce((best,p)=>norm2(shift(p,center))<norm2(shift(best,center))?p:best,c[0]);
+ const j=(axis+1)%3,k=(axis+2)%3;
+ const cells=c.map(p=>{const t=shift(p,pivot),z=t[j];t[j]=-t[k];t[k]=z;return plus(t,pivot)});
+ return {cells,pivot}
+}
 function rotate(axis){
  if(!state.active||drag)return;
  const old=copy(state),c=activeCells();
- const center=mid(c),pivot=c.reduce((best,p)=>norm2(shift(p,center))<norm2(shift(best,center))?p:best,c[0]);
- const j=(axis+1)%3,k=(axis+2)%3;
- state.pieces[state.active]=c.map(p=>{const t=shift(p,pivot),z=t[j];t[j]=-t[k];t[k]=z;return plus(t,pivot)});
+ state.pieces[state.active]=turnPose(c,axis).cells;
  commit(old);if(!eq(c,activeCells()))lessonAction("rotate")
 }
 function norm2(a){return a.reduce((s,v)=>s+v*v,0)}
@@ -2072,7 +2203,7 @@ function axesView(g,cam){
 
    line(g,v0[i],v0[i|1<<j],j===up?'#809bbd':'#9bb1ce',1.15)
  }
- drawRays(g,cam);
+ if(!forecastButton)drawRays(g,cam);
  for(let i=0;i<8;i++){
 
     dot(g,v0[i],3.1,'#8199b8');dot(g,v0[i],1.8,'#fff')
@@ -2155,6 +2286,196 @@ function contactOverlay(g,cam,check){
  }
  g.restore()
 }
+let forecastButton=null,forecastHold=null;
+function forecastPlan(){
+ const b=forecastButton;
+ if(!b||!canForecast(b))return null;
+ const axis=Number(b.id[1]),turn=b.id[0]==='r',sign=b.id[0]==='p'?1:-1;
+ const from=activeCells(),result=turn?turnPose(from,axis):{cells:translated(from,one(axis,sign))};
+ const k=state.active,check=inspect(null,{...state.pieces,[k]:result.cells});
+ const marks=check.marks.filter(m=>m.a===k||m.b===k);
+ return {from,...result,axis,turn,sign,check,marks,k}
+}
+function arrowPath(g,path,color,size){
+ const p=path.at(-1),q=path.at(-2),theta=Math.atan2(p[1]-q[1],p[0]-q[0]);
+ const wing=side=>[p[0]-size*Math.cos(theta+side*.54),p[1]-size*Math.sin(theta+side*.54)];
+ g.save();
+ for(const pass of [0,1]){
+   g.strokeStyle=pass?color:'#fff';g.lineWidth=size*.34+(pass?0:3.2);
+   g.beginPath();g.moveTo(...path[0].slice(0,2));
+   for(const a of path.slice(1))g.lineTo(...a.slice(0,2));
+   g.moveTo(...wing(-1));g.lineTo(...p.slice(0,2));g.lineTo(...wing(1));g.stroke()
+ }
+ g.restore()
+}
+function paintForecast(g,w,h,cam,plan,sheets){
+ const {from,cells,axis,turn,sign,pivot,check,marks,k}=plan;
+ const before=new Set(from.map(p=>p.join())),coords=[],s=cam.s;
+ const project=p=>{
+   if(!sheets)return cam.project(center(p));
+   const [x,y,z]=toLocal(p,N-1);
+   return valid(p)?cam.slices[z].cam.project([x+.5,y+.5,.5]):null
+ };
+ const inside=p=>p&&p[0]>=4&&p[1]>=4&&p[0]<w-4&&p[1]<h-4;
+ const gap=(a,b)=>Math.hypot(a[0]-b[0],a[1]-b[1]);
+ const ink='#123967',accent='#007b72',bad='#c5254b';
+ const nearAxis=!turn&&!sheets&&Math.abs(cam.p(one(axis,sign))[2])>.97;
+ g.save();
+ // Draw a single silhouette, avoiding solid fills over the current position.
+ // A simple translation only needs an arrow, except to flag cells in trouble.
+ if(turn||sheets||check.bad.size){
+   const incoming=cells.filter(p=>sheets?valid(p):turn||check.bad.has(p));
+   const keys=new Set(incoming.map(p=>p.join())),edges=new Map();
+   for(const pos of incoming){
+     const invalid=check.bad.has(pos),color=invalid?bad:accent;
+     const sides=[];
+     if(sheets){
+       const [x,y,z]=toLocal(pos,N-1),m=cam.slices[z].cam;
+       sides.push(face(cube([x,y,0]),2,1).map(m.project))
+     }else{
+       for(const j of axes){
+         const depth=cam.p(one(j,1))[2],d=Math.sign(depth);
+         if(Math.abs(depth)<.0001||keys.has(plus(pos,one(j,d)).join()))continue;
+         sides.push(face(cube(pos),j,d).map(cam.project))
+       }
+     }
+     for(const face of sides){
+       const paint=before.has(pos.join())?'00':sheets?'30':invalid?'20':'0d';
+       poly(g,face,color+paint,null);
+       for(let n=0;n<4;n++){
+         const a=face[n],b=face[(n+1)%4],id=[a,b].map(p=>p.slice(0,2).map(v=>v.toFixed(3)).join()).sort().join('/');
+         if(edges.has(id)){edges.delete(id);if(sheets)line(g,a,b,color+'95',.9)}
+         else edges.set(id,{a,b,color})
+       }
+     }
+   }
+   const sw=clamp(s*.045,1.5,2.6);
+   for(const {a,b} of edges.values())line(g,a,b,'#ffffffdc',sw+2);
+   g.setLineDash(s<17?[3,2]:[6,3]);
+   for(const {a,b,color} of edges.values())line(g,a,b,color,sw);
+   g.setLineDash([])
+ }
+ const pairs=cells.map((p,i)=>[project(from[i]),project(p),i]);
+ for(const [a,b] of pairs){if(a)coords.push(a);if(b)coords.push(b)}
+ const size=clamp(s*.21,6,13);
+ const touched=inspect(),busy=[...touched.bad].map(a=>project(a)).filter(Boolean);
+ if(!sheets)for(const m of touched.marks){
+   const q=contactVertices(m).map(cam.project);
+   for(let i=0;i<q.length;i++){
+     const a=q[i],b=q[(i+1)%q.length];
+     for(let n=0;n<5;n++)busy.push([mix(a[0],b[0],n/5),mix(a[1],b[1],n/5)])
+   }
+   busy.push(cam.project(plus(m.lo,m.hi).map(x=>x/2)))
+ }
+ const spaceAt=p=>Math.min(30,...busy.map(q=>gap(p,q)));
+ let travel='';
+ const crossSheet=sheets&&axisIndex(localBasis()[2])===axis;
+ if(sheets){
+   const spans=points=>{
+     const range=points.filter(valid).map(p=>p[axis]+1);if(!range.length)return '–';
+     const a=Math.min(...range),b=Math.max(...range);return a===b?String(a):a+'–'+b
+   };
+   if(!turn&&crossSheet)travel=spans(from)+' → '+spans(cells)
+ }
+ if(turn&&!sheets){
+   const origin=center(pivot),o=cam.project(origin),j=(axis+1)%3,l=(axis+2)%3;
+
+   const paths=from.concat(axes.flatMap(n=>[-1,1].map(v=>plus(pivot,one(n,v))))).map((p,idx)=>{
+     const d=shift(p,pivot),len=Math.hypot(d[j],d[l]);if(!len)return null;
+     const radius=Math.min(Math.max(len,1.2),Math.max(.65,87/s)),ang=Math.atan2(d[l],d[j]);
+     const path=Array.from({length:25},(_,i)=>{
+       const t=ang+i*Math.PI/48,a=origin.slice();a[j]+=radius*Math.cos(t);a[l]+=radius*Math.sin(t);
+       return cam.project(a)
+     });
+     const end=path.at(-1),score=gap(path[0],end)+gap(path[21],end)*2+gap(o,end)*.3;
+     const free=spaceAt(end);
+     return {path,score:score+4*free+spaceAt(path[15])+(idx<from.length?24:0)-10000*path.filter(a=>!inside(a)).length}
+   }).filter(Boolean).sort((a,b)=>b.score-a.score);
+   if(paths.length){
+     const {path}=paths[0];coords.push(...path);
+     const ends=[-1,1].map(f=>cam.project(plus(origin,one(axis,f*1.05))));
+     g.setLineDash([3,4]);line(g,...ends,'#fff',4);line(g,...ends,ink,2);g.setLineDash([]);
+     dot(g,o,size*.58+1.8,'white');dot(g,o,size*.58,ink);dot(g,o,size*.22,'white');
+     arrowPath(g,path,ink,size)
+   }
+ }else if(sheets&&(turn||crossSheet)){
+   // Connect one identifiable cell to its own destination. Prefer a short
+   // path through empty grid squares over a line across occupied layers.
+   const occupied=cam.slices.flatMap(l=>l.parts.map(o=>l.cam.project(center(o.pos))));
+   const heads=cam.slices.map(l=>{
+     const [x,y]=l.cam.project(plus([N/2,N/2,0],cam.facing.local(0,N/2)));
+     return [x,y-clamp(s*.64,11,16)*.9]
+   });
+   const paths=pairs.filter(([a,b])=>inside(a)&&inside(b)&&gap(a,b)>s*.8).map(([a,b,i])=>{
+     const d=gap(a,b),u=(b[0]-a[0])/d,v=(b[1]-a[1])/d;
+     const start=Math.min(s*.39,d*.28),end=Math.min(s*.29,d*.22);
+     const path=Array.from({length:19},(_,j)=>{
+       const f=j/18,offset=mix(start,d-end,f),lift=turn?Math.sin(f*Math.PI)*Math.min(26,d*.28):0;
+       return [a[0]+u*offset+v*lift,a[1]+v*offset-u*lift]
+     });
+     const headings=heads.filter(([x,y])=>path.some(([a,b])=>Math.abs(a-x)<23&&Math.abs(b-y)<11)).length;
+     const crosses=occupied.filter(p=>path.some(t=>gap(p,t)<s*.41)&&gap(a,p)>1).length;
+     return {path,score:d+headings*6*s+crosses*4*s+(before.has(cells[i].join())?3*s:0)}
+   }).sort((a,b)=>a.score-b.score);
+   if(paths[0]&&paths[0].score<Math.max(w,h)*.72){
+     const path=paths[0].path;coords.push(...path);
+     g.save();g.beginPath();g.rect(0,0,w,h);
+     for(const [x,y] of heads)g.rect(x-21,y-8,42,16);
+     g.clip('evenodd');arrowPath(g,path,ink,clamp(s*.28,5,10));g.restore()
+   }
+ }else if(!turn){
+   const visible=pairs.filter(([a,b])=>inside(a)&&inside(b));
+   if(visible.length){
+     const score=([a,b,i])=>from[i][axis]*sign*4+(b[2]||0)-.03*gap(a,[w/2,h/2])+spaceAt(b)*2;
+     const [a,b]=visible.sort((u,v)=>score(v)-score(u))[0];
+     const d=gap(a,b);
+     if(!nearAxis&&d>.1&&(!sheets||d<s*1.5)){
+       const offset=Math.max(0,(Math.min(24,s*.6+10)-d)/2);
+       const u=(b[0]-a[0])/d,v=(b[1]-a[1])/d;
+       arrowPath(g,[[a[0]-u*offset,a[1]-v*offset],[b[0]+u*offset,b[1]+v*offset]],ink,size)
+     }
+     else if(!sheets){
+       // The travel axis is almost parallel to the viewer's line of sight.
+       dot(g,b,size+2,'white');dot(g,b,size,ink);dot(g,b,size*.78,'#fff');
+       if(cam.p(one(axis,sign))[2]>0)dot(g,b,size*.35,ink);
+       else for(const f of [-1,1])line(g,[b[0]-size*.36,b[1]-size*.36*f],[b[0]+size*.36,b[1]+size*.36*f],ink,2.3)
+     }
+   }
+ }
+ g.restore();
+ const hint=$('forecastStatus'),outside=check.outside.has(k);
+ const label=turn?L('转动 ','Turn ')+'XYZ'[axis]+' 90°':L('移动 ','Move ')+'XYZ'[axis]+(sign>0?' +1':' −1');
+ const issue=outside?L('越界','Outside'):marks.length?conflictLabels()[marks[0].kind]:'';
+ const direction=nearAxis?(cam.p(one(axis,sign))[2]>0?L('靠近你','Nearer'):L('远离你','Farther')):'';
+ const text=[L('预览 ','Preview ')+letter(k)+' · '+label,travel,direction,issue].filter(Boolean).join(' · ');
+ const host=training?$('arena'):compact?$('statusLine'):document.querySelector('.editing');
+ if(hint.parentElement!==host)host.append(hint);
+ hint.classList.toggle('caution',!!issue);hint.hidden=false;
+ hint.style.removeProperty('left');hint.style.removeProperty('top');
+ const space=host.clientWidth-(training||compact?8:$('remove').offsetWidth+9);
+ const short='XYZ'[axis]+(turn?' 90°':sign>0?'+1':'−1');
+ const notes=[travel.replaceAll(' ',''),direction,issue].filter(Boolean);
+ const allowed=[
+   text,[L('预览 ','Preview ')+letter(k),short,...notes].join(' · '),
+   [L('预览 ','Preview ')+short,...notes].join(' · '),
+   [L('预览 ','Preview ')+short,direction,issue].filter(Boolean).join(' · ')
+ ];
+ for(const title of allowed){
+   if(hint.textContent!==title)hint.textContent=title;
+   if(hint.scrollWidth<=space)break
+ }
+ if(!training)return;
+ const dx=hint.offsetWidth,dy=hint.offsetHeight;
+ coords.push(...busy);
+ for(const {pt} of scaleLayout(cam))coords.push(pt);
+ const boardRect=board.getBoundingClientRect(),goal=document.querySelector('.goal p').getBoundingClientRect();
+ if(goal.height&&goal.bottom>boardRect.top)coords.push([goal.left-boardRect.left,goal.bottom-boardRect.top]);
+ const corners=[[6,6],[w-6-dx,6],[6,h-6-dy],[w-6-dx,h-6-dy],[(w-dx)/2,6],[(w-dx)/2,h-6-dy]];
+ function clearance([x,y]){return Math.min(...coords.map(([a,b])=>Math.hypot(Math.max(x-a,0,a-x-dx),Math.max(y-b,0,b-y-dy))))}
+ const pt=corners.find(p=>clearance(p)>s*1.3+8)||corners.sort((u,v)=>clearance(v)-clearance(u))[0];
+ hint.style.left=Math.max(0,pt[0])+'px';hint.style.top=Math.max(0,pt[1])+'px'
+}
+
 function draw(now=performance.now()){
  const t=progressAt(now);
  if(flight&&!flight.paused)requestDraw();
@@ -2168,13 +2489,20 @@ function draw(now=performance.now()){
  }
  const cam=(drag?.moving&&mode==='iso')?drag.camera:lensCam(space(w,h,box,p,Math.min(.89,1-Math.min(53/w,.32),1-Math.min(57/h,.32)),-3),w,h,optics.iso);
  updateViewLabels(cam.p);
+ const plan=forecastPlan();
  if(t>0){unfold(g,w,h,cam,t,arr,check);return}
  scene=cam;axesView(g,cam);
  arr.sort((a,b)=>a.depth-b.depth||+a.selected-+b.selected);
- if(ghost){
+ if(plan&&!ghost){
+   // Fade as a group. Per-voxel opacity would reveal hidden internal faces.
+   for(const o of arr)if(!o.selected)voxel(g,cam,o);
+   if(arr.some(o=>!o.selected)){g.fillStyle='#f4f8ff70';g.fillRect(0,0,w,h)}
+   for(const o of arr)if(o.selected)voxel(g,cam,o)
+ }else if(ghost){
    g.globalAlpha=.19;for(const o of arr)if(!o.selected)voxel(g,cam,o);
    g.globalAlpha=1;for(const o of arr)if(o.selected)voxel(g,cam,o)
  }else for(const o of arr)voxel(g,cam,o);
+ if(plan)paintForecast(g,w,h,cam,plan,false);
  if(!check.ok)drawErrors(g,cam,arr,check)
 }
 function drawErrors(g,cam,arr,check){
@@ -2432,7 +2760,7 @@ function sheetDetails(g,l,t,check,n,keys){
  g.fillText(label,title[0],title[1]-h*.9);
  for(const o of parts){
    const [x,y]=o.pos,cell=v([x+.5,y+.5,near]);
-   if(o.selected){
+   if(o.selected&&!forecastButton){
      const d=.033,b=1-d;
      poly(g,[[x+d,y+d,near],[x+b,y+d,near],[x+b,y+b,near],[x+d,y+b,near]].map(v),null,'#1b3050',clamp(s*.07,1,2.6))
    }
@@ -2480,6 +2808,7 @@ function unfold(g,w,h,start,t,arr,check,stage=null){
    if(!check.ok)drawErrors(g,start,arr,check);
    g.restore()
  }
+ if(!ex&&forecastButton){const plan=forecastPlan();if(plan)paintForecast(g,w,h,scene,plan,true)}
  for(const l of slices)sheetDetails(g,l,t,check,n,keys)
 }
 
@@ -2493,7 +2822,7 @@ function returnZone(e){
 }
 function syncPanel(){
  if(!compact)return;
- const act=lessonNow(),open=training?(['move','rotate'].includes(act)?'editor':['fixed','free','unlock','lock'].includes(act)?'tools':'tray'):panel;
+ const act=lessonNow(),open=training?(['rehearse','move','rotate'].includes(act)?'editor':['fixed','free','unlock','lock'].includes(act)?'tools':'tray'):panel;
  const body=document.body;
  const was=body.dataset.panel;
  $('quickSize').textContent=N+' × '+N+' × '+N;
@@ -2654,6 +2983,7 @@ function reverseFocus(job){
  awaitWorkspace(job)
 }
 function changeWorkspace(change,from,to){
+ endForecast();
  finishStrip();finishMotion();
  if(!canMove()||!lobby.hidden||training){change();return}
  const desk=from==='desk'||to==='desk',enter=from==='desk',exit=to==='desk';
@@ -2717,7 +3047,7 @@ function changeWorkspace(change,from,to){
  if(desk){
    // Each header button owns all its artwork, even the optional glyphs.
    // Interpolate the whole box. Reflow the contents *inside* that box.
-   const buttons=['#toStart','#prev','#choose','#next','#album','#help','#focusView'];
+   const buttons=['#toStart','#prev','#choose','#next','#album','#help','#focusView','#gameLang'];
    const items=['.brand span','#choose>svg','#album span','#help span','#focusView b','.brand svg'];
    function layout(el){
      const r=rectOf(el),css=getComputedStyle(el),props={};
@@ -3026,6 +3356,7 @@ function tray(test){
 }
 function redrawTray(){ids.forEach(k=>mini($('piece'+k).querySelector('canvas'),k))}
 function refresh(){
+ endForecast();
  const k=state.active,c=activeCells(),test=inspect(),count=present().length;
  document.body.classList.toggle('nine',N===7);document.body.classList.toggle('empty',!count);
  const tally=collection().length+' / '+level().total;
@@ -3074,6 +3405,7 @@ function notice(text){
  toastId=setTimeout(()=>vanish(message,5),2000)
 }
 function modal(title,html,buttons=[],anchor){
+ endForecast();
  const from=anchor||document.activeElement?.closest?.('button')||dialogFrom;
  hideBubble();$('pop').classList.remove('previewDialog','baseDialog');
  $('heading').textContent=title;$('content').innerHTML=html;
@@ -3110,7 +3442,7 @@ $('help').onclick=()=>modal(L('怎么玩','How to play'),isEn?`<h3>Fit every pie
 <p>Pink faces, orange lines and purple dots mark contact. You can see these marks through other pieces. Turn the box to tell which ones are closer.</p>
 <div class="pocketHelp"><h3>Panels and touch</h3><p>Tap Pieces, Edit or Tools to open or close a panel. Drop a piece on the Pieces tab to return it. Pinch to zoom, slide two fingers to pan and tap the percentage to recenter. Select a piece and open Edit to move or turn it.</p></div>
 <h3>Place a piece</h3><p>Drag from the tray into the box and release. Pick another piece or tap a placed piece in the tray to select it again. Drag it back to the tray or tap Return to put it away. The level clears automatically when every piece fits.</p>
-<p>Drag the selected piece and scroll to change its height or depth. Use − and + to move one cell along X, Y or Z. Turn buttons rotate the piece 90° around that axis. Each number is the lowest cell the piece occupies along that axis, starting at 1.</p>
+<p>Drag the selected piece and scroll to change its height or depth. Use − and + to move one cell along X, Y or Z. Turn buttons rotate the piece 90° around that axis. Each number is the lowest cell the piece occupies along that axis, starting at 1.</p><p>Hover over a move or turn button, or focus it with Tab, to preview the result. On a touchscreen, hold the button. Release on it to play the move or slide off and release to cancel. Dragging a piece works as usual.</p>
 <h3>Zoom and layers</h3><p>Use − and +, pinch, or hold Alt / Option and scroll to zoom. Tap the percentage to recenter at 100%. Choose the four-way arrow or hold Shift and drag to pan.</p><p>Choose Layers to split the box parallel to the base and lay the slices flat. Pause or drag the slider to inspect the animation. Press play to resume or Fold to return to the original view. In layer view, scroll to zoom and drag empty space to pan. You can still place and edit pieces. Only cells inside the box appear.</p>
 <h3>Base and projections</h3><p><span class="deskHelp">Use the view button beside the box size</span><span class="pocketHelp">Open Tools and tap the button beside View</span> to set a base or choose Free 3D. In Free 3D, pieces move on the grid plane facing you. Scroll to adjust depth. Layers and thumbnails use the original Z axis.</p>
 <p>In 3D, XY, XZ and YZ toggle projection lines and shadows on the far walls. They follow your selection and viewing angle.</p>
@@ -3121,7 +3453,7 @@ $('help').onclick=()=>modal(L('怎么玩','How to play'),isEn?`<h3>Fit every pie
 <p>粉红色标出相贴的面，橙线标出相碰的棱，紫色圆点标出相碰的角。隔着其他拼块也能看到标记，转动视角可以区分前后。</p>
 <div class="pocketHelp"><h3>收放面板</h3><p>点「拼块」「调整」或「工具」展开，再点一次收起。将拼块拖回「拼块」按钮也能收回。双指捏合缩放，双指同向拖动平移，点百分比恢复居中。选好拼块后点「调整」移动或旋转。</p></div>
 <h3>把拼块拖进棋盘</h3><p>从拼块栏拖入，松手就留在原处。可直接改拖另一块，或点“已入场”的卡片重新选中。要收回时，拖回拼块栏或点“收回”。全部入场且摆放合法就会自动通关。</p>
-<p>拖动选中的块，滚轮升降。用 X、Y、Z 的 − ＋ 逐格移动，旋转键绕对应轴转 90°。数字是各轴占用的最小格号，从 1 开始。</p>
+<p>拖动选中的块，滚轮升降。用 X、Y、Z 的 − ＋ 逐格移动，旋转键绕对应轴转 90°。数字是各轴占用的最小格号，从 1 开始。</p><p>鼠标悬停在移动或旋转键上，也可用 Tab 聚焦，预览下一步。触屏按住预览，在原键松手执行，滑出按钮再松手取消。直接拖动拼块时不显示预览。</p>
 <h3>缩放和分层</h3><p>用 − ＋、双指捏合或按住 Alt / Option 滚动缩放。点百分比恢复大小并居中。点四向箭头或按住 Shift 拖动画面。</p><p>点“分层”沿所选底面切开，镜头会就近转到平铺视角。动画中可以暂停、拖动进度条，点播放继续。点“合拢”回到原视角。分层时滚轮缩放，拖空白处平移，仍能拖入和调整拼块。只显示箱内的格子。</p>
 <h3>底面和投影</h3><p><span class="deskHelp">点箱子尺寸旁的视角按钮</span><span class="pocketHelp">打开「工具」，点「视角」旁的按钮</span>，可任选底面，或选「自由 3D」从任意方向查看。自由模式会沿最正对你的网格面拖动，滚轮调远近。自由模式下，分层和缩略图都以原来的 Z 轴为准。</p>
 <p>立体视图的 XY、XZ、YZ 分别控制三个方向的虚线和投影。投影落在对应的远侧箱壁上，随当前拼块和视角更新。</p>
@@ -3277,6 +3609,7 @@ function clearDrag(){
  $('trayTab').classList.remove('willReturn','returning');$('tray').classList.remove('returning');document.body.classList.remove('carrying')
 }
 function cancelInput(){
+ endForecast();
  if(drag?.origin)state=drag.origin;
  clearDrag();pointers.clear();pinch=gesture=null
 }
@@ -3589,6 +3922,7 @@ function showSwitch(){
 }
 $('teachSwitch').onclick=()=>{db.tutorial=db.tutorial===false;showSwitch();save();$('lobbyStorage').hidden=persistent};
 function showLobby(){
+ endForecast();
  if(training||drag)return;
  const first=!lobby.hidden;
  finishStrip();finishMotion();
@@ -3625,15 +3959,16 @@ function enterGame(i){
 }
 $('toStart').onclick=showLobby;
 new ResizeObserver(coverArt).observe($('cover'));
-let lessons=lessonList();
+let lastPointer="",touchLesson=false,lessons=lessonList();
 function lessonList(){return [
  ['tray',L('拖一块进来',"Place a piece"),L('从拼块栏按住任意一块，拖进箱子再松手。',"Drag any piece from the tray into the box and let go."),'insert','#tray .tile,#board',''],
  ['arena',L('自由转动视角',"Orbit the box"),L('拖动棋盘空白处，从侧面或底下看看拼块。',"Drag empty space to see the side or underside."),'orbit','#board',''],
  ['base',L('选一个底面',"Pick a base"),L('点「自由 3D」，任选一个固定底面。拖动和分层将以它为准。',"Tap Free 3D. Pick a face for dragging and layers."),'fixed','#base','#base'],
  ['limit',L('解开边界锁定',"Unlock the walls"),L('点亮起的按钮，关闭「拖动限界」。拼块可以暂放在箱外。',"Tap the lit control to let pieces move outside the box."),'unlock','#limit','#limit'],
- ['actions',L('试着移动一格',"Move one cell"),L('点亮起的 − 或 ＋。现在可以越过箱壁，越界的格子会变红。',"Tap a lit − or +. Cells outside the box turn red."),'move','#actions .step button','#actions .step button:not(:disabled)'],
- ['limit',L('重新锁定边界',"Lock the walls"),L('再点「拖动限界」。锁定后拖动会在壁边停住，已有位置不变。',"Tap it again. Drags stop at walls. Pieces stay put."),'lock','#limit','#limit'],
- ['actions',L('转动拼块',"Turn a piece"),L('点任意旋转键转 90°。锁定时旋转仍可能越界。',"Tap any turn button. A 90° turn can cross a locked wall."),'rotate','#actions .turn','#actions .turn'],
+ ...(touchLesson?[[ 'actions',L('按住预览，滑出取消','Preview and cancel'),L('按住亮键看下一步。保持按住，滑出按钮再松手，试着取消。','Hold the lit button to preview. Slide off it and lift your finger to cancel.'),'rehearse','#actions .step button','']]:[]),
+ ['actions',L('移出箱壁','Cross a wall'),'','move','#actions .step button',''],
+ ['limit',L('重新锁定边界',"Lock the walls"),L('红色 × 标出箱外的格子。点「拖动限界」重新锁定，拼块会留在原位。','Red × marks show cells outside. Turn Bounds on again. The piece stays put.'),'lock','#limit','#limit'],
+ ['actions',L('转动拼块',"Turn a piece"),touchLesson?L('按住旋转键预览，原键松手转 90°。旋转仍可能越界。','Hold to preview. Release on the button to turn 90°. Turns can cross walls.'):L('悬停预览，点击旋转 90°。旋转仍可能越界。','Hover to preview. Click to turn 90°. Turns can cross walls.'),'rotate','#actions .turn','#actions .turn'],
  ['slice',L('沿底面分层',"Open the layers"),L('点「分层」铺开各层。播放时可以暂停或拖动进度条。',"Tap Layers. Pause or drag the slider to inspect the split."),'open','#slice,#timeline','#slice'],
  ['slice',L('合回立方体',"Fold the box"),L('点「合拢」，回到刚才的底面视角。',"Tap Fold to return to the base view."),'fold','#slice,#timeline','#slice'],
  ['base',L('切回自由视角',"Back to Free 3D"),L('点当前底面，选「自由 3D」。拼块将沿最正对你的网格面移动。',"Tap the base, then Free 3D. Drag on the plane facing you."),'free','#base','#base'],
@@ -3641,6 +3976,8 @@ function lessonList(){return [
 ]}
 function lessonNow(){return training?lessons[training.step][3]:''}
 function beginLesson(){
+ touchLesson=lastPointer==='touch';
+ lessons=lessonList();
  cancelInput();clearTimeout(toastId);$('toast').hidden=true;
  training={step:0,board:state,past:undoStack,future:redoStack,base,limited,rays:rays.slice()};
  undoStack=[];redoStack=[];base=0;limited=true;rays.fill(true);ghost=false;
@@ -3664,23 +4001,49 @@ function endLesson(finished){
  else showLobby()
 }
 $('stopLesson').onclick=()=>endLesson(false);
+// One suggested route. Accept any actual crossing, including a different wall.
+function guideExit(){
+ const view=currentFrame(),extents=bounds(activeCells());
+ const choices=axes.flatMap(j=>[-1,1].map(d=>({
+   key:(d<0?'m':'p')+j, label:'XYZ'[j]+(d<0?'−':'+'),
+   steps:d<0?extents[j][0]+1:N-extents[j][1],depth:view(one(j,d))[2]
+ })));
+ const {key,label,steps}=choices.sort((a,b)=>a.steps-b.steps||b.depth-a.depth)[0];
+ for(const b of $('actions').querySelectorAll('.step button'))b.classList.toggle('tourHot',b.id===key);
+ if(lessonNow()==='rehearse')return;
+ const n=steps===1?'once':steps+' times';
+ $('lessonText').textContent=touchLesson?
+   L('点 '+label+' 键 '+steps+' 次，原键松开执行，直到格子越界、出现红色 ×。','Tap '+label+' '+n+'. Release on the button to move. Look for a red × outside.'):
+   L('悬停可预览。点 '+label+' 键 '+steps+' 次，直到格子越界、出现红色 ×。','Hover to preview. Click '+label+' '+n+' to move outside. Look for a red ×.')
+}
 function lessonAction(action){
  if(!training||lessonNow()!==action)return;
+ if(action==='unlock'&&lastPointer){
+   touchLesson=lastPointer==='touch';lessons=lessonList()
+ }
+ if(action==='move'&&(limited||activeCells().every(valid))){guideExit();placeLesson();return}
  if(training.step===lessons.length-1){endLesson(true);return}
  training.step++;renderLesson()
 }
-function renderLesson(){
+function renderLesson(translateOnly=false){
+ endForecast();
  if(!training)return;
  hideBubble();
  const i=training.step,[target,title,text]=lessons[i],previous=i?rectOf($('lesson')):null;
- $('lessonNum').textContent=L('新手练习　',"Tutorial ")+(i+1)+' / '+lessons.length;
+ const prefix=document.createElement('span');prefix.textContent=L('新手练习　','Tutorial ');
+ $('lessonNum').replaceChildren(prefix,(i+1)+' / '+lessons.length);
  $('lessonTitle').textContent=title;$('lessonText').textContent=text;document.body.dataset.guide=target;
  syncPanel();
- if(!$('meter').childElementCount)$('meter').innerHTML='<i></i>'.repeat(lessons.length);
+ if($('meter').childElementCount!==lessons.length)$('meter').innerHTML='<i></i>'.repeat(lessons.length);
  [...$('meter').children].forEach((bar,n)=>bar.classList.toggle('passed',n<=i));
  document.querySelectorAll('.tourHot').forEach(el=>el.classList.remove('tourHot'));
  const selector=lessons[i][5];
  if(selector)document.querySelectorAll(selector).forEach(el=>el.classList.add('tourHot'));
+ if(['rehearse','move'].includes(lessonNow()))guideExit();
+ if(translateOnly){
+   for(const a of $('lesson').getAnimations())a.cancel();
+   placeLesson();requestAnimationFrame(placeLesson);return
+ }
  const focus=$(target);
  if(!noMotion())$('lessonText').parentElement.animate?.([{opacity:.2,transform:'translateY(6px)'},{opacity:1,transform:'none'}],{duration:190,easing:'ease-out'});
  if(!compact&&focus.scrollIntoView)focus.scrollIntoView({block:'nearest',inline:'nearest'});
@@ -3691,7 +4054,7 @@ function renderLesson(){
 function lessonLights(i){
  const action=lessons[i][3];
  const ids={
-   insert:['arena','tray'],orbit:['arena'],move:['arena','actions'],rotate:['arena','actions'],
+   insert:['arena','tray'],orbit:['arena'],rehearse:['arena','actions'],move:['arena','actions'],rotate:['arena','actions'],
    open:flight?['arena','slice','lens']:['arena','slice'],
    fold:flight?['arena','slice','lens']:['arena','slice'],
    fixed:['arena','base'],free:['arena','base'],unlock:['arena','limit'],lock:['arena','limit'],return:['arena','tray','remove']
@@ -3701,7 +4064,7 @@ function lessonLights(i){
    if(el.hidden)return null;
    // The same controls are rows on phones and columns on desktop.
    // Measure the entire active group, including disabled boundary buttons.
-   const parts=id==='actions'?[...el.querySelectorAll(action==='move'?'.step':'.turn')]:[el];
+   const parts=id==='actions'?[...el.querySelectorAll(action==='rotate'?'.turn':'.step')]:[el];
    const boxes=parts.map(e=>e.getBoundingClientRect()).filter(r=>r.width&&r.height);
    if(!boxes.length)return null;
    const r={left:Math.min(...boxes.map(b=>b.left)),top:Math.min(...boxes.map(b=>b.top)),
@@ -3752,7 +4115,7 @@ function placeLesson(){
    const ch=card.offsetHeight;
    const below=lessonNow()==='return'?Math.max(rack.bottom,remove.bottom):rack.bottom;
    const ys=[below+15,controls.top-ch-17,side.top+8,h-ch-8,8];
-   if(['move','rotate'].includes(lessonNow()))ys.reverse(),ys.unshift(controls.top-ch-17);
+   if(['rehearse','move','rotate'].includes(lessonNow()))ys.reverse(),ys.unshift(controls.top-ch-17);
    const xs=[x,clamp(side.left+9,8,w-width-8),w-width-8,8];
    let best;
    for(const px of xs)for(const oy of ys){
@@ -3776,7 +4139,7 @@ function placeLesson(){
 function guardLesson(e){
  if(!training)return;
  const t=e.target;
- if(t.closest('#stopLesson'))return;
+ if(t.closest('#stopLesson,#lessonLang'))return;
  if($('pop').open&&['fixed','free'].includes(lessonNow())&&t.closest('#pop'))return;
  const allow=lessons[training.step][4];
  if(!t.closest(allow)||(flight&&t.closest('#slice'))||e.type==='wheel'){
@@ -3839,6 +4202,8 @@ function describeButton(b){
    shareWin:[L('分享进度','Share progress'),L('生成进度图或复制游戏链接。','Save an image or copy the game link.')],
    backup:[L('存档管理','Saves'),L('导出进度或导入之前的备份。','Export progress or import a backup.')],
    openSave:[L('存档未保存','Unsaved progress'),L('备份当前进度或重试保存。','Back up progress or try saving again.')],
+   gameLang:[L('English','中文'),L('切换到英文，保留当前拼图和视角。','Switch to Chinese. Keep this board and view.')],
+   lessonLang:[L('English','中文'),L('用英文继续这一步。','Continue this step in Chinese.')],
    focusView:[on?L('退出专注 · F',"Exit focus · F"):L('专注模式 · F',"Focus mode · F"),on?L('恢复全部工具和拼块栏。也可按 Esc。',"Restore the tray and tools. Esc works too."):L('将右侧面板和次要工具收起，点侧边按钮按需展开。',"Hide the side panel and extra tools. Open panels as needed.")],
    trayTab:[L('拼块栏',"Pieces"),L('点按展开或收起。把拼块拖回这里也能收回。',"Open or close the tray. Drop a piece here to return it.")],
    editTab:[L('调整拼块',"Edit piece"),L('移动、转动或收回当前拼块。再点一次收起面板。',"Move, turn or return a piece. Tap again to close.")],
@@ -3897,7 +4262,7 @@ function describeButton(b){
  return [label||a,captions[label]||a||'']
 }
 function queueBubble(b,immediate=false){
- if(bubbleTarget===b||b?.closest('#languages,#sharePanel'))return;
+ if(bubbleTarget===b||b?.closest('#languages,#sharePanel')||b===forecastButton&&b)return;
  hideBubble();if(!b||drag||pinch||panelMotion)return;
  bubbleTarget=b;b.removeAttribute('title');
  bubbleTimer=setTimeout(()=>{
@@ -3921,6 +4286,87 @@ function queueBubble(b,immediate=false){
  },immediate?60:290)
 }
 const tooltipNode=t=>t?.closest?.('#languages')?null:t?.closest?.('button,#scrub');
+// Pointer capture keeps the release paired with its original control. The
+// final physical location, not the capture target, decides whether to commit.
+let capturedAction=false;
+const axisButton=t=>t?.closest?.('#actions button');
+function canForecast(b){
+ return !!b&&b.isConnected&&b.offsetWidth&&!b.disabled&&!drag&&!pinch&&!!state.active&&lobby.hidden&&!$('pop').open&&
+   (!training||b.matches(lessons[training.step][4]))
+}
+function showForecast(b){
+ if(!canForecast(b))b=null;
+ if(b===forecastButton)return;
+ forecastButton?.classList.remove('forecast');
+ forecastButton=b;
+ if(b){hideBubble();b.classList.add('forecast')}
+ else $('forecastStatus').hidden=true;
+ requestDraw()
+}
+function endForecast(){
+ forecastHold=null;
+ if(forecastButton)showForecast(null)
+}
+function tapInside(b,e){
+ return insideBox(b,e)&&b.contains(document.elementFromPoint(e.clientX,e.clientY))
+}
+document.addEventListener('pointerdown',e=>{
+ capturedAction=false;
+ if(e.pointerType)lastPointer=e.pointerType;
+ if(forecastHold){capturedAction=true;endForecast();return}
+ const b=axisButton(e.target);
+ if(!canForecast(b)||e.button!==0){endForecast();return}
+ if(e.pointerType==='mouse'&&lessonNow()!=='rehearse'){showForecast(b);return}
+ capturedAction=true;
+ if(!e.isPrimary)return;
+ e.preventDefault();b.setPointerCapture(e.pointerId);
+ forecastHold={b,id:e.pointerId};showForecast(b)
+},true);
+document.addEventListener('pointermove',e=>{
+ if(forecastHold){
+   const {b,id}=forecastHold;
+   if(id===e.pointerId)showForecast(tapInside(b,e)?b:null)
+ }else if(e.pointerType==='mouse'&&!e.buttons)showForecast(axisButton(e.target))
+},true);
+document.addEventListener('pointerup',e=>{
+ const held=forecastHold;if(!held||held.id!==e.pointerId)return;
+ const {b}=held,ok=canForecast(b),inside=ok&&tapInside(b,e);
+ e.preventDefault();endForecast();
+ if(!ok)return;
+ if(lessonNow()==='rehearse'){
+   if(!inside)lessonAction('rehearse');
+   else $('lessonText').textContent=L('这次先不移动。按住亮键，滑出按钮后再松手。','Keep holding as you slide off the button. Release outside to cancel.');
+ }else if(inside)b.click()
+},true);
+for(const type of ['pointercancel','lostpointercapture'])document.addEventListener(type,e=>{
+ if(forecastHold?.id===e.pointerId)endForecast()
+},true);
+document.addEventListener('pointerover',e=>{
+ if(!forecastHold&&e.pointerType==='mouse'&&!e.buttons)showForecast(axisButton(e.target))
+},true);
+document.addEventListener('pointerout',e=>{
+ if(!forecastHold&&forecastButton&&axisButton(e.relatedTarget)!==forecastButton)showForecast(null)
+},true);
+document.addEventListener('focusin',e=>{if(keyboardFocus&&!forecastHold)showForecast(axisButton(e.target))},true);
+document.addEventListener('focusout',()=>{if(!forecastHold&&keyboardFocus)endForecast()},true);
+window.addEventListener('blur',endForecast);
+window.addEventListener('resize',endForecast);
+document.addEventListener('visibilitychange',endForecast);
+document.addEventListener('keydown',e=>{if(e.key==='Escape'||forecastHold)endForecast()},true);
+$('actions').addEventListener('contextmenu',e=>{if(axisButton(e.target))e.preventDefault()});
+$('actions').addEventListener('click',e=>{
+ const b=axisButton(e.target);if(!b)return;
+ if(lessonNow()==='rehearse'){
+   e.stopImmediatePropagation();e.preventDefault();
+   if(!e.detail&&!forecastHold){endForecast();lessonAction('rehearse')}
+   return
+ }
+ // Non-mouse pointers already activated via the captured pointerup above.
+ if(e.isTrusted&&e.detail>0&&(capturedAction||(e.pointerType?e.pointerType!=='mouse':lastPointer!=='mouse'))){
+   e.preventDefault();e.stopImmediatePropagation()
+ }
+},true);
+
 document.addEventListener('pointerover',e=>{if(e.pointerType!=='touch')queueBubble(tooltipNode(e.target))},true);
 document.addEventListener('pointerout',e=>{if(bubbleTarget&&tooltipNode(e.relatedTarget)!==bubbleTarget)hideBubble()},true);
 let keyboardFocus=false;
