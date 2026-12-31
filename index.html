@@ -1016,6 +1016,11 @@ body:not(.pocket).training .goal p{visibility:hidden}
  #exViewer button span{display:none}
  #exPlay{min-width:70px;padding-inline:6px}
 }
+/* The two focus outlines and the gap around them share a single reserved gutter. */
+body.training:not(.pocket){--stripBottom:18px;--stripHeight:43px;--outlineGap:12px}
+@media(max-height:820px){body.training:not(.pocket){--stripBottom:10px}}
+body.training:not(.pocket) .under{bottom:var(--stripBottom)}
+body.training:not(.pocket) #arena{bottom:calc(var(--stripBottom) + var(--stripHeight) + var(--outlineGap))}
 </style></head>
 <body class="atStart">
 <section id="lobby" aria-labelledby="gameName">
@@ -1953,12 +1958,8 @@ function syncPanel(){
  }
  $('toolsTab').classList.toggle('panActive',hand);
  if(was!==open){
-   // Reveal the controls in place. Translating the panel changes the bounds
-   // measured for the tutorial and can expand the mobile layout viewport.
-   if(training&&open){
-     const edge=open==='editor'?'0 0 0 85%':'0 85% 0 0';
-     brief($(open),[{opacity:0,clipPath:'inset('+edge+')'},{opacity:1,clipPath:'inset(0)'}],220)
-   }
+   // Keep the entire target visible and clickable from the first highlighted frame.
+   if(training&&open)brief($(open),[{opacity:.72},{opacity:1}],155)
    if(open==='tray')redrawTray();
    requestDraw()
  }
@@ -2001,7 +2002,12 @@ function setupCompact(){
    }
    home.append(remove);
    if(index!==undefined){
-     refresh();redrawTray();if(training)renderLesson()
+     refresh();redrawTray();
+     if(training){
+       // A layout change moves the card between parents, not between lesson steps.
+       for(const anim of $('lesson').getAnimations())anim.cancel();
+       placeLesson()
+     }
    }
  }
  for(const [name,id] of Object.entries(panelTabs))$(id).onclick=()=>{
@@ -3202,7 +3208,14 @@ document.addEventListener('keydown',e=>{
  if(e.key==='Tab'||e.key==='Enter'||e.key===' '||e.target===$('scrub'))return;
  e.preventDefault();e.stopImmediatePropagation()
 },true);
-window.addEventListener('resize',placeLesson);document.addEventListener('scroll',placeLesson,true);
+function resizeLesson(){
+ if(!training)return;
+ for(const anim of $('lesson').getAnimations())anim.cancel();
+ placeLesson()
+}
+window.addEventListener('resize',resizeLesson);
+window.visualViewport?.addEventListener('resize',resizeLesson);
+document.addEventListener('scroll',placeLesson,true);
 const coachObserver=new ResizeObserver(placeLesson);
  for(const el of document.querySelectorAll('#spot,aside,#arena,#tray,#slice,#lens,#sliceInfo,#actions,#actions .step,#actions .turn,#remove,#lesson,#base,#limit'))coachObserver.observe(el);
 function previewLevel(i){
