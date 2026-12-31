@@ -1176,6 +1176,7 @@ html:lang(en) #tipbar{gap:8px;font-size:12px}
 :is(.ruleList p,#content p,#lobbyStorage p,#lessonText,.exInfo){text-wrap:pretty;overflow-wrap:break-word}
 :lang(en) :is(h2,h3,.family,.levelPick b,.dialoghead h2){letter-spacing:normal}
 #pop .dialoghead h2{line-height:1.25;text-wrap:balance}
+#pop .dialoghead h2:lang(zh){line-height:1.5}
 #pop #close{width:42px;min-height:42px;padding:6px}
 #pop .buttons{flex-wrap:wrap;gap:9px}
 #pop #content .buttons button{flex:1 1 max-content;white-space:normal;min-width:min(100%,7em);padding:10px 16px;line-height:1.32;min-height:46px;text-wrap:balance;overflow-wrap:break-word}
@@ -1471,77 +1472,23 @@ html:lang(en) #tipbar{gap:8px;font-size:12px}
  #sharePanel #playLink{margin-top:5px}
 }
 
-/* The language switch stays at the far edge even as Focus expands. */
-body header{grid-template-columns:minmax(max-content,1fr) auto minmax(max-content,1fr)}
-body.pocket header{grid-template-columns:minmax(max-content,1fr) auto minmax(max-content,1fr)}
-#gameLang,#lessonLang{display:inline-flex;flex:none;align-items:center;justify-content:center;letter-spacing:normal;color:#254d96;background:#f0f5fd;font-size:14px;font-weight:600;gap:7px}
-header #gameLang{width:100px;padding-inline:7px;min-height:38px}
-#gameLang svg{width:21px;height:14px;border-radius:2px;box-shadow:0 0 0 1px #214b9126}
-#gameLang span:last-child,#lessonLang svg,#lessonLang span:last-child{display:none}
-#lesson .lessonBar{display:flex;align-items:center;gap:6px}
-#lessonLang{min-height:30px;min-width:52px;font-size:12px;padding:3px 7px;border-radius:8px}
-#lesson .lessonBar #stopLesson{min-height:30px}
+/* The tutorial exit stays visible even in a narrow side panel. */
+#lesson .lessonBar{display:flex;align-items:center}
 #lesson .lessonBar #lessonNum{margin-right:auto;white-space:nowrap}
-#gameLang:hover,#lessonLang:hover{background:#dfeaff;color:#174aa6}
-#gameLang:focus-visible,#lessonLang:focus-visible{outline-offset:-2px}
-.training header #gameLang{visibility:hidden}
-@media(max-width:1199px){
- body header #gameLang{width:54px;min-height:38px;padding-inline:5px}
- #gameLang svg,#gameLang span:first-of-type{display:none}
- #gameLang span:last-child{display:inline}
-}
-@media(max-width:969px){
- body.studio header #album span,body.studio header #help span,body:not(.small) header #help span,body:not(.small) header #album span{display:none}
- body:not(.small) header .headtools{gap:3px}
- body:not(.small) header .headtools button{padding-inline:7px}
-}
-@media(max-width:540px){
- body.small header #gameLang{width:44px;min-height:38px;font-size:13px}
- body.small header .headtools #album svg{display:none}
- body.small header .headtools #album{padding-inline:5px}
-}
-@media(max-width:389px){
- body.small header #toStart .brandName{display:none}
- body.small:not(.notSaved) header #toStart svg{display:inline-block;width:23px;height:26px}
- body.small:not(.notSaved) header #toStart{min-width:34px}
- body.small.notSaved header #toStart svg{display:none}
- body.small header .headtools{gap:2px}
- body.small header #gameLang{width:39px;padding:3px;min-height:36px}
-}
-@media(max-width:319px){
- body.small header .navigator #choose{padding-inline:3px}
- body.small header .headtools #album{padding-inline:3px}
- body.small header .headtools #help{padding-inline:4px}
- body.small.notSaved header #toStart #storage{padding:3px;font-size:10px}
- body.small header #toStart .brandName{display:none}
-}
 @media(max-width:479px) and (max-height:479px){
  .small.pocket.training aside #lesson .lessonBar{display:contents}
- .small.pocket.training aside #lesson #lessonNum{grid-area:1/2/2/4;margin:auto}
- .small.pocket.training aside #lesson #lessonLang{grid-area:2/2;min-height:34px;min-width:34px}
- .small.pocket.training aside #lesson #stopLesson{grid-area:2/3}
- #lessonLang span:first-of-type{display:none}
- #lessonLang span:last-child{display:inline}
+ .small.pocket.training aside #lesson #lessonNum{grid-area:1/2;margin:auto}
+ .small.pocket.training aside #lesson #stopLesson{grid-area:2/2}
 }
-@media(max-width:360px),(max-height:450px) and (orientation:landscape){
- #lessonLang span:first-of-type{display:none}
- #lessonLang span:last-child{display:inline}
- #lesson #lessonLang{min-width:38px;padding:3px 5px}
-}
-/* Keep the secondary language choice visually distinct from leaving a tutorial. */
 #lesson{container-type:inline-size}
 #lesson .lessonBar #stopLesson{min-height:36px;padding:6px 11px;background:#263f68;color:white;border-radius:9px;gap:6px;font-size:13px;line-height:1.3;font-weight:600}
 #lesson .lessonBar #stopLesson svg{width:16px;height:16px}
 #lesson .lessonBar #stopLesson:hover{background:#17325f}
 #lesson .lessonBar #stopLesson:active{background:#102747}
 #lesson .lessonBar #stopLesson:focus-visible{outline:3px solid #3975de;outline-offset:2px}
-#lesson .lessonBar #lessonLang{min-height:36px}
 #lesson .lessonBar{margin-bottom:6px;gap:8px}
 @container(max-width:296px){
  #lesson .lessonBar #stopLesson{padding:5px 8px;font-size:12px;gap:4px}
- #lesson .lessonBar #lessonLang{min-width:38px;padding-inline:5px}
- #lessonLang span:first-of-type{display:none}
- #lessonLang span:last-child{display:inline}
 }
 @container(max-width:248px){
  #lesson .lessonBar{gap:5px}
@@ -1550,7 +1497,7 @@ header #gameLang{width:100px;padding-inline:7px;min-height:38px}
  #lesson .lessonBar #stopLesson svg{width:14px;height:14px}
 }
 @media(max-height:480px){
- #lesson .lessonBar #stopLesson,#lesson .lessonBar #lessonLang{min-height:32px}
+ #lesson .lessonBar #stopLesson{min-height:32px}
  #lesson .lessonBar{margin-bottom:3px}
 }
 @media(max-width:479px) and (max-height:479px){
@@ -1612,7 +1559,7 @@ header #gameLang{width:100px;padding-inline:7px;min-height:38px}
 <section id="coach" hidden aria-label="新手教程">
   <canvas id="spot" aria-hidden="true"></canvas>
   <div id="lesson">
-    <div class="lessonBar"><b id="lessonNum"></b><button id="lessonLang" data-custom-copy></button><button id="stopLesson"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M10 4H4v16h6m-1-8h12m-5-5 5 5-5 5"/></svg>退出练习</button></div>
+    <div class="lessonBar"><b id="lessonNum"></b><button id="stopLesson" aria-haspopup="dialog"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M10 4H4v16h6m-1-8h12m-5-5 5 5-5 5"/></svg>退出练习</button></div>
     <div aria-live="polite" aria-atomic="true"><h2 id="lessonTitle"></h2><p id="lessonText"></p></div>
     <div id="meter" aria-hidden="true"></div>
   </div>
@@ -1626,7 +1573,7 @@ header #gameLang{width:100px;padding-inline:7px;min-height:38px}
 <button id="choose" data-i="levels"><strong id="levelname"></strong><i data-svg="down"></i></button>
 <button id="next" data-i="right" title="下一关" aria-label="下一关"></button>
 </div>
-<div class="headtools"><button id="album" aria-label="查看解法收藏"></button><button data-i="help" id="help" aria-label="查看玩法"><span>玩法</span></button><button id="focusView" data-i="focus" aria-pressed="false" aria-keyshortcuts="F"><span><b>退出</b>专注</span></button><button id="gameLang" data-custom-copy></button></div>
+<div class="headtools"><button id="album" aria-label="查看解法收藏"></button><button data-i="help" id="help" aria-label="查看玩法"><span>玩法</span></button><button id="focusView" data-i="focus" aria-pressed="false" aria-keyshortcuts="F"><span><b>退出</b>专注</span></button></div>
 </header>
 <main>
 <section class="stage">
@@ -1681,7 +1628,7 @@ header #gameLang{width:100px;padding-inline:7px;min-height:38px}
 </div>
 </aside>
 </main>
-<canvas id="airPiece" aria-hidden="true" hidden></canvas><span id="dropNote" hidden></span><canvas id="floatPiece" hidden></canvas><dialog id="pop"><div class="dialoghead"><h2 id="heading"></h2><button data-i="close" id="close" aria-label="关闭"></button></div><div id="content"></div></dialog>
+<canvas id="airPiece" aria-hidden="true" hidden></canvas><span id="dropNote" hidden></span><canvas id="floatPiece" hidden></canvas><dialog id="pop" aria-labelledby="heading"><div class="dialoghead"><h2 id="heading"></h2><button data-i="close" id="close" aria-label="关闭"></button></div><div id="content"></div></dialog>
 <dialog id="exhibit" aria-labelledby="exTitle">
  <div class="exFrame">
   <div class="exBar">
@@ -1781,14 +1728,6 @@ function paintLanguage(){
  $('langEn').setAttribute('aria-pressed',String(isEn));
  $('langZh').setAttribute('aria-pressed',String(!isEn));
  $('languages').setAttribute('aria-label',L('选择语言','Language'));
- const target=$(isEn?'langZh':'langEn');
- for(const b of [$('gameLang'),$('lessonLang')]){
-   b.lang=target.lang;
-   b.setAttribute('aria-label',L('Switch to English','切换到中文'));
-   const full=document.createElement('span'),abbr=document.createElement('span');
-   full.textContent=target.textContent;abbr.textContent=L('EN','中文');
-   b.replaceChildren(target.querySelector('svg').cloneNode(true),full,abbr)
- }
  for(const localize of bindings)localize();
  const focus=$('focusView');
  focus.setAttribute('aria-label',focus.getAttribute('aria-pressed')==='true'?L('退出专注','Exit focus'):L('专注','Focus'));
@@ -1799,9 +1738,7 @@ function paintLanguage(){
  $('storage').textContent=L('未保存','Unsaved');
 }
 function chooseLanguage(en){
- if(drag||pinch||forecastHold)return;
- const playing=lobby.hidden;
- const rack=$('tray'),sx=rack.scrollLeft,sy=rack.scrollTop;
+ if(lobby.hidden)return;
  isEn=en;
  try{localStorage.setItem(prefKey,L('zh-CN','en'))}catch{}
  hideBubble();finishStrip();finishMotion();
@@ -1809,12 +1746,8 @@ function chooseLanguage(en){
  paintLanguage();
  lessons=lessonList();lastView='';trayLevel=null;delete $('album').dataset.tally;
  createAxes();refresh();updateStorageInfo();
- if(!playing){showLobby();return}
- rack.scrollLeft=sx;rack.scrollTop=sy;
- if(training)renderLesson(true);
- redrawTray();requestDraw()
+ showLobby()
 }
-$('gameLang').onclick=$('lessonLang').onclick=()=>chooseLanguage(!isEn);
 $('langEn').onclick=()=>chooseLanguage(true);
 $('langZh').onclick=()=>chooseLanguage(false);
 $('openSave').onclick=$('backup').onclick=()=>openBackup();
@@ -3047,7 +2980,7 @@ function changeWorkspace(change,from,to){
  if(desk){
    // Each header button owns all its artwork, even the optional glyphs.
    // Interpolate the whole box. Reflow the contents *inside* that box.
-   const buttons=['#toStart','#prev','#choose','#next','#album','#help','#focusView','#gameLang'];
+   const buttons=['#toStart','#prev','#choose','#next','#album','#help','#focusView'];
    const items=['.brand span','#choose>svg','#album span','#help span','#focusView b','.brand svg'];
    function layout(el){
      const r=rectOf(el),css=getComputedStyle(el),props={};
@@ -3195,7 +3128,7 @@ function retire(old,ms,delta=0,scale=1){
  const el=old.host;
  brief(el,[{opacity:1,transform:'none'},{opacity:0,transform:offsetUI(0,delta,scale)}],ms,0,()=>el.remove())
 }
-let dialogFrom,dialogShape;
+let dialogFrom,dialogShape,dialogPlayback=null;
 function showDialogMotion(anchor){
  const pop=$('pop');
  if(!canMove())return;
@@ -3221,7 +3154,12 @@ function closeDialog(next){
    dst.scrollTop=pop.scrollTop;
    brief(dst,[{transform:'none'},{transform:dialogShape||offsetUI(0,8,.94)}],135)
  }
- cancelFX(pop);pop.close();next?.();
+ cancelFX(pop);pop.close();
+ const resume=dialogPlayback;dialogPlayback=null;
+ if(resume&&resume===flight){
+   setPaused(flight,spread,N,performance.now());syncPlayback();requestDraw()
+ }
+ next?.();
  if(old){
    if(pop.open){old.host.style.background='transparent';retire(old,90)}
    else retire(old,135)
@@ -3997,10 +3935,24 @@ function endLesson(finished){
  $('coach').hidden=true;document.body.classList.remove('training');delete document.body.dataset.guide;
  for(const el of document.querySelectorAll('.tourHot'))el.classList.remove('tourHot');
  hideBubble();resetCamera();refresh();redrawTray();
- if(finished){if(compact)appear($('pockets'),8,180);db.tutorial=false;save();notice(L('练习完成 · 现在开始 ',"Ready to play · Level ")+level().id+L(' 关',""))}
- else showLobby()
+ if(compact)appear($('pockets'),8,180);
+ db.tutorial=false;showSwitch();save();
+ const message=finished?L('练习完成 · 现在开始 ',"Ready to play · Level "):L('教程已结束 · 继续游玩 ',"Tutorial off · Level ");
+ if(persistent)notice(message+level().id+L(' 关',""))
 }
-$('stopLesson').onclick=()=>endLesson(false);
+function askEndLesson(){
+ if(!training||$('pop').open)return;
+ if(drag||pinch){cancelInput();refresh()}
+ // Freeze an active transition, keeping a manually paused frame paused.
+ if(flight&&!flight.paused){
+   dialogPlayback=flight;setPaused(flight,spread,N,performance.now());syncPlayback()
+ }
+ modal(L('结束教程？','End the tutorial?'),
+   L('<p>结束后直接进入本关，保留原有进度。你可以在选关页重新开启教程。</p>',
+     '<p>Play this level with your progress intact. You can turn the tutorial back on from Levels.</p>'),
+   [[L('继续教程','Keep learning')],[L('结束并游玩','End and play'),()=>endLesson(false),true]],$('stopLesson'))
+}
+$('stopLesson').onclick=askEndLesson;
 // One suggested route. Accept any actual crossing, including a different wall.
 function guideExit(){
  const view=currentFrame(),extents=bounds(activeCells());
@@ -4025,7 +3977,7 @@ function lessonAction(action){
  if(training.step===lessons.length-1){endLesson(true);return}
  training.step++;renderLesson()
 }
-function renderLesson(translateOnly=false){
+function renderLesson(){
  endForecast();
  if(!training)return;
  hideBubble();
@@ -4040,10 +3992,6 @@ function renderLesson(translateOnly=false){
  const selector=lessons[i][5];
  if(selector)document.querySelectorAll(selector).forEach(el=>el.classList.add('tourHot'));
  if(['rehearse','move'].includes(lessonNow()))guideExit();
- if(translateOnly){
-   for(const a of $('lesson').getAnimations())a.cancel();
-   placeLesson();requestAnimationFrame(placeLesson);return
- }
  const focus=$(target);
  if(!noMotion())$('lessonText').parentElement.animate?.([{opacity:.2,transform:'translateY(6px)'},{opacity:1,transform:'none'}],{duration:190,easing:'ease-out'});
  if(!compact&&focus.scrollIntoView)focus.scrollIntoView({block:'nearest',inline:'nearest'});
@@ -4139,8 +4087,8 @@ function placeLesson(){
 function guardLesson(e){
  if(!training)return;
  const t=e.target;
- if(t.closest('#stopLesson,#lessonLang'))return;
- if($('pop').open&&['fixed','free'].includes(lessonNow())&&t.closest('#pop'))return;
+ if(t.closest('#stopLesson'))return;
+ if($('pop').open&&t.closest('#pop'))return;
  const allow=lessons[training.step][4];
  if(!t.closest(allow)||(flight&&t.closest('#slice'))||e.type==='wheel'){
    e.preventDefault();e.stopImmediatePropagation()
@@ -4150,7 +4098,7 @@ for(const type of ['pointerdown','click','wheel','gesturestart'])document.addEve
 document.addEventListener('keydown',e=>{
  if(!training)return;
  if($('pop').open)return;
- if(e.key==='Escape'){e.preventDefault();endLesson(false);return}
+ if(e.key==='Escape'){e.preventDefault();if(!e.repeat)askEndLesson();return}
  if(e.key==='Tab'||e.key==='Enter'||e.key===' '||e.target===$('scrub'))return;
  e.preventDefault();e.stopImmediatePropagation()
 },true);
@@ -4202,8 +4150,6 @@ function describeButton(b){
    shareWin:[L('分享进度','Share progress'),L('生成进度图或复制游戏链接。','Save an image or copy the game link.')],
    backup:[L('存档管理','Saves'),L('导出进度或导入之前的备份。','Export progress or import a backup.')],
    openSave:[L('存档未保存','Unsaved progress'),L('备份当前进度或重试保存。','Back up progress or try saving again.')],
-   gameLang:[L('English','中文'),L('切换到英文，保留当前拼图和视角。','Switch to Chinese. Keep this board and view.')],
-   lessonLang:[L('English','中文'),L('用英文继续这一步。','Continue this step in Chinese.')],
    focusView:[on?L('退出专注 · F',"Exit focus · F"):L('专注模式 · F',"Focus mode · F"),on?L('恢复全部工具和拼块栏。也可按 Esc。',"Restore the tray and tools. Esc works too."):L('将右侧面板和次要工具收起，点侧边按钮按需展开。',"Hide the side panel and extra tools. Open panels as needed.")],
    trayTab:[L('拼块栏',"Pieces"),L('点按展开或收起。把拼块拖回这里也能收回。',"Open or close the tray. Drop a piece here to return it.")],
    editTab:[L('调整拼块',"Edit piece"),L('移动、转动或收回当前拼块。再点一次收起面板。',"Move, turn or return a piece. Tap again to close.")],
@@ -4218,8 +4164,8 @@ function describeButton(b){
    exReset:[L('视角复位',"Reset view"),L('停止旋转，恢复收藏的初始角度。',"Stop spinning and reset the view.")],
    exPlay:[label||L('进入关卡',"Play level"),label===L('浏览收藏',"Browse gallery")?L('查看全部已解锁的摆法。',"View all your saved solutions."):L('前往对应关卡，保留已解锁的解法。',"Open this level and keep your saved solutions.")],
    savedCount:[L('解法展览',"Gallery"),L('查看十二关的收藏和未解锁展位。',"Browse all 12 levels and see what remains to be solved.")],
-   teachSwitch:[L('新手教程',"Tutorial"),db.tutorial===false?L('开启后，进入关卡会先练习基本操作。',"Start with a practice run when you open a level."):L('完成十一个实际操作后会自动关闭。也可以现在手动关闭。',"Turns off after all 11 steps. You can also turn it off now.")],
-   stopLesson:[L('退出练习',"Exit tutorial"),L('回到选关页。未完成的练习不会关闭新手教程，也不会改动你的拼图。',"Return to levels. Your board stays intact and the tutorial stays on.")],
+   teachSwitch:[L('新手教程',"Tutorial"),db.tutorial===false?L('开启后，进入关卡会先练习基本操作。',"Start with a practice run when you open a level."):L('完成或确认结束教程后会自动关闭。',"Turns off when you finish or confirm that you want to end the tutorial.")],
+   stopLesson:[L('退出练习',"Exit tutorial"),L('确认结束教程后，直接继续本关。',"Confirm to end the tutorial and play this level.")],
    prev:[L('上一关',"Previous level"),b.disabled?L('已经是第一关。',"This is the first level."):L('保留当前摆放，打开前一关。',"Save this board and go to the previous level.")],
    next:[L('下一关',"Next level"),b.disabled?L('已经是最后一关。',"This is the last level."):L('保留当前摆放，打开后一关。',"Save this board and go to the next level.")],
    choose:[L('选择关卡',"Levels"),L('返回首页查看各关的拼块和解法收藏。',"Check the pieces and saved solutions for each level.")],
