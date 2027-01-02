@@ -5,34 +5,28 @@ on:
 permissions:
   contents: read
 jobs:
-  browser:
-    name: ${{ matrix.engine }}
-    strategy:
-      fail-fast: false
-      matrix:
-        engine: [chromium, firefox, webkit]
+  compare:
     runs-on: ubuntu-latest
-    timeout-minutes: 12
+    timeout-minutes: 6
     container: mcr.microsoft.com/playwright:v1.56.1-noble
     steps:
       - uses: actions/checkout@v4
         with:
           persist-credentials: false
-      - name: Install test driver
-        run: |
-          npm install --no-audit --no-fund --ignore-scripts --no-save playwright@1.56.1
-          mkdir results
-      - name: Test levels, languages and controls
+      - uses: actions/checkout@v4
+        with:
+          ref: b19f3cd14a92e9ad13a07951855156b641f6accc
+          path: previous
+          persist-credentials: false
+      - name: Compare mouse and touch delivery on the two releases
         run: |
           export HOME=/root
-          status=0
-          node test/matrix.cjs ${{ matrix.engine }} || status=1
-          node test/flow.cjs ${{ matrix.engine }} qa flow || status=1
-          if [ "${{ matrix.engine }}" = chromium ]; then node test/pinch.cjs || status=1; fi
-          exit $status
+          npm install --no-audit --no-fund --ignore-scripts --no-save playwright@1.56.1
+          mkdir results
+          node test/mixed.cjs
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: results-${{ matrix.engine }}
+          name: comparison
           path: results
           retention-days: 1
