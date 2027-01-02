@@ -1,0 +1,37 @@
+name: Puzzle browser checks
+on:
+  push:
+    branches: [qa/levels-16]
+permissions:
+  contents: read
+jobs:
+  browser:
+    name: ${{ matrix.engine }}
+    strategy:
+      fail-fast: false
+      matrix:
+        engine: [chromium, firefox, webkit]
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    container: mcr.microsoft.com/playwright:v1.56.1-noble
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Install test driver
+        run: |
+          npm install --no-audit --no-fund --ignore-scripts --no-save playwright@1.56.1
+          mkdir results
+      - name: Test levels, languages and controls
+        run: |
+          status=0
+          node test/matrix.cjs ${{ matrix.engine }} || status=1
+          node test/flow.cjs ${{ matrix.engine }} qa flow || status=1
+          if [ "${{ matrix.engine }}" = chromium ]; then node test/pinch.cjs || status=1; fi
+          exit $status
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: results-${{ matrix.engine }}
+          path: results
+          retention-days: 1
