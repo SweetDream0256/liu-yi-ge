@@ -55,6 +55,7 @@ async function languages(b,p){
 }
 async function matrix(p){
  for(const [width,height] of sizes){
+  await p.evaluate(()=>new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(()=>resolve(true)))));
   await p.setViewportSize({width,height});await p.waitForTimeout(85);
   p.stage='matrix';const cases=await p.evaluate(()=>{
    const rows=[],pick=s=>document.querySelector(s),all=s=>[...document.querySelectorAll(s)];

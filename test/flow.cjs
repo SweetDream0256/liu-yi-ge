@@ -24,9 +24,14 @@ async function visit(b,host,{width,height,locale,touch=false}){
   await doit('[data-level="10"]');await doit('#content .primary');await p.waitForTimeout(550);
   const center=async s=>{let a=await g.locator(s).boundingBox();return [a.x+a.width/2,a.y+a.height/2]};
   const [x,y]=await center('#tray .tile:first-child'),[a,h]=await center('#board');
+  r.coords=[x,y,a,h];await g.evaluate(()=>{
+   window.inputTrace=[];
+   for(const type of ['pointerdown','pointermove','pointerup','pointercancel','lostpointercapture','gotpointercapture'])
+    document.addEventListener(type,e=>{const row=[e.type,e.pointerType,e.clientX,e.clientY,e.target.id||e.target.tagName,!!scene,!!drag,!!flight,!!pinch,!!training];window.inputTrace.push(row);queueMicrotask(()=>row.push(drag?.k||null,!!drag?.moving,present().length,lessonNow()))},true);
+  });
   if(touch&&engine==='chromium'){const d=await c.newCDPSession(p);for(let i=0;i<=11;i++)await d.send('Input.dispatchTouchEvent',{type:i===0?'touchStart':i===11?'touchEnd':'touchMove',touchPoints:i===11?[]:[{x:x+(a-x)*i/10,y:y+(h-y)*i/10,id:0}]})}
   else{await p.mouse.move(x,y);await p.mouse.down();await p.mouse.move(a,h,{steps:12});await p.mouse.up()}
-  await p.waitForTimeout(350);r.guide=await g.locator('#lessonNum').textContent();r.step=await g.locator('#lessonTitle').innerText();r.placed=await g.locator('#progress').textContent();await shot('game');
+  await p.waitForTimeout(350);r.events=await g.evaluate(()=>window.inputTrace);r.guide=await g.locator('#lessonNum').textContent();r.step=await g.locator('#lessonTitle').innerText();r.placed=await g.locator('#progress').textContent();await shot('game');
   assert.match(r.guide,/2\s*\/\s*1[45]/);assert.match(r.placed,/1\s*\/\s*7/);assert.equal(r.levels,16);assert.match(r.sols,/25/);assert(r.spin);if(release!=='original')assert(r.ready);
   if(release!=='v1'){
    const noSwitch=async()=>{assert.equal(await g.locator('#gameLang,#lessonLang,#languages:visible').count(),0);assert.equal(await g.locator('html').getAttribute('lang'),r.language)};
