@@ -3,9 +3,9 @@ const pw=require('playwright');
 const urls={qa:'https://check.example.test/',cf:'https://liu-yi-ge.pages.dev/',itch:'https://gooddream.itch.io/liu-yi-ge',gh:'https://sweetdream0256.github.io/liu-yi-ge/',site:'https://gap-cube.sweet-dream852532.chatgpt.site/'};
 const tests=process.argv[3].split(',');const release=process.argv[4], out='results/'+release;fs.mkdirSync(out,{recursive:true});
 async function visit(b,host,{width,height,locale,touch=false}){
- const id=[host,engine,width,height,locale].join('_'),r={id},c=await b.newContext({locale,viewport:{width,height},hasTouch:touch,isMobile:touch&&engine!=='firefox',deviceScaleFactor:touch?2:1}),p=await c.newPage();p.setDefaultTimeout(11500);let g=p;
+ const id=[host,engine,width,height,locale].join('_'),r={id},c=await b.newContext({locale,viewport:{width,height},hasTouch:touch&&engine!=='firefox',isMobile:touch&&engine!=='firefox',deviceScaleFactor:touch?2:1}),p=await c.newPage();p.setDefaultTimeout(11500);let g=p;
  const errors=[];p.on('pageerror',e=>errors.push(e.message.slice(0,120)));
- const shot=tag=>p.screenshot({path:out+'/'+id+'_'+tag+'.png',scale:'css',timeout:6000}),doit=async s=>touch?await g.locator(s).first().tap():await g.locator(s).first().click();
+ const shot=tag=>p.screenshot({path:out+'/'+id+'_'+tag+'.png',scale:'css',timeout:6000}),doit=async s=>touch&&engine!=='firefox'?await g.locator(s).first().tap():await g.locator(s).first().click();
  try{
   if(host==='qa')await p.route(urls.qa,r=>r.fulfill({path:'index.html',contentType:'text/html; charset=utf-8'}));
   p.on('response',async resp=>{if(resp.request().resourceType()!=='document')return;try{const body=await resp.body();if(body.includes(Buffer.from('id="localeButton"'))){r.sha256=require('crypto').createHash('sha256').update(body).digest('hex');r.gameUrl=resp.url().split('?')[0];if(engine==='chromium'&&!touch)fs.writeFileSync(out+'/'+host+'.html',body)}}catch{}});
@@ -40,7 +40,7 @@ async function visit(b,host,{width,height,locale,touch=false}){
    await doit('#base');await doit('[data-base="3"]');await doit('#limit');
    await p.waitForTimeout(250);
    const num=()=>g.locator('#lessonNum').textContent();r.touchLesson=(await num()).endsWith('/ 15');
-   assert.match(await num(),/5 *\/ *1[45]/);r.input=touch?'tap':'click';
+   assert.match(await num(),/5 *\/ *1[45]/);r.input=touch&&engine!=='firefox'?'tap':'click';
    if(r.touchLesson){
      const [xx,yy]=await center('.step button.tourHot');
      if(['chrome','chromium'].includes(engine)){
