@@ -20,7 +20,20 @@ const results={engine,errors:[],language:[],switching:[],cases:[],inputs:[]};
 function save(){fs.writeFileSync('results/matrix.json',JSON.stringify(results,null,2))}
 async function fresh(b,locale='en-US',motion='reduce'){
  const p=await b.newPage({locale,viewport:{width:1280,height:720},reducedMotion:motion});
- p.on('pageerror',e=>results.errors.push([locale,e.message]));
+ p.on('pageerror',e=>results.errors.push([locale,e.message,p.viewportSize(),p.stage]));
+ await p.addInitScript(()=>{
+   const seen=[];window.observers=seen;let idx=0;
+   const RO=ResizeObserver;
+   window.ResizeObserver=class extends RO{constructor(fn){
+    const id=idx++;super((entries,observer)=>{
+     const state=()=>entries.map(q=>[q.target.id,q.target.offsetWidth,q.target.offsetHeight]);
+     const before=state();fn(entries,observer);
+     seen.push([id,before,state()]);if(seen.length>7)seen.shift();
+    })
+   }};
+   window.addEventListener('error',e=>{if(e.message.includes('ResizeObserver'))console.log('OBSERVER',JSON.stringify([innerWidth,innerHeight,document.documentElement.lang,document.body.className,seen]))})
+ });
+ p.on('console',msg=>{if(msg.text().startsWith('OBSERVER')){(results.resize??=[]).push(msg.text())}});
  p.setDefaultTimeout(5500);await p.route(url,r=>r.fulfill({body:file,contentType:'text/html; charset=utf-8'}));await p.goto(url);return p
 }
 async function languages(b,p){
@@ -43,13 +56,16 @@ async function languages(b,p){
 async function matrix(p){
  for(const [width,height] of sizes){
   await p.setViewportSize({width,height});await p.waitForTimeout(85);
-  const cases=await p.evaluate(()=>{
+  p.stage='matrix';const cases=await p.evaluate(()=>{
    const rows=[],pick=s=>document.querySelector(s),all=s=>[...document.querySelectorAll(s)];
    const over=e=>e.scrollWidth>e.clientWidth+2;
    for(const [i,lang] of Object.keys(nativeNames).entries()){
     const failures=[],notes=[],test=(ok,m)=>{if(!ok)failures.push(m)};
     showLobby();chooseLanguage(lang);
-    test(!over(lobby),'lobby width');test(all('.levelPick').length===16,'choices');test($('savedCount').innerText.includes('25'),'gallery total');
+    test(!over(lobby),'lobby width');
+    if(all('.levelPick').some(e=>over(e)))notes.push('pick width');
+    if(all('.levelPick').some(e=>/undefined|�/.test(e.textContent)))failures.push('level text');
+    const edge=Math.ceil(all('.levelPick').at(-1).getBoundingClientRect().bottom);test(all('.levelPick').length===16,'choices');test($('savedCount').innerText.includes('25'),'gallery total');
     test(document.title.includes('16')||document.title.includes('十六'),'title');
     nameButton.click();test(!over(namePanel)&&all('[data-locale]').length===16,'picker');namePanel.close();
     const ix=(i+Math.round(innerWidth/100))%16;
@@ -66,7 +82,7 @@ async function matrix(p){
     endLesson(false);showLobby();openExhibit();
     test(all('.exFamily').length===4&&all('.exSlot').length===25,'gallery');
     test(!over(showRoom),'gallery width');leaveExhibit();
-    rows.push([innerWidth,innerHeight,lang,levels[ix].id,Math.round(boardBox.height),failures,notes]);
+    rows.push([innerWidth,innerHeight,lang,levels[ix].id,Math.round(boardBox.height),failures,notes,edge]);
    }return rows
   });
   results.cases.push(...cases);save();
@@ -74,10 +90,10 @@ async function matrix(p){
  }
 }
 async function controls(b){
- const p=await fresh(b,'en-US','no-preference');
- await p.locator('#teachSwitch').click();
- await p.locator('[data-level="0"]').click();await p.locator('#content .primary').click();await p.waitForTimeout(550);
- const t=p.locator('#tray .tile').first(),board=p.locator('#board');
+ const p=await fresh(b,'en-US','no-preference');p.stage='controls';
+ await p.locator('css:light=#teachSwitch').click();
+ await p.locator('[data-level="0"]').click();await p.locator('css:light=#content .primary').click();await p.waitForTimeout(550);
+ const t=p.locator('css:light=#tray .tile').first(),board=p.locator('css:light=#board');
  await t.dragTo(board,{targetPosition:await board.evaluate(e=>({x:Math.floor(e.clientWidth/2),y:Math.floor(e.clientHeight/2)}))});
  const pose=()=>p.evaluate(()=>JSON.stringify(state.pieces));let before=await pose();a.notEqual(before,'{}');results.inputs.push('drag');
  await p.keyboard.press('x');a.notEqual(before,await pose());await p.keyboard.press('Control+z');a.equal(before,await pose());
@@ -86,12 +102,12 @@ async function controls(b){
  before=await pose();await p.keyboard.press('ArrowRight');await p.keyboard.press('ArrowUp');await p.keyboard.press('q');await p.keyboard.press('ArrowLeft');await p.keyboard.press('e');results.inputs.push('arrows q e');
  await board.hover();await p.keyboard.down('Control');await p.mouse.wheel(0,-100);await p.keyboard.up('Control');await p.waitForTimeout(280);
  a(await p.evaluate(()=>optics[mode].scale>1));await p.keyboard.press('0');a.equal(await p.evaluate(()=>optics[mode].scale),1);results.inputs.push('wheel zoom reset');
- await p.locator('#base').click();await p.locator('[data-base="-2"]').click();await p.locator('#slice').click();await p.locator('#pause').click();
- await p.locator('#scrub').fill('550');a(await p.evaluate(()=>flight.paused&&Math.abs(spread-.55)<.01));await p.locator('#pause').click();
+ p.stage='layers';await p.locator('css:light=#base').click();await p.locator('[data-base="-2"]').click();await p.locator('css:light=#slice').click();await p.locator('css:light=#pause').click();
+ await p.locator('css:light=#scrub').fill('550');a(await p.evaluate(()=>flight.paused&&Math.abs(spread-.55)<.01));await p.locator('css:light=#pause').click();
  await p.waitForFunction(()=>mode==='layers'&&!flight);await p.screenshot({path:'results/layers.png'});
- await p.locator('#slice').click();await p.waitForFunction(()=>mode==='iso'&&!flight);results.inputs.push('base layers pause seek resume fold');
- await p.locator('#toStart').click();await p.locator('#savedCount').click();await p.locator('[data-show="have"]').click();
- await p.locator('#exPlay').click();await p.waitForFunction(()=>lobby.hidden&&!showRoom.open);
+ await p.locator('css:light=#slice').click();await p.waitForFunction(()=>mode==='iso'&&!flight);results.inputs.push('base layers pause seek resume fold');
+ p.stage='exhibit';await p.locator('css:light=#toStart').click();await p.locator('css:light=#savedCount').click();await p.locator('[data-show="have"]').click();
+ await p.locator('css:light=#exPlay').click();await p.locator('css:light=#content .buttons button').first().click();await p.waitForFunction(()=>lobby.hidden&&!showRoom.open);
  a.equal(await p.evaluate(()=>level().id),'4A');results.inputs.push('empty gallery to 4A');await p.close()
 }
 (async()=>{

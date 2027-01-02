@@ -24,6 +24,7 @@ jobs:
           mkdir results
       - name: Test levels, languages and controls
         run: |
+          export HOME=/root
           status=0
           node test/matrix.cjs ${{ matrix.engine }} || status=1
           node test/flow.cjs ${{ matrix.engine }} qa flow || status=1

@@ -2014,7 +2014,22 @@ html:lang(zh-Hant),html:lang(zh-Hant) .wordmark h1,#localeGrid button[lang="zh-H
 html:lang(ja),html:lang(ja) .wordmark h1,#localeGrid button[lang="ja"]{
  font-family:"Hiragino Sans","Yu Gothic UI","Meiryo","Noto Sans CJK JP","Noto Sans JP",system-ui,sans-serif
 }
-</style><style>
+</style><style>/* Keep four families in view on common laptops and use a row per family on phones. */
+@media(min-width:741px) and (min-height:600px) and (max-height:855px){
+ #lobby #pickList{gap:clamp(7px,1.2vh,10px)}
+ #lobby #pickList .chooseRow{padding-block:clamp(6px,calc(6vh - 34px),14px)}
+ #lobby #pickList .levelPick{padding-block:clamp(6px,calc(3vh - 14px),10px);gap:4px}
+}
+@media(min-width:350px) and (max-width:520px) and (orientation:portrait){
+ #lobby #pickList .chooseRow .picks{grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+ #lobby #pickList .chooseRow{padding:10px}
+ #lobby #pickList .levelPick{padding:7px 3px;text-align:center;gap:4px;min-height:56px}
+ #lobby #pickList .levelPick small{overflow-wrap:anywhere}
+ #lobby #pickList .levelPick .stageTag,#lobby #pickList .levelPick:has(.compactCount) small{display:none}
+ #lobby #pickList .levelPick .compactCount{display:flex;align-items:center;justify-content:center;gap:3px;font-size:12px;line-height:1.35;font-variant-numeric:tabular-nums}
+ #lobby #pickList .compactCount svg{width:14px;height:14px}
+}
+
 .previewDialog .showpieces:has(>:last-child:nth-child(2)){grid-template-columns:repeat(2,minmax(0,1fr))}
 </style>
 </head>
@@ -5628,13 +5643,17 @@ function openBackup(){
    }
  };
  update();
- const fail=()=>{
-   error.textContent=L('无法读取这份存档。请使用本游戏导出的完整文件或文本。当前进度未改动。','Invalid save. Use a complete file or text exported from this game. Your progress is unchanged.');
+ const fail=(legacy=false)=>{
+   error.textContent=legacy?({"zh-CN":"这是旧版关卡的存档，无法用于新的十六关。当前进度未改动。","zh-Hant":"這是舊版關卡的存檔，無法用於新的十六關。目前進度未更動。","en":"This save belongs to the previous set of puzzles. It cannot be used with the new 16 levels. Your progress is unchanged.","ja":"旧ステージのセーブデータは新しい16ステージでは使えません。現在の進行状況は変更されていません。","ko":"이전 퍼즐의 저장 데이터는 새 16개 레벨에 사용할 수 없습니다. 현재 진행 상황은 그대로입니다.","es":"Esta partida es de los niveles anteriores y no sirve para los 16 nuevos. Tu progreso no ha cambiado.","fr":"Cette sauvegarde des anciens niveaux est incompatible avec les 16 nouveaux. Votre progression reste intacte.","de":"Dieser Spielstand gehört zu den alten Rätseln und passt nicht zu den 16 neuen. Dein Fortschritt bleibt erhalten.","it":"Questo salvataggio appartiene ai livelli precedenti e non è compatibile con i 16 nuovi. I tuoi progressi sono invariati.","pt-BR":"Este arquivo é das fases anteriores e não funciona nas 16 novas. Seu progresso continua igual.","ru":"Сохранение от прежних уровней не подходит для 16 новых. Текущий прогресс не изменился.","ar":"هذا الحفظ خاص بالمراحل السابقة ولا يتوافق مع المراحل الـ16 الجديدة. لم يتغيّر تقدّمك الحالي.","hi":"यह सेव पुराने स्तरों का है और 16 नए स्तरों पर काम नहीं करेगा। आपकी मौजूदा प्रगति नहीं बदली है।","bn":"এটি আগের ধাপগুলোর সেভ। নতুন ১৬টি ধাপে এটি ব্যবহার করা যাবে না। আপনার বর্তমান অগ্রগতি বদলায়নি।","ur":"یہ محفوظ کردہ کھیل پچھلے مرحلوں کا ہے اور 16 نئے مرحلوں میں استعمال نہیں ہو سکتا۔ آپ کی موجودہ پیش رفت برقرار ہے۔","id":"Simpanan dari level lama tidak dapat digunakan untuk 16 level baru. Progres saat ini tidak berubah."})[language]:L('无法读取这份存档。请使用本游戏导出的完整文件或文本。当前进度未改动。','Invalid save. Use a complete file or text exported from this game. Your progress is unchanged.');
    error.hidden=false;error.scrollIntoView({block:'nearest'})
  };
  function preview(text){
    let incoming;
-   try{incoming=validateBackup(text)}catch{fail();return}
+   try{incoming=validateBackup(text)}catch{
+     let legacy=false;
+     try{const source=JSON.parse(text);legacy=source?.game==='liu-yi-ge'&&source.version===1}catch{}
+     fail(legacy);return
+   }
    const merged=mergeBackup(incoming),boards=progressCounts(incoming).boards;
    const info='<div class="backupPanel"><p><b>'+L('导入的存档','Backup')+'</b><br>'+describe(incoming)+'</p><p><b>'+L('导入后','After import')+'</b><br>'+describe(merged)+'</p><p>'+(catalogs[language]?fmt(452,{n:boards}):L('将覆盖备份中的 '+boards+' 关局面，保留所有已解锁解法和当前设置。','This replaces the boards included in the backup ('+boards+'). Your solutions and settings will be kept.'))+'</p>'+
       (persistent?'':'<p class="backupWarning">'+L('当前无法自动保存，导入只在本页有效。','Saving is unavailable. The import will last for this session only.')+'</p>')+'</div>';
